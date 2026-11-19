@@ -251,6 +251,17 @@ const appsList = [
     repoUrl: "https://github.com/itzparex/voltes-iiv",
     tags: ["Python", "AppKit / Cocoa", "Argon2id + AES-256-GCM", "Touch ID", "Offline-First"],
   },
+  {
+    name: "Voltes IIV Extension",
+    platform: "Browser Extension",
+    language: "Companion",
+    tagline: "Browser companion for the Voltes IIV password vault",
+    description:
+      "Companion browser extension for Voltes IIV, connecting your browser to your 100% local, offline-first macOS password vault for seamless login autofill without cloud servers or third-party sync.",
+    icon: "/apps/voltes-iiv-icon.png",
+    status: "Companion to Voltes IIV",
+    tags: ["Browser Extension", "Autofill", "Local Vault", "Zero Cloud"],
+  },
 ];
 ---
 
@@ -800,9 +811,9 @@ const appsList = [
               <h2 id="apps-title">Apps &amp; tools I build.</h2>
               <p>Desktop utilities, software tools, and open-source GitHub repositories I created.</p>
               <div class="project-hero-counts" aria-label="Apps summary">
-                <span><b>{appsList.length.toString().padStart(2, "0")}</b> {appsList.length === 1 ? "app" : "apps"}</span>
+                <span><b>{appsList.length.toString().padStart(2, "0")}</b> {appsList.length === 1 ? "app" : "apps & extensions"}</span>
                 <i aria-hidden="true"></i>
-                <span><b>Open source</b> on GitHub</span>
+                <span><b>Local-first</b> software</span>
               </div>
             </div>
             <div class="project-matrix" aria-hidden="true">
@@ -831,11 +842,15 @@ const appsList = [
                   {app.tags.map((tag) => <span>{tag}</span>)}
                 </div>
                 <div class="app-card-footer">
-                  <a class="app-repo-link" href={app.repoUrl} target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siGithub.path} /></svg>
-                    <span>View on GitHub</span>
-                    <span class="app-repo-arrow" aria-hidden="true">↗</span>
-                  </a>
+                  {app.repoUrl ? (
+                    <a class="app-repo-link" href={app.repoUrl} target="_blank" rel="noopener noreferrer">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siGithub.path} /></svg>
+                      <span>View on GitHub</span>
+                      <span class="app-repo-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <span class="app-status-pill">{app.status ?? "In development"}</span>
+                  )}
                 </div>
               </article>
             ))}

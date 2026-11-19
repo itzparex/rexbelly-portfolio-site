@@ -6943,6 +6943,18 @@ p {
   line-height: 1;
 }
 
+.app-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
 @media (max-width: 600px) {
   .app-card {
     padding: 18px;
