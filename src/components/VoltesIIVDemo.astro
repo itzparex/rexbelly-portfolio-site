@@ -1,0 +1,1364 @@
+---
+// Self-contained interactive live demo for Voltes IIV — Zero-Cloud Offline Password Manager & Browser Companion
+---
+
+<section class="voltes-demo-shell" id="voltes-iiv-demo" aria-labelledby="voltes-demo-heading">
+  <div class="voltes-demo-topbar">
+    <div class="voltes-demo-brand">
+      <img src="/images/voltes-iiv-icon.png" alt="Voltes IIV app icon" width="40" height="40" loading="lazy" />
+      <div>
+        <span class="voltes-demo-eyebrow">INTERACTIVE LIVE DEMO · ZERO-CLOUD</span>
+        <h3 id="voltes-demo-heading">Try Voltes IIV in action</h3>
+      </div>
+    </div>
+    <p class="voltes-demo-hint">
+      Click the <strong>inline green badge</strong> inside the email or password field to autofill, or type new credentials and click <strong>Login</strong> to trigger the <strong>Save login?</strong> card.
+    </p>
+  </div>
+
+  <div class="voltes-demo-workspace">
+    <!-- Simulated Browser Mockup -->
+    <div class="voltes-browser" data-voltes-browser>
+      <div class="voltes-browser-chrome">
+        <div class="voltes-traffic-lights" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="voltes-url-bar">
+          <span class="voltes-lock-icon" aria-hidden="true">🔒</span>
+          <span data-voltes-url>https://www.onlinejobs.ph/login</span>
+        </div>
+        <div class="voltes-ext-pill" title="Voltes IIV Chrome Extension (MV3) Active">
+          <span class="voltes-ext-dot" aria-hidden="true"></span>
+          <span>MV3 Active</span>
+        </div>
+      </div>
+
+      <div class="voltes-browser-viewport">
+        <!-- View 1: Simulated Login Page -->
+        <div class="voltes-site-login" data-voltes-login-view>
+          <div class="voltes-site-card">
+            <div class="voltes-site-brand">
+              <span class="voltes-site-logo" aria-hidden="true">OJ</span>
+              <div>
+                <strong>OnlineJobs.ph</strong>
+                <span>Sign in to your account (Simulated Demo)</span>
+              </div>
+            </div>
+
+            <form class="voltes-login-form" data-voltes-login-form>
+              <div class="voltes-field">
+                <label for="voltes-demo-email">Email address</label>
+                <div class="voltes-input-wrap">
+                  <input
+                    id="voltes-demo-email"
+                    type="email"
+                    name="email"
+                    autocomplete="off"
+                    placeholder="you@example.com"
+                    value=""
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="voltes-inline-badge"
+                    data-voltes-badge-toggle
+                    aria-label="Open Voltes IIV saved logins"
+                    aria-expanded="false"
+                    title="Autofill with Voltes IIV"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 3 5 6v5.5c0 4.5 3 8.5 7 9.5 4-1 7-5 7-9.5V6l-7-3Z" stroke="currentColor" stroke-width="2" />
+                      <path d="M9.5 12.2 11.2 14l3.5-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Warm Alabaster Saved Logins Dropdown -->
+                <div class="voltes-dropdown" data-voltes-dropdown hidden>
+                  <div class="voltes-dropdown-header">
+                    <span>VOLTES IIV · SAVED LOGINS</span>
+                    <span class="voltes-dropdown-scope">tabId scoped</span>
+                  </div>
+                  <div class="voltes-dropdown-list" data-voltes-dropdown-list></div>
+                </div>
+              </div>
+
+              <div class="voltes-field">
+                <label for="voltes-demo-password">Password</label>
+                <div class="voltes-input-wrap">
+                  <input
+                    id="voltes-demo-password"
+                    type="password"
+                    name="password"
+                    autocomplete="off"
+                    placeholder="Enter password"
+                    value=""
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="voltes-inline-badge"
+                    data-voltes-badge-toggle
+                    aria-label="Open Voltes IIV saved logins"
+                    aria-expanded="false"
+                    title="Autofill with Voltes IIV"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 3 5 6v5.5c0 4.5 3 8.5 7 9.5 4-1 7-5 7-9.5V6l-7-3Z" stroke="currentColor" stroke-width="2" />
+                      <path d="M9.5 12.2 11.2 14l3.5-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="voltes-login-actions">
+                <button type="submit" class="voltes-btn-login">Login</button>
+                <button type="button" class="voltes-btn-sample" data-voltes-fill-new>Fill sample new credentials</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- View 2: Simulated Post-Login Dashboard -->
+        <div class="voltes-site-dashboard" data-voltes-dashboard-view hidden>
+          <div class="voltes-dash-nav">
+            <span class="voltes-dash-brand"><strong>OnlineJobs.ph</strong> · Dashboard</span>
+            <button type="button" class="voltes-dash-signout" data-voltes-signout>Sign out</button>
+          </div>
+          <div class="voltes-dash-body">
+            <div class="voltes-dash-welcome">
+              <h4>Welcome back, <span data-voltes-logged-user>demo@rexbelly.dev</span></h4>
+              <p>You are signed in to the simulated dashboard. Notice how Voltes IIV captured only real <code>&lt;input type="password"&gt;</code> submissions.</p>
+            </div>
+            <div class="voltes-dash-cards">
+              <div class="voltes-dash-stat"><span>Active Session</span><strong>Authenticated</strong></div>
+              <div class="voltes-dash-stat"><span>Capture Scope</span><strong>Tab-Isolated (MV3)</strong></div>
+              <div class="voltes-dash-stat"><span>Cloud Sync</span><strong>Disabled (0 bytes sent)</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating "Save login?" Card -->
+        <aside class="voltes-save-card" data-voltes-save-card aria-label="Save login prompt" hidden>
+          <div class="voltes-save-head">
+            <div class="voltes-monogram" aria-hidden="true">OJ</div>
+            <div class="voltes-save-title">
+              <strong>Save login?</strong>
+              <span>Voltes IIV · Local Vault</span>
+            </div>
+            <button type="button" class="voltes-save-close" data-voltes-save-dismiss aria-label="Dismiss save prompt">×</button>
+          </div>
+
+          <div class="voltes-save-fields">
+            <label>
+              <span>Name</span>
+              <input type="text" data-voltes-save-name value="onlinejobs.ph" />
+            </label>
+            <label>
+              <span>Email / Username</span>
+              <input type="text" data-voltes-save-user value="" />
+            </label>
+            <label>
+              <span class="voltes-pass-label-row">
+                <span>Password</span>
+                <span class="voltes-strength-badge" data-voltes-strength-badge>STRONG · Centuries</span>
+              </span>
+              <div class="voltes-save-pass-wrap">
+                <input type="password" data-voltes-save-pass value="" />
+                <button type="button" class="voltes-eye-btn" data-voltes-save-eye aria-label="Toggle password visibility">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
+                  </svg>
+                </button>
+              </div>
+            </label>
+          </div>
+
+          <div class="voltes-save-actions">
+            <button type="button" class="voltes-save-submit" data-voltes-save-confirm>Save Login</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Mini Local Vault Preview -->
+    <aside class="voltes-vault" data-voltes-vault aria-label="Voltes IIV Mini Local Vault">
+      <div class="voltes-vault-header">
+        <div class="voltes-vault-title">
+          <img src="/images/voltes-iiv-icon.png" alt="" width="28" height="28" loading="lazy" />
+          <div>
+            <strong>Voltes IIV</strong>
+            <span>AES-256-GCM · Local Vault</span>
+          </div>
+        </div>
+        <button type="button" class="voltes-logoff-btn" data-voltes-lock-btn title="Lock Demo Vault">
+          <span aria-hidden="true">⏻</span> Log Off
+        </button>
+      </div>
+
+      <!-- Unlocked Vault List -->
+      <div class="voltes-vault-body" data-voltes-vault-unlocked>
+        <div class="voltes-vault-subheader">
+          <span>STORED CREDENTIALS</span>
+          <span class="voltes-vault-count" data-voltes-vault-count>01</span>
+        </div>
+        <div class="voltes-vault-list" data-voltes-vault-list></div>
+        <div class="voltes-vault-footer">
+          <span class="voltes-socket-dot" aria-hidden="true"></span>
+          <span>IPC: <code>~/.local_vault/vault.sock</code> · 0 cloud requests</span>
+        </div>
+      </div>
+
+      <!-- Locked Vault State -->
+      <div class="voltes-vault-locked" data-voltes-vault-locked hidden>
+        <div class="voltes-locked-icon" aria-hidden="true">🔒</div>
+        <strong>Vault Locked</strong>
+        <p>Local session cleared. Touch ID or Master Password required to decrypt.</p>
+        <button type="button" class="voltes-unlock-btn" data-voltes-unlock-btn>
+          Unlock with Touch ID (Demo)
+        </button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .voltes-demo-shell {
+    --v-army: #4B5320;
+    --v-army-hover: #556B2F;
+    --v-sage: #E4E7D8;
+    --v-alabaster: #F4F1EA;
+    --v-white: #FFFFFF;
+    --v-ink: #1E2418;
+    --v-ink-soft: #5A6252;
+    --v-border: #D8D3C6;
+    display: grid;
+    gap: 20px;
+    padding: 26px;
+    border-radius: 22px;
+    background: var(--v-alabaster);
+    border: 1px solid var(--v-border);
+    color: var(--v-ink);
+  }
+
+  .voltes-demo-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .voltes-demo-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .voltes-demo-brand img {
+    border-radius: 10px;
+    border: 1px solid var(--v-border);
+    background: var(--v-white);
+  }
+
+  .voltes-demo-eyebrow {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--v-army);
+  }
+
+  .voltes-demo-brand h3 {
+    margin: 2px 0 0;
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--v-ink);
+  }
+
+  .voltes-demo-hint {
+    margin: 0;
+    max-width: 520px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--v-ink-soft);
+  }
+
+  .voltes-demo-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.95fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  /* Simulated Browser */
+  .voltes-browser {
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--v-white);
+    border: 1px solid var(--v-border);
+    box-shadow: 0 12px 28px -18px rgba(30, 36, 24, 0.25);
+  }
+
+  .voltes-browser-chrome {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #EAE6DC;
+    border-bottom: 1px solid var(--v-border);
+  }
+
+  .voltes-traffic-lights {
+    display: flex;
+    gap: 6px;
+  }
+
+  .voltes-traffic-lights span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #C7C1B2;
+  }
+
+  .voltes-traffic-lights span:nth-child(1) { background: #E3695F; }
+  .voltes-traffic-lights span:nth-child(2) { background: #E7B84A; }
+  .voltes-traffic-lights span:nth-child(3) { background: #60B85A; }
+
+  .voltes-url-bar {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--v-white);
+    border: 1px solid var(--v-border);
+    font-size: 12px;
+    color: var(--v-ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .voltes-ext-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--v-sage);
+    color: var(--v-army);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .voltes-ext-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--v-army);
+  }
+
+  .voltes-browser-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 360px;
+    padding: 26px 20px;
+    background: linear-gradient(180deg, #FAF8F3 0%, #F4F1EA 100%);
+    display: grid;
+    place-items: center;
+  }
+
+  .voltes-site-login {
+    width: 100%;
+    max-width: 370px;
+  }
+
+  .voltes-site-card {
+    background: var(--v-white);
+    border: 1px solid var(--v-border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 8px 20px -14px rgba(30, 36, 24, 0.18);
+  }
+
+  .voltes-site-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .voltes-site-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #1B5E3F;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 14px;
+    display: grid;
+    place-items: center;
+  }
+
+  .voltes-site-brand strong {
+    display: block;
+    font-size: 15px;
+    color: var(--v-ink);
+  }
+
+  .voltes-site-brand span {
+    display: block;
+    font-size: 12px;
+    color: var(--v-ink-soft);
+  }
+
+  .voltes-login-form {
+    display: grid;
+    gap: 14px;
+  }
+
+  .voltes-field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+  }
+
+  .voltes-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--v-ink);
+  }
+
+  .voltes-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .voltes-input-wrap input {
+    width: 100%;
+    padding: 10px 42px 10px 12px;
+    border-radius: 9px;
+    border: 1px solid #C9C3B4;
+    background: var(--v-white);
+    color: var(--v-ink);
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .voltes-input-wrap input:focus {
+    border-color: var(--v-army);
+    box-shadow: 0 0 0 3px rgba(75, 83, 32, 0.14);
+  }
+
+  .voltes-inline-badge {
+    position: absolute;
+    right: 7px;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1.5px solid var(--v-army);
+    background: var(--v-sage);
+    color: var(--v-army);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  .voltes-inline-badge:hover {
+    background: var(--v-army);
+    color: var(--v-white);
+    transform: scale(1.05);
+  }
+
+  .voltes-inline-badge svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Saved Logins Dropdown */
+  .voltes-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    border-radius: 12px;
+    background: var(--v-alabaster);
+    border: 1px solid var(--v-army);
+    box-shadow: 0 16px 32px -12px rgba(30, 36, 24, 0.28);
+    overflow: hidden;
+  }
+
+  .voltes-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--v-sage);
+    color: var(--v-army);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .voltes-dropdown-scope {
+    font-weight: 600;
+    opacity: 0.85;
+    text-transform: lowercase;
+  }
+
+  .voltes-dropdown-list {
+    display: grid;
+    padding: 6px;
+    gap: 4px;
+  }
+
+  :global(.voltes-dropdown-item) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: var(--v-white);
+    color: var(--v-ink);
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  :global(.voltes-dropdown-item:hover) {
+    border-color: var(--v-army);
+    background: #FBFDF7;
+  }
+
+  :global(.voltes-dropdown-item strong) {
+    display: block;
+    font-size: 12px;
+    color: var(--v-ink);
+  }
+
+  :global(.voltes-dropdown-item span) {
+    display: block;
+    font-size: 11px;
+    color: var(--v-ink-soft);
+  }
+
+  :global(.voltes-dropdown-fill) {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--v-army);
+    white-space: nowrap;
+  }
+
+  .voltes-login-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .voltes-btn-login {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 9px;
+    border: none;
+    background: #1B5E3F;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .voltes-btn-login:hover {
+    background: #154B32;
+  }
+
+  .voltes-btn-sample {
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--v-border);
+    background: var(--v-alabaster);
+    color: var(--v-ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .voltes-btn-sample:hover {
+    border-color: var(--v-army);
+    color: var(--v-army);
+  }
+
+  /* Simulated Dashboard */
+  .voltes-site-dashboard {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--v-white);
+    border: 1px solid var(--v-border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .voltes-dash-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--v-border);
+    font-size: 13px;
+  }
+
+  .voltes-dash-signout {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--v-border);
+    background: var(--v-alabaster);
+    color: var(--v-ink);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .voltes-dash-welcome h4 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    color: var(--v-ink);
+  }
+
+  .voltes-dash-welcome p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--v-ink-soft);
+  }
+
+  .voltes-dash-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .voltes-dash-stat {
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--v-alabaster);
+    border: 1px solid var(--v-border);
+  }
+
+  .voltes-dash-stat span {
+    display: block;
+    font-size: 11px;
+    color: var(--v-ink-soft);
+  }
+
+  .voltes-dash-stat strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--v-army);
+  }
+
+  /* Floating "Save login?" Card */
+  .voltes-save-card {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: min(295px, calc(100% - 28px));
+    z-index: 30;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--v-white);
+    border: 1.5px solid var(--v-army);
+    box-shadow: 0 18px 38px -12px rgba(30, 36, 24, 0.32);
+    display: grid;
+    gap: 12px;
+  }
+
+  .voltes-save-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .voltes-monogram {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--v-sage);
+    color: var(--v-army);
+    font-size: 12px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+  }
+
+  .voltes-save-title {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .voltes-save-title strong {
+    display: block;
+    font-size: 14px;
+    color: var(--v-ink);
+  }
+
+  .voltes-save-title span {
+    display: block;
+    font-size: 11px;
+    color: var(--v-ink-soft);
+  }
+
+  .voltes-save-close {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: var(--v-alabaster);
+    color: var(--v-ink-soft);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .voltes-save-fields {
+    display: grid;
+    gap: 8px;
+  }
+
+  .voltes-save-fields label {
+    display: grid;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--v-ink-soft);
+  }
+
+  .voltes-save-fields input {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--v-border);
+    background: var(--v-alabaster);
+    color: var(--v-ink);
+    font-size: 12px;
+    font-family: inherit;
+  }
+
+  .voltes-pass-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .voltes-strength-badge {
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    background: var(--v-sage);
+    color: var(--v-army);
+  }
+
+  .voltes-strength-badge[data-level="weak"] {
+    background: #FDE8E8;
+    color: #9B1C1C;
+  }
+
+  .voltes-strength-badge[data-level="medium"] {
+    background: #FEF3C7;
+    color: #92400E;
+  }
+
+  .voltes-save-pass-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .voltes-save-pass-wrap input {
+    padding-right: 32px;
+  }
+
+  .voltes-eye-btn {
+    position: absolute;
+    right: 6px;
+    width: 22px;
+    height: 22px;
+    border: none;
+    background: transparent;
+    color: var(--v-ink-soft);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .voltes-eye-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .voltes-save-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .voltes-save-submit {
+    width: 100%;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: none;
+    background: var(--v-army);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.15s ease;
+  }
+
+  .voltes-save-submit:hover {
+    background: var(--v-army-hover);
+  }
+
+  /* Mini Local Vault */
+  .voltes-vault {
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--v-white);
+    border: 1px solid var(--v-border);
+    box-shadow: 0 12px 28px -18px rgba(30, 36, 24, 0.25);
+  }
+
+  .voltes-vault-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--v-army);
+    color: #FFFFFF;
+  }
+
+  .voltes-vault-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .voltes-vault-title img {
+    border-radius: 7px;
+    background: #FFFFFF;
+  }
+
+  .voltes-vault-title strong {
+    display: block;
+    font-size: 13px;
+    line-height: 1.15;
+  }
+
+  .voltes-vault-title span {
+    display: block;
+    font-size: 10px;
+    opacity: 0.85;
+  }
+
+  .voltes-logoff-btn {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .voltes-logoff-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .voltes-vault-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .voltes-vault-subheader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--v-ink-soft);
+  }
+
+  .voltes-vault-count {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--v-sage);
+    color: var(--v-army);
+  }
+
+  .voltes-vault-list {
+    flex: 1;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  :global(.voltes-vault-item) {
+    padding: 11px;
+    border-radius: 11px;
+    background: var(--v-alabaster);
+    border: 1px solid var(--v-border);
+    display: grid;
+    gap: 8px;
+  }
+
+  :global(.voltes-vault-item-top) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  :global(.voltes-vault-item-id) {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  :global(.voltes-vault-item-id strong) {
+    display: block;
+    font-size: 13px;
+    color: var(--v-ink);
+  }
+
+  :global(.voltes-vault-item-id span) {
+    display: block;
+    font-size: 11px;
+    color: var(--v-ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.voltes-vault-item-pass) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: var(--v-white);
+    border: 1px solid var(--v-border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--v-ink);
+  }
+
+  :global(.voltes-vault-item-actions) {
+    display: flex;
+    gap: 4px;
+  }
+
+  :global(.voltes-mini-btn) {
+    padding: 3px 7px;
+    border-radius: 6px;
+    border: 1px solid var(--v-border);
+    background: var(--v-alabaster);
+    color: var(--v-ink-soft);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  :global(.voltes-mini-btn:hover) {
+    border-color: var(--v-army);
+    color: var(--v-army);
+  }
+
+  .voltes-vault-footer {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--v-border);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--v-ink-soft);
+  }
+
+  .voltes-socket-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3F8F46;
+    flex: 0 0 auto;
+  }
+
+  .voltes-vault-locked {
+    flex: 1;
+    padding: 32px 20px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    align-content: center;
+    gap: 10px;
+  }
+
+  .voltes-locked-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--v-sage);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+  }
+
+  .voltes-vault-locked p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--v-ink-soft);
+    max-width: 220px;
+  }
+
+  .voltes-unlock-btn {
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: none;
+    background: var(--v-army);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .voltes-unlock-btn:hover {
+    background: var(--v-army-hover);
+  }
+
+  @media (max-width: 960px) {
+    .voltes-demo-workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .voltes-demo-shell {
+      padding: 16px;
+    }
+    .voltes-dash-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const shell = document.querySelector("#voltes-iiv-demo");
+    if (!shell) return;
+
+    const emailInput = shell.querySelector("#voltes-demo-email");
+    const passInput = shell.querySelector("#voltes-demo-password");
+    const loginForm = shell.querySelector("[data-voltes-login-form]");
+    const loginView = shell.querySelector("[data-voltes-login-view]");
+    const dashboardView = shell.querySelector("[data-voltes-dashboard-view]");
+    const loggedUserEl = shell.querySelector("[data-voltes-logged-user]");
+    const urlEl = shell.querySelector("[data-voltes-url]");
+    const dropdown = shell.querySelector("[data-voltes-dropdown]");
+    const dropdownList = shell.querySelector("[data-voltes-dropdown-list]");
+    const badgeButtons = [...shell.querySelectorAll("[data-voltes-badge-toggle]")];
+    const fillSampleBtn = shell.querySelector("[data-voltes-fill-new]");
+    const signoutBtn = shell.querySelector("[data-voltes-signout]");
+
+    const saveCard = shell.querySelector("[data-voltes-save-card]");
+    const saveNameInput = shell.querySelector("[data-voltes-save-name]");
+    const saveUserInput = shell.querySelector("[data-voltes-save-user]");
+    const savePassInput = shell.querySelector("[data-voltes-save-pass]");
+    const saveEyeBtn = shell.querySelector("[data-voltes-save-eye]");
+    const strengthBadge = shell.querySelector("[data-voltes-strength-badge]");
+    const saveConfirmBtn = shell.querySelector("[data-voltes-save-confirm]");
+    const saveDismissBtn = shell.querySelector("[data-voltes-save-dismiss]");
+
+    const vaultList = shell.querySelector("[data-voltes-vault-list]");
+    const vaultCount = shell.querySelector("[data-voltes-vault-count]");
+    const vaultUnlocked = shell.querySelector("[data-voltes-vault-unlocked]");
+    const vaultLocked = shell.querySelector("[data-voltes-vault-locked]");
+    const lockBtn = shell.querySelector("[data-voltes-lock-btn]");
+    const unlockBtn = shell.querySelector("[data-voltes-unlock-btn]");
+
+    let vaultEntries = [
+      {
+        id: "oj-demo",
+        name: "onlinejobs.ph",
+        monogram: "OJ",
+        username: "demo@rexbelly.dev",
+        password: "VaultDemo!92#Secure",
+      },
+    ];
+    let isLocked = false;
+    const revealedIds = new Set();
+
+    const evaluateStrength = (pwd) => {
+      let score = 0;
+      if (pwd.length >= 8) score += 1;
+      if (pwd.length >= 12) score += 1;
+      if (/[A-Z]/.test(pwd) && /[a-z]/.test(pwd)) score += 1;
+      if (/\d/.test(pwd)) score += 1;
+      if (/[^A-Za-z0-9]/.test(pwd)) score += 1;
+
+      if (score <= 2) return { level: "weak", label: "WEAK · Seconds" };
+      if (score <= 4) return { level: "medium", label: "MEDIUM · Months" };
+      return { level: "strong", label: "STRONG · Centuries" };
+    };
+
+    const updateStrengthBadge = () => {
+      if (!savePassInput || !strengthBadge) return;
+      const result = evaluateStrength(savePassInput.value);
+      strengthBadge.dataset.level = result.level;
+      strengthBadge.textContent = result.label;
+    };
+
+    const renderDropdown = () => {
+      if (!dropdownList) return;
+      dropdownList.innerHTML = "";
+      if (isLocked) {
+        const lockedMsg = document.createElement("div");
+        lockedMsg.style.cssText = "padding: 10px; font-size: 12px; color: #5A6252; text-align: center;";
+        lockedMsg.textContent = "Vault is locked. Unlock to autofill.";
+        dropdownList.appendChild(lockedMsg);
+        return;
+      }
+
+      vaultEntries.forEach((entry) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "voltes-dropdown-item";
+        item.innerHTML = `
+          <div>
+            <strong>${entry.name}</strong>
+            <span>${entry.username}</span>
+          </div>
+          <span class="voltes-dropdown-fill">Autofill →</span>
+        `;
+        item.addEventListener("click", () => {
+          if (emailInput) emailInput.value = entry.username;
+          if (passInput) passInput.value = entry.password;
+          closeDropdown();
+        });
+        dropdownList.appendChild(item);
+      });
+    };
+
+    const renderVault = () => {
+      if (!vaultList || !vaultCount) return;
+      vaultCount.textContent = String(vaultEntries.length).padStart(2, "0");
+      vaultList.innerHTML = "";
+
+      vaultEntries.forEach((entry) => {
+        const isShown = revealedIds.has(entry.id);
+        const card = document.createElement("div");
+        card.className = "voltes-vault-item";
+        card.innerHTML = `
+          <div class="voltes-vault-item-top">
+            <div class="voltes-vault-item-id">
+              <div class="voltes-monogram" aria-hidden="true">${entry.monogram}</div>
+              <div>
+                <strong>${entry.name}</strong>
+                <span>${entry.username}</span>
+              </div>
+            </div>
+          </div>
+          <div class="voltes-vault-item-pass">
+            <span>${isShown ? entry.password : "•".repeat(Math.min(entry.password.length, 14))}</span>
+            <div class="voltes-vault-item-actions">
+              <button type="button" class="voltes-mini-btn" data-action="toggle">${isShown ? "Hide" : "Show"}</button>
+              <button type="button" class="voltes-mini-btn" data-action="copy">Copy</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('[data-action="toggle"]')?.addEventListener("click", () => {
+          if (revealedIds.has(entry.id)) revealedIds.delete(entry.id);
+          else revealedIds.add(entry.id);
+          renderVault();
+        });
+
+        card.querySelector('[data-action="copy"]')?.addEventListener("click", async (event) => {
+          const btn = event.currentTarget;
+          try {
+            await navigator.clipboard.writeText(entry.password);
+          } catch {
+            // Clipboard fallback ignored in restricted frames
+          }
+          if (btn instanceof HTMLButtonElement) {
+            btn.textContent = "Copied!";
+            setTimeout(() => {
+              btn.textContent = "Copy";
+            }, 1400);
+          }
+        });
+
+        vaultList.appendChild(card);
+      });
+    };
+
+    const openDropdown = () => {
+      renderDropdown();
+      if (dropdown) dropdown.hidden = false;
+      badgeButtons.forEach((btn) => btn.setAttribute("aria-expanded", "true"));
+    };
+
+    const closeDropdown = () => {
+      if (dropdown) dropdown.hidden = true;
+      badgeButtons.forEach((btn) => btn.setAttribute("aria-expanded", "false"));
+    };
+
+    badgeButtons.forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (dropdown?.hidden) openDropdown();
+        else closeDropdown();
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!dropdown?.hidden && !shell.contains(event.target)) {
+        closeDropdown();
+      } else if (!dropdown?.hidden && event.target instanceof Element && !event.target.closest(".voltes-field")) {
+        closeDropdown();
+      }
+    });
+
+    fillSampleBtn?.addEventListener("click", () => {
+      if (emailInput) emailInput.value = "new.hire@onlinejobs.ph";
+      if (passInput) passInput.value = "TacticalVault!2026";
+      closeDropdown();
+    });
+
+    loginForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = emailInput?.value.trim() || "demo@rexbelly.dev";
+      const pwd = passInput?.value || "";
+
+      closeDropdown();
+      if (loginView) loginView.hidden = true;
+      if (dashboardView) dashboardView.hidden = false;
+      if (loggedUserEl) loggedUserEl.textContent = email;
+      if (urlEl) urlEl.textContent = "https://www.onlinejobs.ph/dashboard";
+
+      const alreadySaved = vaultEntries.some(
+        (entry) => entry.username.toLowerCase() === email.toLowerCase() && entry.password === pwd,
+      );
+
+      if (!alreadySaved && !isLocked && saveCard) {
+        if (saveNameInput) saveNameInput.value = "onlinejobs.ph";
+        if (saveUserInput) saveUserInput.value = email;
+        if (savePassInput) savePassInput.value = pwd;
+        updateStrengthBadge();
+        saveCard.hidden = false;
+      }
+    });
+
+    signoutBtn?.addEventListener("click", () => {
+      if (dashboardView) dashboardView.hidden = true;
+      if (loginView) loginView.hidden = false;
+      if (saveCard) saveCard.hidden = true;
+      if (urlEl) urlEl.textContent = "https://www.onlinejobs.ph/login";
+    });
+
+    savePassInput?.addEventListener("input", updateStrengthBadge);
+
+    saveEyeBtn?.addEventListener("click", () => {
+      if (!savePassInput) return;
+      savePassInput.type = savePassInput.type === "password" ? "text" : "password";
+    });
+
+    saveDismissBtn?.addEventListener("click", () => {
+      if (saveCard) saveCard.hidden = true;
+    });
+
+    saveConfirmBtn?.addEventListener("click", () => {
+      const name = saveNameInput?.value.trim() || "onlinejobs.ph";
+      const username = saveUserInput?.value.trim() || "demo@rexbelly.dev";
+      const password = savePassInput?.value || "TacticalVault!2026";
+      const monogram = name
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .slice(0, 2)
+        .toUpperCase() || "VV";
+
+      const existing = vaultEntries.find((entry) => entry.username.toLowerCase() === username.toLowerCase());
+      if (existing) {
+        existing.name = name;
+        existing.password = password;
+      } else {
+        vaultEntries.unshift({
+          id: `entry-${Date.now()}`,
+          name,
+          monogram,
+          username,
+          password,
+        });
+      }
+
+      renderVault();
+      if (saveCard) saveCard.hidden = true;
+    });
+
+    lockBtn?.addEventListener("click", () => {
+      isLocked = true;
+      if (vaultUnlocked) vaultUnlocked.hidden = true;
+      if (vaultLocked) vaultLocked.hidden = false;
+      if (saveCard) saveCard.hidden = true;
+      closeDropdown();
+    });
+
+    unlockBtn?.addEventListener("click", () => {
+      isLocked = false;
+      if (vaultLocked) vaultLocked.hidden = true;
+      if (vaultUnlocked) vaultUnlocked.hidden = false;
+      renderVault();
+    });
+
+    renderVault();
+  })();
+</script>

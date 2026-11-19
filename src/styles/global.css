@@ -6965,3 +6965,208 @@ p {
     border-radius: 15px;
   }
 }
+
+/* Voltes IIV Featured Case Study & Projects Banner */
+.voltes-featured-banner {
+  margin-top: 32px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #F4F1EA;
+  border: 1.5px solid #4B5320;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: #1E2418;
+}
+
+.voltes-featured-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1 1 460px;
+}
+
+.voltes-featured-left img {
+  border-radius: 16px;
+  border: 1px solid #D8D3C6;
+  background: #FFFFFF;
+  flex: 0 0 auto;
+}
+
+.voltes-featured-left h3 {
+  margin: 4px 0 6px;
+  font-size: 20px;
+  color: #1E2418;
+}
+
+.voltes-featured-left p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4A5243;
+}
+
+.voltes-featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.voltes-case-study {
+  display: grid;
+  gap: 20px;
+  padding: 26px;
+  border-radius: 22px;
+  background: #F4F1EA;
+  border: 1.5px solid #4B5320;
+  color: #1E2418;
+}
+
+.voltes-case-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.voltes-case-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1 1 480px;
+}
+
+.voltes-case-identity img {
+  border-radius: 18px;
+  border: 1px solid #D8D3C6;
+  background: #FFFFFF;
+  flex: 0 0 auto;
+  box-shadow: 0 8px 20px -12px rgba(30, 36, 24, 0.25);
+}
+
+.voltes-case-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #4B5320;
+  margin-bottom: 4px;
+}
+
+.voltes-case-identity h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  line-height: 1.25;
+  color: #1E2418;
+}
+
+.voltes-case-identity p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4A5243;
+}
+
+.voltes-case-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.voltes-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #4B5320;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease);
+}
+
+.voltes-cta-primary:hover {
+  background: #556B2F;
+}
+
+.voltes-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #4B5320;
+  color: #4B5320;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s var(--ease);
+}
+
+.voltes-cta-secondary:hover {
+  background: #E4E7D8;
+}
+
+.voltes-engineering-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.voltes-eng-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid #D8D3C6;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.voltes-eng-num {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #E4E7D8;
+  color: #4B5320;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.voltes-eng-card h4 {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #1E2418;
+}
+
+.voltes-eng-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4A5243;
+}
+
+.voltes-eng-card code {
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #F4F1EA;
+  color: #4B5320;
+}
+
+@media (max-width: 900px) {
+  .voltes-engineering-grid {
+    grid-template-columns: 1fr;
+  }
+  .voltes-case-study,
+  .voltes-featured-banner {
+    padding: 18px;
+  }
+}

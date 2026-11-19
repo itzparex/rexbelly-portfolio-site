@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import "../styles/area-animations.css";
 import "../styles/techno-section.css";
+import VoltesIIVDemo from "../components/VoltesIIVDemo.astro";
 import {
   siClaude,
   siClickup,
@@ -244,23 +245,23 @@ const appsList = [
     name: "Voltes IIV",
     platform: "macOS Desktop App",
     language: "Python",
-    tagline: "Offline-first local password manager for macOS",
+    tagline: "Zero-Cloud Offline Password Manager & Browser Companion",
     description:
-      "A 100% local macOS password vault built with Python, native Cocoa (AppKit), and pywebview. Zero cloud servers, zero telemetry, Argon2id + AES-256-GCM encryption, built-in 2FA TOTP authenticator, Menu Bar mini-vault, Quick-Fill Spotlight overlay, and Touch ID support.",
-    icon: "/apps/voltes-iiv-icon.png",
+      "A 100% local macOS password vault built with Python, native Cocoa (AppKit), and PyWebView. Backed by Argon2id key derivation and AES-256-GCM authenticated encryption, macOS Touch ID integration, TOTP 2FA code generation, and zero cloud sync.",
+    icon: "/images/voltes-iiv-icon.png",
     repoUrl: "https://github.com/itzparex/voltes-iiv",
-    tags: ["Python", "AppKit / Cocoa", "Argon2id + AES-256-GCM", "Touch ID", "Offline-First"],
+    tags: ["Python", "AES-256-GCM", "Argon2id", "Chrome MV3", "macOS Native Messaging", "Zero-Cloud Security"],
   },
   {
     name: "Voltes IIV Extension",
-    platform: "Browser Extension",
-    language: "Companion",
-    tagline: "Browser companion for the Voltes IIV password vault",
+    platform: "Chrome Extension (MV3)",
+    language: "Native Messaging",
+    tagline: "Tab-scoped browser companion for Voltes IIV",
     description:
-      "Companion browser extension for Voltes IIV, connecting your browser to your 100% local, offline-first macOS password vault for seamless login autofill without cloud servers or third-party sync.",
-    icon: "/apps/voltes-iiv-icon.png",
-    status: "Companion to Voltes IIV",
-    tags: ["Browser Extension", "Autofill", "Local Vault", "Zero Cloud"],
+      "Manifest V3 extension featuring tabId-scoped chrome.storage.session to eliminate cross-tab leaks, SSO/OAuth filtering (triggers only on real password submissions), inline field autofill badges, and stdin/stdout JSON IPC over macOS Unix sockets.",
+    icon: "/images/voltes-iiv-icon.png",
+    status: "Companion to Voltes IIV.app",
+    tags: ["Chrome MV3", "tabId Session Isolation", "Unix Socket IPC", "Zero-Cloud Security"],
   },
 ];
 ---
@@ -800,6 +801,29 @@ const appsList = [
             </div>
           </section>
 
+          <section class="voltes-featured-banner project-reveal" aria-labelledby="voltes-projects-title">
+            <div class="voltes-featured-left">
+              <img src="/images/voltes-iiv-icon.png" alt="Voltes IIV app icon" width="64" height="64" loading="lazy" decoding="async" />
+              <div>
+                <span class="eyebrow">04 / FEATURED SOFTWARE &amp; SECURITY</span>
+                <h3 id="voltes-projects-title">Voltes IIV — Zero-Cloud Password Manager</h3>
+                <p>macOS desktop vault (Python + PyWebView, Argon2id + AES-256-GCM, Touch ID) paired with a Manifest V3 Chrome extension over Unix domain sockets.</p>
+                <div class="role-tags">
+                  <span>Python</span>
+                  <span>AES-256-GCM</span>
+                  <span>Argon2id</span>
+                  <span>Chrome MV3</span>
+                  <span>macOS Native Messaging</span>
+                  <span>Zero-Cloud Security</span>
+                </div>
+              </div>
+            </div>
+            <div class="voltes-featured-actions">
+              <button class="button button--primary" type="button" data-voltes-demo-jump>Try Interactive Demo <span aria-hidden="true">→</span></button>
+              <button class="button" type="button" data-voltes-arch-open>Architecture Breakdown</button>
+            </div>
+          </section>
+
         </section>
         </div>
 
@@ -807,11 +831,11 @@ const appsList = [
         <section class="section-wrap apps-section" id="apps" aria-labelledby="apps-title">
           <header class="project-hero">
             <div class="project-hero-copy">
-              <span class="project-hero-kicker">APPS <i></i> OPEN SOURCE</span>
+              <span class="project-hero-kicker">APPS <i></i> ZERO-CLOUD SOFTWARE</span>
               <h2 id="apps-title">Apps &amp; tools I build.</h2>
-              <p>Desktop utilities, software tools, and open-source GitHub repositories I created.</p>
+              <p>Desktop utilities, browser extensions, and local-first security tools built from scratch.</p>
               <div class="project-hero-counts" aria-label="Apps summary">
-                <span><b>{appsList.length.toString().padStart(2, "0")}</b> {appsList.length === 1 ? "app" : "apps & extensions"}</span>
+                <span><b>{appsList.length.toString().padStart(2, "0")}</b> apps &amp; extensions</span>
                 <i aria-hidden="true"></i>
                 <span><b>Local-first</b> software</span>
               </div>
@@ -820,6 +844,53 @@ const appsList = [
               {['01 10 11 00 01 10', '10 01 00 11 10 01', '11 00 10 01 11 00', '00 11 01 10 00 11', '10 10 01 00 11 01', '01 00 11 10 01 10', '11 10 00 01 10 00', '00 01 10 11 00 01'].map((column, index) => <span style={`--matrix-delay: ${index * -1.7}s; --matrix-duration: ${12 + index % 3}s`}>{column}</span>)}
             </div>
           </header>
+
+          <!-- Featured Case Study: Voltes IIV -->
+          <article class="voltes-case-study" aria-labelledby="voltes-case-title">
+            <div class="voltes-case-header">
+              <div class="voltes-case-identity">
+                <img src="/images/voltes-iiv-icon.png" alt="Voltes IIV app icon" width="76" height="76" loading="lazy" decoding="async" />
+                <div>
+                  <span class="voltes-case-kicker">FEATURED CASE STUDY · MACOS + CHROME MV3</span>
+                  <h3 id="voltes-case-title">Voltes IIV — Zero-Cloud Offline Password Manager &amp; Browser Companion</h3>
+                  <p>Hardware-backed macOS vault and tab-isolated Chrome extension communicating over length-prefixed JSON IPC and Unix domain sockets.</p>
+                </div>
+              </div>
+              <div class="voltes-case-cta">
+                <a class="voltes-cta-primary" href="#voltes-iiv-demo">Try Interactive Demo <span aria-hidden="true">↓</span></a>
+                <button type="button" class="voltes-cta-secondary" data-voltes-arch-open>Architecture Breakdown</button>
+              </div>
+            </div>
+
+            <div class="voltes-engineering-grid">
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">01</span>
+                <h4>Tab-Scoped Credential Capture</h4>
+                <p>Eliminates cross-tab storage leaks by keying <code>chrome.storage.session</code> strictly by <code>tabId</code>, isolating pending credentials per browser tab.</p>
+              </div>
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">02</span>
+                <h4>SSO / OAuth Filtering</h4>
+                <p>Triggers capture prompts only on real <code>&lt;input type="password"&gt;</code> form submissions so passwordless OAuth and magic-link flows never misfire.</p>
+              </div>
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">03</span>
+                <h4>Unix Socket Native Messaging</h4>
+                <p><code>native_host.py</code> bridges Chrome to the unlocked <code>Voltes IIV.app</code> process via stdin/stdout length-prefixed JSON over macOS Unix domain sockets.</p>
+              </div>
+            </div>
+
+            <div class="role-tags">
+              <span>Python</span>
+              <span>AES-256-GCM</span>
+              <span>Argon2id</span>
+              <span>Chrome MV3</span>
+              <span>macOS Native Messaging</span>
+              <span>Zero-Cloud Security</span>
+            </div>
+          </article>
+
+          <VoltesIIVDemo />
 
           <div class="apps-grid">
             {appsList.map((app) => (
@@ -1243,6 +1314,50 @@ const appsList = [
         <footer class="breakdown-nav">
           <button class="button" type="button" data-breakdown-prev>← Back</button>
           <span class="breakdown-count" data-breakdown-count>1 of 10</span>
+          <button class="button button--primary" type="button" data-breakdown-next>Next →</button>
+        </footer>
+      </div>
+    </dialog>
+    <dialog class="service-dialog breakdown-dialog" id="voltes-arch-dialog" aria-labelledby="voltes-arch-title">
+      <div class="service-dialog-shell">
+        <header class="service-dialog-header">
+          <div>
+            <span class="techno-badge">ZERO-CLOUD ARCHITECTURE</span>
+            <h2 id="voltes-arch-title">Voltes IIV — System Architecture</h2>
+            <p class="breakdown-byline"><img src="/images/voltes-iiv-icon.png" alt="" width="24" height="24" loading="lazy" /><span>Voltes IIV · macOS + Chrome MV3</span></p>
+            <p class="breakdown-intro">Three isolated layers working together locally on macOS with zero cloud servers or telemetry.</p>
+          </div>
+          <button class="service-dialog-close" type="button" data-breakdown-close aria-label="Close architecture breakdown">×</button>
+        </header>
+        <div class="service-dialog-content breakdown-content" aria-live="polite">
+          <article class="breakdown-step" data-breakdown-step>
+            <h3>1. macOS Desktop Vault (Voltes IIV.app)</h3>
+            <dl class="breakdown-notes">
+              <div><dt>Runtime</dt><dd>Python + PyWebView desktop application with native macOS Cocoa (<code>AppKit</code>) and <code>LocalAuthentication</code> for Touch ID / Apple Watch unlock.</dd></div>
+              <div><dt>Cryptography</dt><dd>Master key derived with <strong>Argon2id</strong> (<code>memory_cost=65536</code>, <code>iterations=3</code>, <code>lanes=4</code>) and vault encrypted via <strong>AES-256-GCM</strong> with a fresh 16-byte salt and 12-byte nonce per save.</dd></div>
+              <div><dt>Storage &amp; Packaging</dt><dd>Single encrypted file (<code>~/.local_vault/vault.enc</code>) locked to <code>0600</code> owner-only permissions, distributable as a standalone macOS <code>.app</code> / <code>.dmg</code>.</dd></div>
+            </dl>
+          </article>
+          <article class="breakdown-step" data-breakdown-step hidden>
+            <h3>2. Chrome Extension (Manifest V3)</h3>
+            <dl class="breakdown-notes">
+              <div><dt>Tab-Scoped Isolation</dt><dd>Pending captured logins are stored in <code>chrome.storage.session</code> keyed strictly by <code>tabId</code>, eliminating cross-tab credential leaks.</dd></div>
+              <div><dt>SSO / OAuth Filtering</dt><dd>Content scripts trigger capture only on real <code>&lt;input type="password"&gt;</code> form submissions, preventing false prompts on passwordless OAuth or magic-link flows.</dd></div>
+              <div><dt>Inline UI</dt><dd>Injects army-green inline field badges for one-click autofill and a floating post-login <strong>Save login?</strong> card with live entropy/crack-time estimation.</dd></div>
+            </dl>
+          </article>
+          <article class="breakdown-step" data-breakdown-step hidden>
+            <h3>3. Native Messaging Bridge (native_host.py)</h3>
+            <dl class="breakdown-notes">
+              <div><dt>IPC Protocol</dt><dd>Chrome spawns <code>native_host.py</code> using stdin/stdout 4-byte little-endian length-prefixed JSON framing.</dd></div>
+              <div><dt>Unix Domain Sockets</dt><dd>The bridge forwards requests over a local macOS Unix domain socket directly to the unlocked <code>Voltes IIV.app</code> daemon—zero HTTP ports, zero cloud calls.</dd></div>
+              <div><dt>Fail-Closed Security</dt><dd>When the vault is locked or logged off, the socket stops serving decrypted entries immediately and requires Touch ID or Master Password re-authentication.</dd></div>
+            </dl>
+          </article>
+        </div>
+        <footer class="breakdown-nav">
+          <button class="button" type="button" data-breakdown-prev>← Back</button>
+          <span class="breakdown-count" data-breakdown-count>1 of 3</span>
           <button class="button button--primary" type="button" data-breakdown-next>Next →</button>
         </footer>
       </div>
@@ -1953,6 +2068,15 @@ const appsList = [
       };
       setupStepper("#breakdown-dialog", "[data-breakdown-open]", "#breakdown");
       setupStepper("#gallery-dialog", "[data-gallery-open]", "#gallery");
+      setupStepper("#voltes-arch-dialog", "[data-voltes-arch-open]", "#voltes-architecture");
+      document.querySelectorAll("[data-voltes-demo-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activateTab("apps");
+          requestAnimationFrame(() => {
+            document.querySelector("#voltes-iiv-demo")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+          });
+        });
+      });
       document.querySelectorAll("[data-rotator]").forEach((box) => {
         const stage = box.querySelector(".rotator-stage") || box;
         const slides = [...stage.querySelectorAll(".rotator-slide")];
