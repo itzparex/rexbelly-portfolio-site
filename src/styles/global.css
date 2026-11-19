@@ -7119,6 +7119,57 @@ p {
   gap: 14px;
 }
 
+.voltes-engineering-grid--5 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+.voltes-case-subhead h4 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4B5320;
+}
+
+.voltes-tech-stack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.voltes-stack-item {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid #D8D3C6;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.voltes-stack-item strong {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #4B5320;
+}
+
+.voltes-stack-item span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4A5243;
+}
+
+.voltes-stack-item code {
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #F4F1EA;
+  color: #4B5320;
+}
+
 .voltes-eng-card {
   padding: 16px;
   border-radius: 14px;
@@ -7162,7 +7213,8 @@ p {
 }
 
 @media (max-width: 900px) {
-  .voltes-engineering-grid {
+  .voltes-engineering-grid,
+  .voltes-tech-stack {
     grid-template-columns: 1fr;
   }
   .voltes-case-study,

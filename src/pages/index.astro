@@ -851,9 +851,9 @@ const appsList = [
               <div class="voltes-case-identity">
                 <img src="/images/voltes-iiv-icon.png" alt="Voltes IIV app icon" width="76" height="76" loading="lazy" decoding="async" />
                 <div>
-                  <span class="voltes-case-kicker">FEATURED CASE STUDY · MACOS + CHROME MV3</span>
-                  <h3 id="voltes-case-title">Voltes IIV — Zero-Cloud Offline Password Manager &amp; Browser Companion</h3>
-                  <p>Hardware-backed macOS vault and tab-isolated Chrome extension communicating over length-prefixed JSON IPC and Unix domain sockets.</p>
+                  <span class="voltes-case-kicker">FEATURED CASE STUDY · ZERO-TRUST LOCAL ARCHITECTURE</span>
+                  <h3 id="voltes-case-title">Voltes IIV — Zero-Cloud Offline Password Manager</h3>
+                  <p>A zero-cloud, offline-first password manager and browser companion built for macOS and Google Chrome, engineered around a strict zero-trust local architecture.</p>
                 </div>
               </div>
               <div class="voltes-case-cta">
@@ -862,21 +862,50 @@ const appsList = [
               </div>
             </div>
 
-            <div class="voltes-engineering-grid">
+            <div class="voltes-case-subhead">
+              <h4>Architectural Highlights</h4>
+            </div>
+
+            <div class="voltes-engineering-grid voltes-engineering-grid--5">
               <div class="voltes-eng-card">
                 <span class="voltes-eng-num">01</span>
-                <h4>Tab-Scoped Credential Capture</h4>
-                <p>Eliminates cross-tab storage leaks by keying <code>chrome.storage.session</code> strictly by <code>tabId</code>, isolating pending credentials per browser tab.</p>
+                <h4>Zero-Cloud Security Model</h4>
+                <p>Eliminates cloud database exposure by storing all encrypted credentials locally in a single SQLite/<code>.vault</code> file protected by <strong>Argon2id</strong> key derivation and <strong>AES-256-GCM</strong> authenticated encryption.</p>
               </div>
               <div class="voltes-eng-card">
                 <span class="voltes-eng-num">02</span>
-                <h4>SSO / OAuth Filtering</h4>
-                <p>Triggers capture prompts only on real <code>&lt;input type="password"&gt;</code> form submissions so passwordless OAuth and magic-link flows never misfire.</p>
+                <h4>macOS Hardware-Backed Auth</h4>
+                <p>Integrates native <strong>macOS LocalAuthentication</strong> (Touch ID and system password prompt) directly into the Python/PyWebView desktop core (<code>Voltes IIV.app</code>).</p>
               </div>
               <div class="voltes-eng-card">
                 <span class="voltes-eng-num">03</span>
-                <h4>Unix Socket Native Messaging</h4>
-                <p><code>native_host.py</code> bridges Chrome to the unlocked <code>Voltes IIV.app</code> process via stdin/stdout length-prefixed JSON over macOS Unix domain sockets.</p>
+                <h4>Secure Native Messaging IPC</h4>
+                <p>Connects the Chrome extension (Manifest V3) to the local desktop session via length-prefixed JSON over Unix standard I/O streams (<code>native_host.py</code>), backed by strict extension ID allowlisting.</p>
+              </div>
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">04</span>
+                <h4>Closed Shadow DOM Isolation</h4>
+                <p>Renders inline autofill badges and the floating <strong>Save login?</strong> card inside isolated <strong>Shadow DOM</strong> roots, preventing webpage CSS overrides and unauthorized script inspection of form values.</p>
+              </div>
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">05</span>
+                <h4>Active Session Lockout</h4>
+                <p>Implements immediate in-memory key zeroization upon clicking <strong><code>⏻ Log Off</code></strong> (<code>⌘L</code>), ensuring zero credentials linger in browser storage or stale tab memory.</p>
+              </div>
+            </div>
+
+            <div class="voltes-tech-stack" aria-label="Voltes IIV tech stack">
+              <div class="voltes-stack-item">
+                <strong>Desktop App</strong>
+                <span>Python, PyWebView, PyInstaller, Cryptography (Argon2id / AES-256-GCM), pynput</span>
+              </div>
+              <div class="voltes-stack-item">
+                <strong>Browser Extension</strong>
+                <span>Chrome Manifest V3, Service Workers, Native Messaging, Shadow DOM, ES6</span>
+              </div>
+              <div class="voltes-stack-item">
+                <strong>Design &amp; Aesthetics</strong>
+                <span>Warm Alabaster (<code>#F4F1EA</code>) and Army Green (<code>#4B5320</code>) tactical UI design</span>
               </div>
             </div>
 
