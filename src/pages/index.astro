@@ -2066,8 +2066,8 @@ const appsList = [
           document.addEventListener("click", (e) => { const b = e.target.closest(openSel); if (b) openBreakdown(b); });
           bPrev.addEventListener("click", () => showBreakdown(bIndex - 1));
           bNext.addEventListener("click", () => showBreakdown(bIndex + 1));
-          breakdown.querySelector("[data-breakdown-close]").addEventListener("click", () => breakdown.close());
-          breakdown.querySelector("[data-breakdown-contact]").addEventListener("click", () => {
+          breakdown.querySelector("[data-breakdown-close]")?.addEventListener("click", () => breakdown.close());
+          breakdown.querySelector("[data-breakdown-contact]")?.addEventListener("click", () => {
             bToContact = true;
             breakdown.close();
             activateTab("contact");
