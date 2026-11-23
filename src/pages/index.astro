@@ -210,8 +210,110 @@ const funnelGroups = [
   },
 ];
 
+const adGroups = [
+  {
+    id: "tour-flex-ads",
+    name: "Tour Flex",
+    subtitle: "Golf Gloves, Driving Range Bag, Golf Cart Phone Mount & Golf Pants",
+    ads: [
+      {
+        title: "Golf Glove — Macro Comparison",
+        product: "Performance Golf Glove",
+        angle: "Product comparison",
+        image: "/ads/tour-flex/tf-glove-comparison.jpg",
+      },
+      {
+        title: "Golf Glove — Product Dissection",
+        product: "Performance Golf Glove",
+        angle: "Problem-aware anatomy",
+        image: "/ads/tour-flex/tf-glove-dissection.jpg",
+      },
+      {
+        title: "Driving Range Bag — 14 vs 5",
+        product: "Driving Range Bag",
+        angle: "Product hero contrast",
+        image: "/ads/tour-flex/tf-range-bag-hero.jpg",
+      },
+      {
+        title: "Driving Range Bag — Mechanism Stack",
+        product: "Driving Range Bag",
+        angle: "Benefit explainer",
+        image: "/ads/tour-flex/tf-range-bag-mechanism.jpg",
+      },
+      {
+        title: "Phone Mount — Magazine Split",
+        product: "Golf Cart Phone Mount",
+        angle: "Minimalist editorial",
+        image: "/ads/tour-flex/tf-phone-mount-editorial.jpg",
+      },
+      {
+        title: "Phone Mount — Magnetic Advantage",
+        product: "Golf Cart Phone Mount",
+        angle: "Before & after comparison",
+        image: "/ads/tour-flex/tf-phone-mount-comparison.jpg",
+      },
+      {
+        title: "Golf Pants — Price Transparency",
+        product: "Tour Flex Golf Pants",
+        angle: "Value breakdown",
+        image: "/ads/tour-flex/tf-pants-price-transparency.jpg",
+      },
+      {
+        title: "Golf Pants — Before & After Fit",
+        product: "Tour Flex Golf Pants",
+        angle: "Visual transformation",
+        image: "/ads/tour-flex/tf-pants-before-after.jpg",
+      },
+    ],
+  },
+  {
+    id: "garden-monkeys-ads",
+    name: "Garden Monkeys",
+    subtitle: "Harvesting Apron & Gardening Overalls",
+    ads: [
+      {
+        title: "Harvesting Apron — Awareness Style",
+        product: "Harvesting Apron",
+        angle: "Problem-aware presentation",
+        image: "/ads/garden-monkeys/gm-apron-awareness.jpg",
+      },
+      {
+        title: "Harvesting Apron — Whiteboard Breakdown",
+        product: "Harvesting Apron",
+        angle: "Educational whiteboard",
+        image: "/ads/garden-monkeys/gm-apron-whiteboard.jpg",
+      },
+      {
+        title: "Harvesting Apron — Annotated Callout",
+        product: "Harvesting Apron",
+        angle: "Movement & feature callout",
+        image: "/ads/garden-monkeys/gm-apron-callout.jpg",
+      },
+      {
+        title: "Gardening Overalls — The Kneeling Tax",
+        product: "Gardening Overalls",
+        angle: "Pain-point hook",
+        image: "/ads/garden-monkeys/gm-overalls-kneeling-tax.jpg",
+      },
+      {
+        title: "Gardening Overalls — Before & After",
+        product: "Gardening Overalls",
+        angle: "Comfort comparison",
+        image: "/ads/garden-monkeys/gm-overalls-before-after.jpg",
+      },
+      {
+        title: "Gardening Overalls — Goodbye Strapped Pads",
+        product: "Gardening Overalls",
+        angle: "Built-in knee pad contrast",
+        image: "/ads/garden-monkeys/gm-overalls-knee-pads.jpg",
+      },
+    ],
+  },
+];
+
 const funnelCount = funnelGroups.reduce((total, group) => total + group.projects.length, 0);
-const projectCount = storefrontProjects.length + websiteProjects.length + funnelCount;
+const adCount = adGroups.reduce((total, group) => total + group.ads.length, 0);
+const projectCount = storefrontProjects.length + websiteProjects.length + funnelCount + adCount;
 
 const services = [
   {
@@ -233,10 +335,10 @@ const services = [
   {
     number: "03",
     id: "email-design",
-    eyebrow: "EMAIL MARKETING · VISUALS",
+    eyebrow: "EMAIL MARKETING · AD CREATIVES · VISUALS",
     title: "Email Marketing & Graphic Design",
-    description: "Klaviyo campaigns, email automation, and campaign visuals.",
-    skills: ["Klaviyo", "Email automation", "Campaign design", "Graphic design"],
+    description: "Klaviyo campaigns, email automation, static image ads, and campaign visuals.",
+    skills: ["Klaviyo", "Email automation", "Static image ads", "Campaign & graphic design"],
   },
 ];
 
@@ -664,6 +766,8 @@ const appsList = [
                 <span><b>{websiteProjects.length.toString().padStart(2, "0")}</b> websites</span>
                 <i aria-hidden="true"></i>
                 <span><b>{funnelCount.toString().padStart(2, "0")}</b> product pages</span>
+                <i aria-hidden="true"></i>
+                <span><b>{adCount.toString().padStart(2, "0")}</b> image ads</span>
               </div>
             </div>
             <div class="project-matrix" aria-hidden="true">
@@ -688,6 +792,10 @@ const appsList = [
               <button type="button" class="project-filter" data-project-filter="funnels" aria-pressed="false">
                 <svg class="project-filter-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16l-6.2 7.1v5.5l-3.6 1.9v-7.4L4 5Z" /></svg>
                 <span class="project-filter-label">Product Pages</span><span class="project-filter-count">{funnelCount.toString().padStart(2, "0")}</span>
+              </button>
+              <button type="button" class="project-filter" data-project-filter="ads" aria-pressed="false">
+                <svg class="project-filter-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><circle cx="9" cy="10" r="1.5" /><path d="m20.5 16-4.8-4.8-4.5 4.5-2.7-2.7L3.5 18" /></svg>
+                <span class="project-filter-label">Image Ads</span><span class="project-filter-count">{adCount.toString().padStart(2, "0")}</span>
               </button>
             </div>
           </div>
@@ -801,11 +909,65 @@ const appsList = [
             </div>
           </section>
 
+          <section class="project-group project-reveal" data-project-group="ads" aria-labelledby="ads-title">
+            <div class="project-group-heading">
+              <div><span class="eyebrow">04 / AD CREATIVES</span><h3 id="ads-title">Static image ads by brand</h3></div>
+              <p>Direct-response static image ads designed for Meta/Facebook campaigns across Tour Flex and Garden Monkeys. Click any ad to inspect full size.</p>
+            </div>
+            <div class="funnel-groups">
+              {adGroups.map((adGroup) => (
+                <section class="funnel-group" aria-labelledby={`${adGroup.id}-title`}>
+                  <div class="funnel-group-heading">
+                    <div><span class="eyebrow">BRAND CAMPAIGNS · {adGroup.ads.length.toString().padStart(2, "0")} CREATIVES</span><h4 id={`${adGroup.id}-title`}>{adGroup.name}</h4></div>
+                    <div class="funnel-group-actions">
+                      {adGroup.ads.length > 3 && (
+                        <button class="rail-toggle" type="button" data-rail-toggle={adGroup.id} aria-expanded="false">
+                          <span class="rail-toggle-label">View all {adGroup.ads.length} ads</span><span aria-hidden="true">↗</span>
+                        </button>
+                      )}
+                      <div class="rail-controls" aria-label={`${adGroup.name} image ads`}>
+                        <button type="button" data-rail-scroll={adGroup.id} data-direction="previous" aria-label={`Scroll ${adGroup.name} ads left`}>←</button>
+                        <button type="button" data-rail-scroll={adGroup.id} data-direction="next" aria-label={`Scroll ${adGroup.name} ads right`}>→</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="funnel-rail" id={adGroup.id}>
+                    <div class="funnel-track">
+                      {adGroup.ads.map((ad, index) => (
+                        <article class:list={["funnel-card", "ad-card", index > 2 && "is-extra", "project-reveal"]}>
+                          <button
+                            type="button"
+                            class="funnel-card-visual ad-card-visual"
+                            data-ad-lightbox-open
+                            data-ad-src={ad.image}
+                            data-ad-title={ad.title}
+                            data-ad-brand={adGroup.name}
+                            data-ad-product={ad.product}
+                            data-ad-angle={ad.angle}
+                            aria-label={`View ${adGroup.name} ad: ${ad.title}`}
+                          >
+                            <img src={ad.image} alt={`${adGroup.name} ${ad.title} static image ad`} loading="lazy" decoding="async" width="800" height="1000" />
+                            <span class="funnel-card-open" aria-hidden="true">⤢</span>
+                          </button>
+                          <div class="funnel-card-copy">
+                            <span class="funnel-card-brand">{adGroup.name} <i aria-hidden="true">·</i> {ad.product}</span>
+                            <h5>{ad.title}</h5>
+                            <div class="role-tags"><span>{ad.angle}</span><span>Static Ad</span></div>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              ))}
+            </div>
+          </section>
+
           <section class="voltes-featured-banner project-reveal" aria-labelledby="voltes-projects-title">
             <div class="voltes-featured-left">
               <img src="/images/voltes-iiv-icon.png" alt="Voltes IIV app icon" width="64" height="64" loading="lazy" decoding="async" />
               <div>
-                <span class="eyebrow">04 / FEATURED SOFTWARE &amp; SECURITY</span>
+                <span class="eyebrow">05 / FEATURED SOFTWARE &amp; SECURITY</span>
                 <h3 id="voltes-projects-title">Voltes IIV — Zero-Cloud Password Manager</h3>
                 <p>macOS desktop vault (Python + PyWebView, Argon2id + AES-256-GCM, Touch ID) paired with a Manifest V3 Chrome extension over Unix domain sockets.</p>
                 <div class="role-tags">
@@ -989,13 +1151,21 @@ const appsList = [
                       <div><h4>Process</h4><ol>{(service.id === "website-shopify" ? ["Understand the audience and offer", "Plan the structure and visual direction", "Design, build, and test the experience", "Launch and refine"] : service.id === "research-copy" ? ["Review customer language and objections", "Shape the offer and message", "Write and organize the key assets"] : ["Clarify the campaign goal", "Plan the message and creative", "Build, test, and improve the assets"]).map((step) => <li>{step}</li>)}</ol></div>
                       <div><h4>Included</h4><ul>{service.skills.map((skill) => <li>{skill}</li>)}</ul></div>
                     </div>
-                    <div class="service-detail-examples"><h4>Relevant work</h4><div>{(service.id === "website-shopify" ? [{ name: "PunkRIDE", url: "https://www.punkride.com/en-uk" }, { name: "TripNinja", url: "https://tripninja.io/" }, { name: "Evolve Flooring", url: "https://evolveflooring.ca/" }] : service.id === "research-copy" ? [{ name: "Garden Monkeys", url: "https://www.gardenmonkeys.com/" }, { name: "Tour Flex", url: "https://19thtourflex.com/" }] : [{ name: "Winx Wheels", url: "https://winxwheels.com/" }]).map((example) => <a href={example.url} target="_blank" rel="noopener noreferrer">{example.name} <span aria-hidden="true">↗</span></a>)}</div></div>
+                    <div class="service-detail-examples"><h4>Relevant work</h4><div>{(service.id === "website-shopify" ? [{ name: "PunkRIDE", url: "https://www.punkride.com/en-uk" }, { name: "TripNinja", url: "https://tripninja.io/" }, { name: "Evolve Flooring", url: "https://evolveflooring.ca/" }] : service.id === "research-copy" ? [{ name: "Garden Monkeys", url: "https://www.gardenmonkeys.com/" }, { name: "Tour Flex", url: "https://19thtourflex.com/" }] : [{ name: "Winx Wheels", url: "https://winxwheels.com/" }, { name: "Tour Flex", url: "https://19thtourflex.com/" }, { name: "Garden Monkeys", url: "https://www.gardenmonkeys.com/" }]).map((example) => <a href={example.url} target="_blank" rel="noopener noreferrer">{example.name} <span aria-hidden="true">↗</span></a>)}</div></div>
                     {service.id === "website-shopify" && (
                       <div class="service-detail-examples">
                         <h4>How I build a product page</h4>
                         <div class="page-process-cta">
                           <button class="button" type="button" data-breakdown-open>See a page broken down section by section <span aria-hidden="true">→</span></button>
                           <button class="button" type="button" data-gallery-open>See the product image gallery <span aria-hidden="true">→</span></button>
+                        </div>
+                      </div>
+                    )}
+                    {service.id === "email-design" && (
+                      <div class="service-detail-examples">
+                        <h4>Sample ad creatives</h4>
+                        <div class="page-process-cta">
+                          <button class="button" type="button" data-ads-jump>See sample image ads by brand <span aria-hidden="true">→</span></button>
                         </div>
                       </div>
                     )}
@@ -1389,6 +1559,20 @@ const appsList = [
           <span class="breakdown-count" data-breakdown-count>1 of 3</span>
           <button class="button button--primary" type="button" data-breakdown-next>Next →</button>
         </footer>
+      </div>
+    </dialog>
+    <dialog class="service-dialog ad-lightbox-dialog" id="ad-lightbox-dialog" aria-labelledby="ad-lightbox-title">
+      <div class="service-dialog-shell">
+        <header class="service-dialog-header">
+          <div>
+            <span class="eyebrow section-kicker" id="ad-lightbox-meta">STATIC IMAGE AD</span>
+            <h2 id="ad-lightbox-title">Ad Creative</h2>
+          </div>
+          <button class="service-dialog-close" type="button" data-ad-lightbox-close aria-label="Close ad preview">×</button>
+        </header>
+        <div class="service-dialog-content ad-lightbox-content">
+          <img id="ad-lightbox-img" src="" alt="" decoding="async" />
+        </div>
       </div>
     </dialog>
     <dialog class="service-dialog" id="service-dialog" aria-labelledby="service-dialog-title">
@@ -2106,6 +2290,51 @@ const appsList = [
           });
         });
       });
+      document.querySelectorAll("[data-ads-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activateTab("projects");
+          const adsFilter = document.querySelector('[data-project-filter="ads"]');
+          if (adsFilter instanceof HTMLElement) adsFilter.click();
+          requestAnimationFrame(() => {
+            document.querySelector("#ads-title")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+          });
+        });
+      });
+      const adLightbox = document.querySelector("#ad-lightbox-dialog");
+      if (adLightbox) {
+        const adImg = adLightbox.querySelector("#ad-lightbox-img");
+        const adTitle = adLightbox.querySelector("#ad-lightbox-title");
+        const adMeta = adLightbox.querySelector("#ad-lightbox-meta");
+        const adClose = adLightbox.querySelector("[data-ad-lightbox-close]");
+        let adOpener = null;
+        document.addEventListener("click", (event) => {
+          const trigger = event.target instanceof Element ? event.target.closest("[data-ad-lightbox-open]") : null;
+          if (!trigger) return;
+          adOpener = trigger;
+          if (adImg instanceof HTMLImageElement) {
+            adImg.src = trigger.getAttribute("data-ad-src") || "";
+            adImg.alt = trigger.getAttribute("data-ad-title") || "Ad creative preview";
+          }
+          if (adTitle) adTitle.textContent = trigger.getAttribute("data-ad-title") || "Ad Creative";
+          if (adMeta) {
+            const brand = trigger.getAttribute("data-ad-brand") || "";
+            const product = trigger.getAttribute("data-ad-product") || "";
+            const angle = trigger.getAttribute("data-ad-angle") || "";
+            adMeta.textContent = [brand, product, angle].filter(Boolean).join(" · ");
+          }
+          if (!adLightbox.open) adLightbox.showModal();
+          adClose?.focus();
+        });
+        adClose?.addEventListener("click", () => adLightbox.close());
+        adLightbox.addEventListener("click", (event) => {
+          if (event.target !== adLightbox) return;
+          const r = adLightbox.getBoundingClientRect();
+          if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) adLightbox.close();
+        });
+        adLightbox.addEventListener("close", () => {
+          adOpener?.focus();
+        });
+      }
       document.querySelectorAll("[data-rotator]").forEach((box) => {
         const stage = box.querySelector(".rotator-stage") || box;
         const slides = [...stage.querySelectorAll(".rotator-slide")];
