@@ -3,6 +3,7 @@ import "../styles/global.css";
 import "../styles/area-animations.css";
 import "../styles/techno-section.css";
 import VoltesIIVDemo from "../components/VoltesIIVDemo.astro";
+import adsCatalog from "../data/ads-catalog.json";
 import {
   siClaude,
   siClickup,
@@ -210,109 +211,14 @@ const funnelGroups = [
   },
 ];
 
-const adGroups = [
-  {
-    id: "tour-flex-ads",
-    name: "Tour Flex",
-    subtitle: "Golf Gloves, Driving Range Bag, Golf Cart Phone Mount & Golf Pants",
-    ads: [
-      {
-        title: "Golf Glove — Macro Comparison",
-        product: "Performance Golf Glove",
-        angle: "Product comparison",
-        image: "/ads/tour-flex/tf-glove-comparison.jpg",
-      },
-      {
-        title: "Golf Glove — Product Dissection",
-        product: "Performance Golf Glove",
-        angle: "Problem-aware anatomy",
-        image: "/ads/tour-flex/tf-glove-dissection.jpg",
-      },
-      {
-        title: "Driving Range Bag — 14 vs 5",
-        product: "Driving Range Bag",
-        angle: "Product hero contrast",
-        image: "/ads/tour-flex/tf-range-bag-hero.jpg",
-      },
-      {
-        title: "Driving Range Bag — Mechanism Stack",
-        product: "Driving Range Bag",
-        angle: "Benefit explainer",
-        image: "/ads/tour-flex/tf-range-bag-mechanism.jpg",
-      },
-      {
-        title: "Phone Mount — Magazine Split",
-        product: "Golf Cart Phone Mount",
-        angle: "Minimalist editorial",
-        image: "/ads/tour-flex/tf-phone-mount-editorial.jpg",
-      },
-      {
-        title: "Phone Mount — Magnetic Advantage",
-        product: "Golf Cart Phone Mount",
-        angle: "Before & after comparison",
-        image: "/ads/tour-flex/tf-phone-mount-comparison.jpg",
-      },
-      {
-        title: "Golf Pants — Price Transparency",
-        product: "Tour Flex Golf Pants",
-        angle: "Value breakdown",
-        image: "/ads/tour-flex/tf-pants-price-transparency.jpg",
-      },
-      {
-        title: "Golf Pants — Before & After Fit",
-        product: "Tour Flex Golf Pants",
-        angle: "Visual transformation",
-        image: "/ads/tour-flex/tf-pants-before-after.jpg",
-      },
-    ],
-  },
-  {
-    id: "garden-monkeys-ads",
-    name: "Garden Monkeys",
-    subtitle: "Harvesting Apron & Gardening Overalls",
-    ads: [
-      {
-        title: "Harvesting Apron — Awareness Style",
-        product: "Harvesting Apron",
-        angle: "Problem-aware presentation",
-        image: "/ads/garden-monkeys/gm-apron-awareness.jpg",
-      },
-      {
-        title: "Harvesting Apron — Whiteboard Breakdown",
-        product: "Harvesting Apron",
-        angle: "Educational whiteboard",
-        image: "/ads/garden-monkeys/gm-apron-whiteboard.jpg",
-      },
-      {
-        title: "Harvesting Apron — Annotated Callout",
-        product: "Harvesting Apron",
-        angle: "Movement & feature callout",
-        image: "/ads/garden-monkeys/gm-apron-callout.jpg",
-      },
-      {
-        title: "Gardening Overalls — The Kneeling Tax",
-        product: "Gardening Overalls",
-        angle: "Pain-point hook",
-        image: "/ads/garden-monkeys/gm-overalls-kneeling-tax.jpg",
-      },
-      {
-        title: "Gardening Overalls — Before & After",
-        product: "Gardening Overalls",
-        angle: "Comfort comparison",
-        image: "/ads/garden-monkeys/gm-overalls-before-after.jpg",
-      },
-      {
-        title: "Gardening Overalls — Goodbye Strapped Pads",
-        product: "Gardening Overalls",
-        angle: "Built-in knee pad contrast",
-        image: "/ads/garden-monkeys/gm-overalls-knee-pads.jpg",
-      },
-    ],
-  },
-];
+const adBrands = ["Tour Flex", "Garden Monkeys", "Campaign Angles"].map((brand) => ({
+  brand,
+  packs: adsCatalog.filter((pack) => pack.brand === brand),
+  total: adsCatalog.filter((pack) => pack.brand === brand).reduce((sum, pack) => sum + pack.count, 0),
+}));
 
 const funnelCount = funnelGroups.reduce((total, group) => total + group.projects.length, 0);
-const adCount = adGroups.reduce((total, group) => total + group.ads.length, 0);
+const adCount = adsCatalog.reduce((total, pack) => total + pack.count, 0);
 const projectCount = storefrontProjects.length + websiteProjects.length + funnelCount + adCount;
 
 const services = [
@@ -911,52 +817,38 @@ const appsList = [
 
           <section class="project-group project-reveal" data-project-group="ads" aria-labelledby="ads-title">
             <div class="project-group-heading">
-              <div><span class="eyebrow">04 / AD CREATIVES</span><h3 id="ads-title">Static image ads by brand</h3></div>
-              <p>Direct-response static image ads designed for Meta/Facebook campaigns across Tour Flex and Garden Monkeys. Click any ad to inspect full size.</p>
+              <div><span class="eyebrow">04 / AD CREATIVES · {adCount} TOTAL</span><h3 id="ads-title">Static image ads by brand</h3></div>
+              <p>Organized into product ad packs so the page stays fast—click any pack below to browse all creatives on demand.</p>
             </div>
-            <div class="funnel-groups">
-              {adGroups.map((adGroup) => (
-                <section class="funnel-group" aria-labelledby={`${adGroup.id}-title`}>
-                  <div class="funnel-group-heading">
-                    <div><span class="eyebrow">BRAND CAMPAIGNS · {adGroup.ads.length.toString().padStart(2, "0")} CREATIVES</span><h4 id={`${adGroup.id}-title`}>{adGroup.name}</h4></div>
-                    <div class="funnel-group-actions">
-                      {adGroup.ads.length > 3 && (
-                        <button class="rail-toggle" type="button" data-rail-toggle={adGroup.id} aria-expanded="false">
-                          <span class="rail-toggle-label">View all {adGroup.ads.length} ads</span><span aria-hidden="true">↗</span>
-                        </button>
-                      )}
-                      <div class="rail-controls" aria-label={`${adGroup.name} image ads`}>
-                        <button type="button" data-rail-scroll={adGroup.id} data-direction="previous" aria-label={`Scroll ${adGroup.name} ads left`}>←</button>
-                        <button type="button" data-rail-scroll={adGroup.id} data-direction="next" aria-label={`Scroll ${adGroup.name} ads right`}>→</button>
-                      </div>
-                    </div>
+            <div class="ad-brands-stack">
+              {adBrands.map((brandGroup) => (
+                <section class="ad-brand-section" aria-labelledby={`ad-brand-${brandGroup.brand.toLowerCase().replace(/\s+/g, "-")}`}>
+                  <div class="ad-brand-head">
+                    <h4 id={`ad-brand-${brandGroup.brand.toLowerCase().replace(/\s+/g, "-")}`}>{brandGroup.brand}</h4>
+                    <span class="ad-brand-total">{brandGroup.total} creatives</span>
                   </div>
-                  <div class="funnel-rail" id={adGroup.id}>
-                    <div class="funnel-track">
-                      {adGroup.ads.map((ad, index) => (
-                        <article class:list={["funnel-card", "ad-card", index > 2 && "is-extra", "project-reveal"]}>
-                          <button
-                            type="button"
-                            class="funnel-card-visual ad-card-visual"
-                            data-ad-lightbox-open
-                            data-ad-src={ad.image}
-                            data-ad-title={ad.title}
-                            data-ad-brand={adGroup.name}
-                            data-ad-product={ad.product}
-                            data-ad-angle={ad.angle}
-                            aria-label={`View ${adGroup.name} ad: ${ad.title}`}
-                          >
-                            <img src={ad.image} alt={`${adGroup.name} ${ad.title} static image ad`} loading="lazy" decoding="async" width="800" height="1000" />
-                            <span class="funnel-card-open" aria-hidden="true">⤢</span>
+                  <div class="ad-packs-grid">
+                    {brandGroup.packs.map((pack) => (
+                      <article class="ad-pack-card">
+                        <button
+                          type="button"
+                          class="ad-pack-cover"
+                          data-ad-pack-open={pack.id}
+                          aria-label={`Browse all ${pack.count} ${pack.brand} ${pack.title} image ads`}
+                        >
+                          <img src={pack.cover} alt={`${pack.brand} ${pack.title} ad preview`} loading="lazy" decoding="async" width="720" height="720" />
+                          <span class="ad-pack-badge">{pack.count} Ads</span>
+                        </button>
+                        <div class="ad-pack-copy">
+                          <span class="funnel-card-brand">{pack.brand}</span>
+                          <h5>{pack.title}</h5>
+                          <p>{pack.subtitle}</p>
+                          <button type="button" class="ad-pack-btn" data-ad-pack-open={pack.id}>
+                            Browse all {pack.count} ads <span aria-hidden="true">→</span>
                           </button>
-                          <div class="funnel-card-copy">
-                            <span class="funnel-card-brand">{adGroup.name} <i aria-hidden="true">·</i> {ad.product}</span>
-                            <h5>{ad.title}</h5>
-                            <div class="role-tags"><span>{ad.angle}</span><span>Static Ad</span></div>
-                          </div>
-                        </article>
-                      ))}
-                    </div>
+                        </div>
+                      </article>
+                    ))}
                   </div>
                 </section>
               ))}
@@ -1561,20 +1453,40 @@ const appsList = [
         </footer>
       </div>
     </dialog>
-    <dialog class="service-dialog ad-lightbox-dialog" id="ad-lightbox-dialog" aria-labelledby="ad-lightbox-title">
+    <dialog class="service-dialog ad-pack-dialog" id="ad-pack-dialog" aria-labelledby="ad-pack-title">
       <div class="service-dialog-shell">
         <header class="service-dialog-header">
           <div>
-            <span class="eyebrow section-kicker" id="ad-lightbox-meta">STATIC IMAGE AD</span>
-            <h2 id="ad-lightbox-title">Ad Creative</h2>
+            <span class="eyebrow section-kicker" id="ad-pack-meta">AD CREATIVE PACK</span>
+            <h2 id="ad-pack-title">Ad Pack</h2>
           </div>
-          <button class="service-dialog-close" type="button" data-ad-lightbox-close aria-label="Close ad preview">×</button>
+          <button class="service-dialog-close" type="button" data-ad-pack-close aria-label="Close ad pack gallery">×</button>
         </header>
-        <div class="service-dialog-content ad-lightbox-content">
-          <img id="ad-lightbox-img" src="" alt="" decoding="async" />
+        <div class="service-dialog-content ad-pack-dialog-body">
+          <div class="ad-pack-grid-view" data-ad-pack-grid-view>
+            <div class="ad-pack-thumbs" data-ad-pack-thumbs></div>
+            <div class="ad-pack-more-wrap" data-ad-pack-more-wrap hidden>
+              <button type="button" class="button button--primary" data-ad-pack-more>Load more ads</button>
+            </div>
+          </div>
+          <div class="ad-pack-zoom-view" data-ad-pack-zoom-view hidden>
+            <div class="ad-pack-zoom-bar">
+              <button type="button" class="button" data-ad-pack-back>← Back to grid</button>
+              <span class="ad-pack-zoom-count" data-ad-pack-zoom-count>1 of 1</span>
+              <div class="ad-pack-zoom-nav">
+                <button type="button" class="button" data-ad-pack-prev>← Prev</button>
+                <button type="button" class="button button--primary" data-ad-pack-next>Next →</button>
+              </div>
+            </div>
+            <div class="ad-pack-zoom-stage">
+              <img data-ad-pack-zoom-img src="" alt="" decoding="async" />
+              <p class="ad-pack-zoom-label" data-ad-pack-zoom-label></p>
+            </div>
+          </div>
         </div>
       </div>
     </dialog>
+    <script type="application/json" id="ads-catalog-data" set:html={JSON.stringify(adsCatalog)}></script>
     <dialog class="service-dialog" id="service-dialog" aria-labelledby="service-dialog-title">
       <div class="service-dialog-shell">
         <header class="service-dialog-header">
@@ -2300,39 +2212,113 @@ const appsList = [
           });
         });
       });
-      const adLightbox = document.querySelector("#ad-lightbox-dialog");
-      if (adLightbox) {
-        const adImg = adLightbox.querySelector("#ad-lightbox-img");
-        const adTitle = adLightbox.querySelector("#ad-lightbox-title");
-        const adMeta = adLightbox.querySelector("#ad-lightbox-meta");
-        const adClose = adLightbox.querySelector("[data-ad-lightbox-close]");
-        let adOpener = null;
+      const adPackDialog = document.querySelector("#ad-pack-dialog");
+      const adsCatalogNode = document.querySelector("#ads-catalog-data");
+      if (adPackDialog && adsCatalogNode?.textContent) {
+        const catalogList = JSON.parse(adsCatalogNode.textContent);
+        const packMap = new Map(catalogList.map((p) => [p.id, p]));
+        const packTitle = adPackDialog.querySelector("#ad-pack-title");
+        const packMeta = adPackDialog.querySelector("#ad-pack-meta");
+        const packClose = adPackDialog.querySelector("[data-ad-pack-close]");
+        const gridView = adPackDialog.querySelector("[data-ad-pack-grid-view]");
+        const thumbsEl = adPackDialog.querySelector("[data-ad-pack-thumbs]");
+        const moreWrap = adPackDialog.querySelector("[data-ad-pack-more-wrap]");
+        const moreBtn = adPackDialog.querySelector("[data-ad-pack-more]");
+        const zoomView = adPackDialog.querySelector("[data-ad-pack-zoom-view]");
+        const zoomImg = adPackDialog.querySelector("[data-ad-pack-zoom-img]");
+        const zoomLabel = adPackDialog.querySelector("[data-ad-pack-zoom-label]");
+        const zoomCount = adPackDialog.querySelector("[data-ad-pack-zoom-count]");
+        const backBtn = adPackDialog.querySelector("[data-ad-pack-back]");
+        const prevBtn = adPackDialog.querySelector("[data-ad-pack-prev]");
+        const nextBtn = adPackDialog.querySelector("[data-ad-pack-next]");
+        const PAGE_SIZE = 24;
+        let currentPack = null;
+        let renderedCount = 0;
+        let zoomIndex = 0;
+        let packOpener = null;
+
+        const renderNextBatch = () => {
+          if (!currentPack || !thumbsEl || !moreWrap || !moreBtn) return;
+          const nextItems = currentPack.items.slice(renderedCount, renderedCount + PAGE_SIZE);
+          nextItems.forEach((item, offset) => {
+            const itemIndex = renderedCount + offset;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "ad-pack-thumb";
+            btn.innerHTML = `<img src="${item.src}" alt="${item.label}" loading="lazy" decoding="async" />`;
+            btn.addEventListener("click", () => openZoom(itemIndex));
+            thumbsEl.appendChild(btn);
+          });
+          renderedCount += nextItems.length;
+          const remaining = currentPack.items.length - renderedCount;
+          if (remaining > 0) {
+            moreWrap.hidden = false;
+            moreBtn.textContent = `Load more (${remaining} remaining)`;
+          } else {
+            moreWrap.hidden = true;
+          }
+        };
+
+        const openZoom = (index) => {
+          if (!currentPack || !zoomView || !gridView || !zoomImg) return;
+          zoomIndex = Math.max(0, Math.min(currentPack.items.length - 1, index));
+          const item = currentPack.items[zoomIndex];
+          gridView.hidden = true;
+          zoomView.hidden = false;
+          if (zoomImg instanceof HTMLImageElement) {
+            zoomImg.src = item.src;
+            zoomImg.alt = item.label;
+          }
+          if (zoomLabel) zoomLabel.textContent = item.label;
+          if (zoomCount) zoomCount.textContent = `${zoomIndex + 1} of ${currentPack.items.length}`;
+          if (prevBtn instanceof HTMLButtonElement) prevBtn.disabled = zoomIndex === 0;
+          if (nextBtn instanceof HTMLButtonElement) nextBtn.disabled = zoomIndex === currentPack.items.length - 1;
+        };
+
+        const showGrid = () => {
+          if (zoomView) zoomView.hidden = true;
+          if (gridView) gridView.hidden = false;
+        };
+
         document.addEventListener("click", (event) => {
-          const trigger = event.target instanceof Element ? event.target.closest("[data-ad-lightbox-open]") : null;
+          const trigger = event.target instanceof Element ? event.target.closest("[data-ad-pack-open]") : null;
           if (!trigger) return;
-          adOpener = trigger;
-          if (adImg instanceof HTMLImageElement) {
-            adImg.src = trigger.getAttribute("data-ad-src") || "";
-            adImg.alt = trigger.getAttribute("data-ad-title") || "Ad creative preview";
-          }
-          if (adTitle) adTitle.textContent = trigger.getAttribute("data-ad-title") || "Ad Creative";
-          if (adMeta) {
-            const brand = trigger.getAttribute("data-ad-brand") || "";
-            const product = trigger.getAttribute("data-ad-product") || "";
-            const angle = trigger.getAttribute("data-ad-angle") || "";
-            adMeta.textContent = [brand, product, angle].filter(Boolean).join(" · ");
-          }
-          if (!adLightbox.open) adLightbox.showModal();
-          adClose?.focus();
+          const packId = trigger.getAttribute("data-ad-pack-open");
+          const pack = packMap.get(packId);
+          if (!pack) return;
+          packOpener = trigger;
+          currentPack = pack;
+          renderedCount = 0;
+          if (thumbsEl) thumbsEl.innerHTML = "";
+          if (packTitle) packTitle.textContent = `${pack.brand} — ${pack.title}`;
+          if (packMeta) packMeta.textContent = `${pack.count} UNIQUE CREATIVES · ${pack.subtitle}`;
+          showGrid();
+          renderNextBatch();
+          if (!adPackDialog.open) adPackDialog.showModal();
+          packClose?.focus();
         });
-        adClose?.addEventListener("click", () => adLightbox.close());
-        adLightbox.addEventListener("click", (event) => {
-          if (event.target !== adLightbox) return;
-          const r = adLightbox.getBoundingClientRect();
-          if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) adLightbox.close();
+
+        moreBtn?.addEventListener("click", renderNextBatch);
+        backBtn?.addEventListener("click", showGrid);
+        prevBtn?.addEventListener("click", () => openZoom(zoomIndex - 1));
+        nextBtn?.addEventListener("click", () => openZoom(zoomIndex + 1));
+        packClose?.addEventListener("click", () => adPackDialog.close());
+
+        adPackDialog.addEventListener("keydown", (event) => {
+          if (zoomView && !zoomView.hidden) {
+            if (event.key === "ArrowLeft") { event.preventDefault(); openZoom(zoomIndex - 1); }
+            if (event.key === "ArrowRight") { event.preventDefault(); openZoom(zoomIndex + 1); }
+          }
         });
-        adLightbox.addEventListener("close", () => {
-          adOpener?.focus();
+
+        adPackDialog.addEventListener("click", (event) => {
+          if (event.target !== adPackDialog) return;
+          const r = adPackDialog.getBoundingClientRect();
+          if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) adPackDialog.close();
+        });
+
+        adPackDialog.addEventListener("close", () => {
+          packOpener?.focus();
         });
       }
       document.querySelectorAll("[data-rotator]").forEach((box) => {
