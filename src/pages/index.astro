@@ -271,6 +271,17 @@ const appsList = [
     status: "Companion to Voltes IIV.app",
     tags: ["Chrome MV3", "tabId Session Isolation", "Unix Socket IPC", "Zero-Cloud Security"],
   },
+  {
+    name: "SnapFlow",
+    platform: "Chrome & Edge Extension (MV3)",
+    language: "TypeScript · IndexedDB",
+    tagline: "Local-First Full-Page Screenshot, Multi-Device Simulator & Screen Recorder",
+    description:
+      "A zero-backend Manifest V3 browser studio combining sticky-header-free full-page capture, Titanium hardware framing, Chrome Debugger multi-device viewport emulation, and offscreen MediaRecorder tab/screen video recording stored 100% locally in IndexedDB.",
+    icon: "/images/snapflow-icon.png",
+    status: "In Review · Chrome Web Store & Edge Add-ons",
+    tags: ["Chrome MV3", "TypeScript", "IndexedDB", "Debugger API", "Offscreen MediaRecorder", "Polar.sh"],
+  },
 ];
 ---
 
@@ -974,6 +985,80 @@ const appsList = [
           </article>
 
           <VoltesIIVDemo />
+
+          <!-- Featured Case Study: SnapFlow -->
+          <article class="voltes-case-study" id="snapflow-case-study" aria-labelledby="snapflow-case-title" style="margin-top: 2.5rem;">
+            <div class="voltes-case-header">
+              <div class="voltes-case-identity">
+                <img src="/images/snapflow-icon.png" alt="SnapFlow extension icon" width="76" height="76" loading="lazy" decoding="async" style="border-radius: 18px;" />
+                <div>
+                  <span class="voltes-case-kicker">FEATURED CASE STUDY · ZERO-BACKEND BROWSER STUDIO</span>
+                  <h3 id="snapflow-case-title">SnapFlow — Local-First Capture, Device Simulator &amp; Screen Recorder</h3>
+                  <p>A zero-backend Manifest V3 extension for Chrome and Microsoft Edge consolidating full-page screenshot stitching, interactive multi-device viewport emulation, Titanium hardware mockups, and local screen recording.</p>
+                </div>
+              </div>
+              <div class="voltes-case-cta">
+                <span class="app-status-pill">In Review · Chrome &amp; Edge Stores</span>
+              </div>
+            </div>
+
+            <div class="voltes-case-subhead">
+              <h4>Architectural Highlights</h4>
+            </div>
+
+            <div class="voltes-engineering-grid voltes-engineering-grid--5">
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">01</span>
+                <h4>Zero-Backend Local Storage</h4>
+                <p>Stores all high-resolution PNG captures, annotated projects, and WebM/MP4/GIF recordings locally in <strong>IndexedDB</strong> with <code>unlimitedStorage</code>—zero cloud uploads and $0 server overhead.</p>
+              </div>
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">02</span>
+                <h4>Smart Sticky-Header Cleanup</h4>
+                <p>Runs a lightweight DOM pass via <code>scripting</code> and <code>activeTab</code> to neutralize <code>fixed</code> and <code>sticky</code> elements after the first scroll frame, eliminating duplicate navigation bars on long captures.</p>
+              </div>
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">03</span>
+                <h4>Multi-Device Debugger Emulation</h4>
+                <p>Leverages Chrome’s <code>debugger</code> protocol and scoped <code>declarativeNetRequest</code> rules to emulate iPhone, iPad, and MacBook viewports with touch events side-by-side.</p>
+              </div>
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">04</span>
+                <h4>MV3 Offscreen Media Pipeline</h4>
+                <p>Uses dedicated <code>offscreen</code> documents with <code>tabCapture</code> and <code>MediaRecorder</code> for uninterrupted tab/desktop audio-video recording, timeline trimming, and local downloads.</p>
+              </div>
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">05</span>
+                <h4>Serverless Polar.sh Licensing</h4>
+                <p>Ships with 3 free exports and zero sign-up; Pro upgrades validate client-side directly against Polar’s Customer Portal license-key endpoints.</p>
+              </div>
+            </div>
+
+            <div class="voltes-tech-stack" aria-label="SnapFlow tech stack">
+              <div class="voltes-stack-item">
+                <strong>Extension Core</strong>
+                <span>Chrome &amp; Edge Manifest V3, TypeScript, Service Workers, Offscreen Documents</span>
+              </div>
+              <div class="voltes-stack-item">
+                <strong>Browser &amp; Media APIs</strong>
+                <span>Debugger, TabCapture, Scripting, DeclarativeNetRequest, IndexedDB, MediaRecorder</span>
+              </div>
+              <div class="voltes-stack-item">
+                <strong>Studio &amp; Monetization</strong>
+                <span>Titanium Hardware Mockups, Annotation Canvas, Polar.sh Client-Side License Validation</span>
+              </div>
+            </div>
+
+            <div class="role-tags">
+              <span>Chrome MV3</span>
+              <span>Edge Add-ons</span>
+              <span>TypeScript</span>
+              <span>IndexedDB</span>
+              <span>Debugger API</span>
+              <span>Zero-Cloud Architecture</span>
+              <span>Polar.sh</span>
+            </div>
+          </article>
 
           <div class="apps-grid">
             {appsList.map((app) => (
