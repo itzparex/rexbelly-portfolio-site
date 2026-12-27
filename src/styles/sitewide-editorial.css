@@ -126,11 +126,37 @@ main,
 }
 
 .hero .techno-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   padding: 6px 13px;
+}
+
+.hero .techno-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 999px;
+  background: var(--techno-accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--techno-accent), transparent 35%);
+  animation: ed-dot-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes ed-dot-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--techno-accent), transparent 30%);
+    opacity: 0.92;
+  }
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--techno-accent), transparent 100%);
+    opacity: 1;
+  }
 }
 
 .techno-home .hero-subtitle {
@@ -204,12 +230,12 @@ main,
   transform: translate(2px, -2px);
 }
 
-/* Staggered jepoy.dev-inspired blur-rise entrance on Homepage Hero */
+/* Staggered jepoy.dev-inspired entrance on Homepage Hero — instant LCP (h1 never starts opacity: 0) */
 @keyframes ed-blur-rise {
   from {
     opacity: 0;
-    transform: translateY(20px);
-    filter: blur(6px);
+    transform: translateY(18px);
+    filter: blur(5px);
   }
   to {
     opacity: 1;
@@ -218,24 +244,244 @@ main,
   }
 }
 
+@keyframes ed-lcp-rise {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
 .hero .techno-badge {
   animation: ed-blur-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
 }
 
 .hero .techno-title {
-  animation: ed-blur-rise 760ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both !important;
+  opacity: 1 !important;
+  filter: none !important;
+  animation: ed-lcp-rise 640ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
 }
 
 .hero .hero-subtitle {
-  animation: ed-blur-rise 740ms cubic-bezier(0.16, 1, 0.3, 1) 190ms both !important;
+  animation: ed-blur-rise 740ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both !important;
 }
 
 .hero .hero-proof {
-  animation: ed-blur-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+  animation: ed-blur-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) 190ms both;
 }
 
 .hero .techno-actions {
-  animation: ed-blur-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) 330ms both;
+  animation: ed-blur-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) 250ms both;
+}
+
+/* Prevent legacy .scroll-reveal class from hiding above-the-fold cards or fighting motion-fx.js */
+.techno-home .scroll-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* =====================================================================
+ * 2b. JEPOY.DEV MOTION — Rotating Perimeter Beam, Ambient Step Loop, Micro-Interactions
+ * ===================================================================== */
+
+@property --edge-run {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes ed-edge-run {
+  to {
+    --edge-run: 360deg;
+  }
+}
+
+:root {
+  --ed-beam-tail: rgba(0, 115, 138, 0.14);
+  --ed-beam-head: rgba(0, 115, 138, 0.88);
+  --ed-beam-core: #67e8f9;
+}
+
+:root[data-theme="dark"] {
+  --ed-beam-tail: rgba(103, 232, 249, 0.18);
+  --ed-beam-head: rgba(103, 232, 249, 0.94);
+  --ed-beam-core: #ffffff;
+}
+
+body.framework-page {
+  --ed-beam-tail: rgba(94, 72, 46, 0.14);
+  --ed-beam-head: rgba(122, 92, 58, 0.88);
+  --ed-beam-core: #f3e4cf;
+}
+
+:root[data-theme="dark"] body.framework-page {
+  --ed-beam-tail: rgba(228, 213, 195, 0.18);
+  --ed-beam-head: rgba(228, 213, 195, 0.92);
+  --ed-beam-core: #ffffff;
+}
+
+:is(
+  .hero .techno-cta,
+  .funnel-cta,
+  .ed-editorial-btn,
+  .ed-ads-section .ad-pack-btn,
+  .ed-proof-section .page-process-cta .button--primary,
+  .voltes-cta-primary,
+  .framework-primary-action
+) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Let spring JS drive magnetic transform without fighting a CSS transform transition */
+[data-magnetic-bound="1"] {
+  transition-property: background-color, border-color, color, box-shadow, opacity !important;
+}
+
+[data-magnetic-bound="1"]:hover {
+  transform: none;
+}
+
+:is(
+  .hero .techno-cta,
+  .funnel-cta,
+  .ed-editorial-btn,
+  .ed-ads-section .ad-pack-btn,
+  .ed-proof-section .page-process-cta .button--primary,
+  .voltes-cta-primary,
+  .framework-primary-action
+)::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background: conic-gradient(
+    from var(--edge-run),
+    transparent 0deg,
+    transparent 232deg,
+    var(--ed-beam-tail) 282deg,
+    var(--ed-beam-head) 332deg,
+    var(--ed-beam-core) 350deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: ed-edge-run 3.2s linear infinite;
+}
+
+.hero .techno-cta:not(.techno-cta--primary)::after {
+  opacity: 0.62;
+  transition: opacity 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hero .techno-cta:not(.techno-cta--primary):hover::after {
+  opacity: 1;
+}
+
+/* Ambient sequential step-highlight loop (10s cycle, 2s stagger across 5 steps) */
+@keyframes ed-step-cycle {
+  0%, 100% {
+    border-color: var(--line);
+    background-color: transparent;
+    box-shadow: none;
+  }
+  8%, 16% {
+    border-color: var(--techno-accent);
+    background-color: color-mix(in srgb, var(--techno-accent), transparent 86%);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--techno-accent), transparent 72%);
+  }
+  26% {
+    border-color: var(--line);
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+@keyframes ed-step-row-cycle {
+  0%, 100% {
+    opacity: 0.86;
+  }
+  8%, 16% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 0.86;
+  }
+}
+
+.dashboard-process .process-steps li {
+  animation: ed-step-row-cycle 10s ease-in-out infinite;
+}
+
+.dashboard-process .process-steps li .ps-icon {
+  animation: ed-step-cycle 10s ease-in-out infinite;
+  transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.dashboard-process .process-steps li:nth-child(1),
+.dashboard-process .process-steps li:nth-child(1) .ps-icon {
+  animation-delay: 0s;
+}
+
+.dashboard-process .process-steps li:nth-child(2),
+.dashboard-process .process-steps li:nth-child(2) .ps-icon {
+  animation-delay: 2s;
+}
+
+.dashboard-process .process-steps li:nth-child(3),
+.dashboard-process .process-steps li:nth-child(3) .ps-icon {
+  animation-delay: 4s;
+}
+
+.dashboard-process .process-steps li:nth-child(4),
+.dashboard-process .process-steps li:nth-child(4) .ps-icon {
+  animation-delay: 6s;
+}
+
+.dashboard-process .process-steps li:nth-child(5),
+.dashboard-process .process-steps li:nth-child(5) .ps-icon {
+  animation-delay: 8s;
+}
+
+.dashboard-process .process-steps:hover li,
+.dashboard-process .process-steps:hover li .ps-icon {
+  animation-play-state: paused;
+}
+
+/* Smooth gap-expansion inline links */
+:is(.dashboard-card-link, .profile-contact, .ed-ledger-foot) {
+  transition:
+    gap 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+:is(.dashboard-card-link, .profile-contact):hover,
+.ed-ledger-row:hover .ed-ledger-foot {
+  gap: 12px;
+}
+
+/* Springy utility controls (sidebar nav, theme toggle, social buttons) */
+:is(.side-nav .nav-link, .sidebar-socials a, .theme-toggle, .framework-home-link) {
+  transition:
+    transform 340ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+/* Tab panel smooth switch upgrade */
+.tab-panel.is-motion-entering {
+  animation: none;
 }
 
 /* Lift readable copy sizing in Dashboard bento cards */
@@ -493,18 +739,36 @@ body.framework-page .framework-primary-action {
 
 @media (prefers-reduced-motion: reduce) {
   .hero .techno-badge,
+  .hero .techno-badge::before,
   .hero .techno-title,
   .hero .hero-subtitle,
   .hero .hero-proof,
-  .hero .techno-actions {
+  .hero .techno-actions,
+  .dashboard-process .process-steps li,
+  .dashboard-process .process-steps li .ps-icon {
     animation: none !important;
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
   }
 
+  :is(
+    .hero .techno-cta,
+    .funnel-cta,
+    .ed-editorial-btn,
+    .ed-ads-section .ad-pack-btn,
+    .ed-proof-section .page-process-cta .button--primary,
+    .voltes-cta-primary,
+    .framework-primary-action
+  )::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
   .techno-home .techno-cta,
-  .techno-home .techno-cta span[aria-hidden="true"] {
-    transition: none;
+  .techno-home .techno-cta span[aria-hidden="true"],
+  :is(.dashboard-card-link, .profile-contact, .ed-ledger-foot),
+  :is(.side-nav .nav-link, .sidebar-socials a, .theme-toggle, .framework-home-link) {
+    transition: none !important;
   }
 }
