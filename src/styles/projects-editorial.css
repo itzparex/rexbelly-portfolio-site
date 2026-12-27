@@ -1,0 +1,1124 @@
+/* Projects — Segmented Filter Dock + 5 Unique Bold-Sans Magazine Chapters
+ * Inherits incumbent theme tokens across :root (light), .techno-home, and [data-theme="dark"].
+ * Native sans font family ONLY — editorial hierarchy built via bold weight (700–800), scale, and whitespace.
+ */
+
+/* =====================================================================
+ * 0. IRONCLAD REVEAL SAFEGUARD + LIGHT-MODE HERO CONTRAST + CHAPTER BREAKS
+ * ===================================================================== */
+
+.has-project-reveal #panel-projects .project-group,
+.has-project-reveal #panel-projects .project-group.project-reveal,
+.has-project-reveal #panel-projects .project-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Fix invisible white-on-white hero counts/kicker in Light Mode */
+:root.techno-home .project-hero-kicker {
+  color: var(--techno-accent);
+}
+
+:root.techno-home .project-hero-kicker i,
+:root.techno-home .project-hero-counts > i {
+  background: var(--techno-accent);
+  opacity: 0.55;
+}
+
+:root.techno-home .project-hero-copy > p,
+:root.techno-home .project-hero-counts {
+  color: var(--ink-soft);
+}
+
+:root.techno-home .project-hero-counts b {
+  color: var(--ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Strong architectural chapter dividers & fixed heading hierarchy */
+.work-section .project-group {
+  margin-top: clamp(56px, 6vw, 84px);
+  padding-top: clamp(36px, 4.4vw, 52px);
+  border-top: 1px solid var(--line-strong);
+  scroll-margin-top: 40px;
+}
+
+.work-section .project-group:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.work-section .project-group-heading {
+  margin-bottom: clamp(28px, 3.4vw, 42px);
+  gap: 16px 32px;
+}
+
+.work-section .project-group-heading .eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.work-section .project-group-heading h3 {
+  font-family: inherit;
+  font-size: clamp(2.1rem, 3.4vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  color: var(--ink);
+  margin: 6px 0 0;
+}
+
+.work-section .project-group-heading > p {
+  max-width: 44ch;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* Dark-mode theming for Voltes featured banner below Ch 05 */
+:root[data-theme="dark"] .work-section .voltes-featured-banner {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--ink);
+  box-shadow: 0 20px 44px -28px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="dark"] .work-section .voltes-featured-banner .eyebrow {
+  color: var(--techno-accent);
+}
+
+:root[data-theme="dark"] .work-section .voltes-featured-banner h3 {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .work-section .voltes-featured-banner p {
+  color: var(--ink-soft);
+}
+
+:root[data-theme="dark"] .work-section .voltes-featured-banner .role-tags span {
+  background: var(--techno-pill);
+  border-color: var(--techno-border);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .work-section .voltes-featured-banner .button--primary {
+  background: var(--techno-button);
+  border-color: var(--techno-button);
+  color: var(--techno-button-ink);
+}
+
+:root[data-theme="dark"] .work-section .voltes-featured-banner .button:not(.button--primary) {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+/* =====================================================================
+ * 1. STATIC SEGMENTED GLASS FILTER DOCK (zero floating collisions)
+ * ===================================================================== */
+
+.work-section .project-filters-slot {
+  position: static !important;
+  top: auto !important;
+  min-height: 0 !important;
+  padding-top: 0 !important;
+  margin-top: 0;
+  margin-bottom: clamp(32px, 4vw, 48px);
+  pointer-events: auto;
+}
+
+:root .project-filters,
+:root.techno-home .project-filters {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 6px;
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: 0 12px 32px -18px rgba(10, 18, 28, 0.24);
+  max-width: 100%;
+  position: static;
+}
+
+:root.techno-home .project-filters {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--techno-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+:root[data-theme="dark"].techno-home .project-filters {
+  background: rgba(8, 18, 32, 0.86);
+  border-color: rgba(0, 240, 255, 0.22);
+  box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.65);
+}
+
+:root .project-filters > .project-filter,
+:root.techno-home .project-filters > .project-filter {
+  flex: 1 1 0;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: none;
+  transform: none !important;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Strip any inherited border/fill from inactive tabs inside the outer capsule */
+:root .project-filters > .project-filter:not(.is-active):not(:hover):not(:focus-visible),
+:root.techno-home .project-filters > .project-filter:not(.is-active):not(:hover):not(:focus-visible),
+:root[data-theme="dark"].techno-home .project-filters > .project-filter:not(.is-active):not(:hover):not(:focus-visible) {
+  border: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root .project-filter .project-filter-icon,
+:root.techno-home .project-filter .project-filter-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  color: inherit;
+  opacity: 0.82;
+}
+
+:root .project-filter .project-filter-label,
+:root.techno-home .project-filter .project-filter-label {
+  white-space: nowrap;
+  line-height: 1;
+}
+
+:root .project-filter .project-filter-count,
+:root.techno-home .project-filter .project-filter-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  opacity: 0.68;
+  color: inherit;
+}
+
+:root .project-filters > .project-filter:hover,
+:root.techno-home .project-filters > .project-filter:hover {
+  background: var(--surface-soft);
+  border: 0;
+  color: var(--ink);
+}
+
+:root .project-filters > .project-filter:hover .project-filter-icon,
+:root .project-filters > .project-filter:hover .project-filter-count,
+:root.techno-home .project-filters > .project-filter:hover .project-filter-icon,
+:root.techno-home .project-filters > .project-filter:hover .project-filter-count {
+  opacity: 1;
+}
+
+/* Unmistakable high-contrast active capsule */
+:root .project-filters > .project-filter.is-active,
+:root.techno-home .project-filters > .project-filter.is-active {
+  background: var(--ink);
+  border: 0;
+  color: var(--surface);
+  font-weight: 700;
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.38);
+}
+
+:root[data-theme="dark"].techno-home .project-filters > .project-filter.is-active {
+  background: var(--techno-button);
+  border: 0;
+  color: var(--techno-button-ink);
+  box-shadow: 0 4px 18px -6px rgba(103, 232, 249, 0.55);
+}
+
+:root .project-filter.is-active .project-filter-icon,
+:root .project-filter.is-active .project-filter-count,
+:root.techno-home .project-filter.is-active .project-filter-icon,
+:root.techno-home .project-filter.is-active .project-filter-count {
+  color: inherit;
+  opacity: 0.92;
+}
+
+:root .project-filters > .project-filter:focus-visible,
+:root.techno-home .project-filters > .project-filter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  transform: none !important;
+}
+
+/* =====================================================================
+ * 2. CHAPTER 01 — SHOPIFY STOREFRONTS (Alternating Zig-Zag Lookbook)
+ * ===================================================================== */
+
+.ed-storefronts-list {
+  display: grid;
+  gap: clamp(36px, 4.2vw, 56px);
+}
+
+.ed-zig-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.6vw, 54px);
+  align-items: center;
+  padding-top: clamp(28px, 3.4vw, 44px);
+  border-top: 1px solid var(--line);
+}
+
+.ed-zig-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ed-zig-row--flip .ed-zig-plate {
+  order: 2;
+}
+
+.ed-zig-row--flip .ed-zig-copy {
+  order: 1;
+}
+
+.ed-zig-plate {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  overflow: hidden;
+  box-shadow: 0 20px 44px -28px rgba(10, 18, 28, 0.35);
+  transition: border-color 240ms cubic-bezier(0.16, 1, 0.3, 1), transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-zig-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-zig-plate:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 28px 56px -26px rgba(10, 18, 28, 0.42);
+}
+
+.ed-zig-plate:hover img {
+  transform: scale(1.028);
+}
+
+.ed-zig-plate:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Hover-only caption so artwork breathes without duplicate CTA clutter */
+.ed-plate-pill {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(14, 18, 24, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f8f7f3;
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-zig-plate:hover .ed-plate-pill,
+.ed-zig-plate:focus-visible .ed-plate-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ed-plate-pill svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ed-zig-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ed-zig-title {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 2.4vw, 2.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.ed-zig-desc {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.ed-inline-meta {
+  margin: 2px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-meta-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.ed-meta-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  display: inline-block;
+}
+
+.ed-editorial-btn {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-editorial-btn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-editorial-btn:hover {
+  background: var(--ink);
+  color: var(--surface);
+  transform: translateY(-1px);
+}
+
+.ed-editorial-btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.ed-editorial-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =====================================================================
+ * 3. CHAPTER 02 — BUSINESS WEBSITES (Swiss Monograph Index Ledger)
+ * ===================================================================== */
+
+.ed-websites-ledger {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-strong);
+}
+
+.ed-ledger-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 300px;
+  gap: clamp(18px, 3vw, 40px);
+  align-items: center;
+  padding: clamp(22px, 2.8vw, 32px) 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-ledger-row:hover {
+  background: var(--surface-soft);
+}
+
+.ed-ledger-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.ed-ledger-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  align-self: start;
+  padding-top: 6px;
+}
+
+.ed-ledger-row:hover .ed-ledger-num {
+  color: var(--accent);
+}
+
+.ed-ledger-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ed-ledger-title {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.1vw, 1.95rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.ed-ledger-desc {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--ink-soft);
+}
+
+.ed-ledger-foot {
+  margin: 4px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ed-ledger-domain {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.ed-ledger-foot svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-ledger-row:hover .ed-ledger-foot svg {
+  transform: translate(2px, -2px);
+}
+
+.ed-ledger-thumb {
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 12px 26px -20px rgba(10, 18, 28, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.ed-ledger-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-ledger-row:hover .ed-ledger-thumb img {
+  transform: scale(1.04);
+}
+
+/* =====================================================================
+ * 4. CHAPTER 03 — PRODUCT PAGES (Full-Width 3-Up Proof Strips)
+ * ===================================================================== */
+
+.ed-proof-section .funnel-group-heading {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.ed-proof-section .funnel-group-heading .eyebrow {
+  display: none;
+}
+
+.ed-proof-section .funnel-group-heading h4 {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+:root .ed-proof-section .rail-toggle,
+:root.techno-home .ed-proof-section .rail-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root .ed-proof-section .rail-toggle:hover,
+:root.techno-home .ed-proof-section .rail-toggle:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+:root .ed-proof-section .funnel-card,
+:root.techno-home .ed-proof-section .funnel-card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+:root .ed-proof-section .funnel-card:hover,
+:root.techno-home .ed-proof-section .funnel-card:hover {
+  border-color: transparent;
+  box-shadow: none;
+  transform: translateY(-2px);
+}
+
+.ed-proof-section .funnel-card-visual {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--surface-soft);
+}
+
+/* Hover-only corner arrow so product screenshots stay clean */
+.ed-proof-section .funnel-card-open {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-proof-section .funnel-card:hover .funnel-card-open,
+.ed-proof-section .funnel-card-visual:focus-visible .funnel-card-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ed-proof-section .funnel-card-copy {
+  padding: 14px 2px 0;
+  gap: 6px;
+}
+
+.ed-proof-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ed-proof-section .funnel-card-copy h5 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.ed-proof-num {
+  flex: 0 0 auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.ed-proof-section .funnel-card-copy p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.ed-proof-credits {
+  margin-top: 4px !important;
+  font-size: 0.74rem !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink) !important;
+  opacity: 0.72;
+}
+
+/* Desktop full-width 3-column proof grid (no dead right gutter) */
+@media (min-width: 761px) {
+  .ed-proof-section .funnel-rail {
+    overflow: visible;
+    padding: 0;
+  }
+
+  .ed-proof-section .funnel-track,
+  .ed-proof-section .funnel-rail.is-expanded .funnel-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 28px 22px;
+  }
+
+  .ed-proof-section .funnel-card {
+    width: auto;
+    min-width: 0;
+    flex: none;
+  }
+}
+
+/* Full-width horizontal 5-column editorial process bar */
+.ed-proof-section .page-process {
+  margin-top: clamp(36px, 4.4vw, 52px);
+  padding: clamp(24px, 3vw, 34px) 0 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  background: transparent;
+  width: 100%;
+}
+
+.ed-proof-section .page-process h4 {
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 22px;
+  color: var(--ink);
+}
+
+.ed-proof-section .page-process-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 32px);
+  max-width: none;
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  counter-reset: ed-step;
+}
+
+.ed-proof-section .page-process-steps li {
+  counter-increment: ed-step;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  line-height: 1.52;
+  color: var(--ink-soft);
+}
+
+.ed-proof-section .page-process-steps li::before {
+  content: "0" counter(ed-step);
+  position: static;
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 2px;
+}
+
+.ed-proof-section .page-process-steps li strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.ed-proof-section .page-process-cta {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+
+.ed-proof-section .page-process-cta p {
+  margin: 0 8px 0 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ed-proof-section .page-process-cta .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  min-height: 42px;
+  padding: 0 20px;
+  margin-top: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.ed-proof-section .page-process-cta .button--primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+:root[data-theme="dark"].techno-home .ed-proof-section .page-process-cta .button--primary {
+  background: var(--techno-button);
+  border-color: var(--techno-button);
+  color: var(--techno-button-ink);
+}
+
+/* =====================================================================
+ * 5. CHAPTER 05 — IMAGE ADS (Square 1:1 Gallery Exhibition Wall)
+ * ===================================================================== */
+
+.ed-ads-section .ad-brand-head {
+  padding-bottom: 12px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line-strong);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ed-ads-section .ad-brand-head h4 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.ed-ads-section .ad-brand-total {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.ed-ads-section .ad-packs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+
+:root .ed-ads-section .ad-pack-card,
+:root.techno-home .ed-ads-section .ad-pack-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Hide redundant overlay badge over ad artwork & duplicate brand label */
+.ed-ads-section .ad-pack-badge,
+.ed-ads-section .funnel-card-brand {
+  display: none !important;
+}
+
+.ed-ads-section .ad-pack-cover {
+  aspect-ratio: 1 / 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--surface-soft);
+  box-shadow: 0 14px 32px -22px rgba(10, 18, 28, 0.34);
+  transition: border-color 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-ads-section .ad-pack-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.ed-ads-section .ad-pack-card:hover .ad-pack-cover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.ed-ads-section .ad-pack-copy {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 2px 0;
+}
+
+.ed-ads-section .ad-pack-copy h5 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.ed-ads-section .ad-pack-copy p {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.ed-ads-section .ad-pack-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-ads-section .ad-pack-btn svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-ads-section .ad-pack-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.ed-ads-section .ad-pack-btn:hover svg {
+  transform: translateX(2px);
+}
+
+/* =====================================================================
+ * 6. RESPONSIVE — Tablet & Mobile (<= 980px / <= 760px / <= 600px)
+ * ===================================================================== */
+
+@media (max-width: 980px) {
+  .ed-zig-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .ed-zig-row--flip .ed-zig-plate {
+    order: 1;
+  }
+
+  .ed-zig-row--flip .ed-zig-copy {
+    order: 2;
+  }
+
+  .ed-ledger-row {
+    grid-template-columns: 44px minmax(0, 1fr) 220px;
+    gap: 18px;
+  }
+
+  .ed-proof-section .page-process-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ed-ads-section .ad-packs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  /* Compact mobile hero & readable counts */
+  .work-section .project-hero {
+    min-height: 0;
+    padding: 24px 18px;
+  }
+
+  .work-section .project-hero-counts {
+    font-size: 0.78rem;
+    gap: 6px 10px;
+    max-width: none;
+  }
+
+  .work-section .project-hero-counts b {
+    font-size: 0.84rem;
+  }
+
+  /* Lift A.R.I.S. chat launcher clear of bottom-docked mobile nav */
+  :root.mobile-nav-pinned .portfolio-chat {
+    bottom: 94px;
+  }
+
+  .work-section .project-filters-slot {
+    margin-bottom: 24px;
+  }
+
+  /* Clean 2-row wrapped pill tray — zero "Wel" horizontal truncation */
+  :root .project-filters,
+  :root.techno-home .project-filters {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    overflow: visible;
+    padding: 6px;
+    gap: 6px;
+    border-radius: 18px;
+  }
+
+  :root .project-filters > .project-filter,
+  :root.techno-home .project-filters > .project-filter {
+    flex: 0 0 auto;
+    min-width: auto;
+    min-height: 36px;
+    padding: 7px 11px;
+    gap: 6px;
+    font-size: 0.78rem;
+  }
+
+  :root .project-filter .project-filter-icon,
+  :root.techno-home .project-filter .project-filter-icon {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+  }
+
+  .ed-ledger-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 22px 4px;
+  }
+
+  .ed-ledger-num {
+    padding-top: 0;
+  }
+
+  .ed-ledger-thumb {
+    order: -1;
+    width: 100%;
+  }
+
+  .ed-proof-section .page-process-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .ed-proof-section .page-process-cta {
+    align-items: stretch;
+  }
+
+  .ed-proof-section .page-process-cta p {
+    width: 100%;
+    margin: 0 0 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ed-ads-section .ad-packs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-filter,
+  .ed-zig-plate,
+  .ed-zig-plate img,
+  .ed-plate-pill,
+  .ed-editorial-btn,
+  .ed-editorial-btn svg,
+  .ed-ledger-row,
+  .ed-ledger-thumb img,
+  .ed-ledger-foot svg,
+  .ed-proof-section .funnel-card-open,
+  .ed-ads-section .ad-pack-cover,
+  .ed-ads-section .ad-pack-btn,
+  .ed-ads-section .ad-pack-btn svg {
+    transition: none;
+  }
+}

@@ -46,7 +46,7 @@ dialog.funnel-folio-dialog {
   width: 100%;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--surface-soft);
   overflow: hidden;
   cursor: pointer;
@@ -80,7 +80,7 @@ dialog.funnel-folio-dialog {
   outline-offset: 3px;
 }
 
-/* Quiet bottom-right glass caption that recedes until hover/focus */
+/* Quiet hover-only caption so artwork breathes without duplicate CTA clutter */
 .funnel-plate-caption {
   position: absolute;
   right: 14px;
@@ -91,20 +91,23 @@ dialog.funnel-folio-dialog {
   padding: 8px 13px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(16, 20, 24, 0.78);
+  background: rgba(16, 20, 24, 0.88);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #f8f7f3;
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  opacity: 0.92;
-  transition: background-color 220ms var(--funnel-ease-out), transform 220ms var(--funnel-ease-out);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 220ms var(--funnel-ease-out), transform 220ms var(--funnel-ease-out);
 }
 
-.funnel-plate:hover .funnel-plate-caption {
-  background: rgba(16, 20, 24, 0.92);
-  transform: translateY(-1px);
+.funnel-plate:hover .funnel-plate-caption,
+.funnel-plate:focus-visible .funnel-plate-caption {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .funnel-plate-caption svg {
@@ -243,6 +246,10 @@ dialog.funnel-folio-dialog {
   box-shadow: 0 36px 90px -24px rgba(0, 0, 0, 0.36);
 }
 
+:root[data-theme="dark"] dialog.funnel-folio-dialog {
+  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.75);
+}
+
 dialog.funnel-folio-dialog::backdrop {
   background: rgba(12, 16, 20, 0.62);
   backdrop-filter: blur(8px);
@@ -304,8 +311,8 @@ dialog.funnel-folio-dialog[open] {
   width: 36px;
   height: 36px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-soft);
   color: var(--ink);
   display: inline-flex;
   align-items: center;
@@ -479,7 +486,8 @@ dialog.funnel-folio-dialog[open] {
 }
 
 .funnel-nav-btn:disabled {
-  opacity: 0.48;
+  opacity: 0.52;
+  border-color: var(--line);
   cursor: not-allowed;
 }
 

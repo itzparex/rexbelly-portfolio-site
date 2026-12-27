@@ -3,6 +3,7 @@ import "../styles/global.css";
 import "../styles/area-animations.css";
 import "../styles/techno-section.css";
 import "../styles/funnels-showcase.css";
+import "../styles/projects-editorial.css";
 import VoltesIIVDemo from "../components/VoltesIIVDemo.astro";
 import adsCatalog from "../data/ads-catalog.json";
 import salesFunnels from "../data/funnels-catalog.json";
@@ -712,11 +713,11 @@ const appsList = [
                 <span class="project-filter-label">Websites</span><span class="project-filter-count">{websiteProjects.length.toString().padStart(2, "0")}</span>
               </button>
               <button type="button" class="project-filter" data-project-filter="funnels" aria-pressed="false">
-                <svg class="project-filter-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16l-6.2 7.1v5.5l-3.6 1.9v-7.4L4 5Z" /></svg>
+                <svg class="project-filter-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></svg>
                 <span class="project-filter-label">Product Pages</span><span class="project-filter-count">{funnelCount.toString().padStart(2, "0")}</span>
               </button>
               <button type="button" class="project-filter" data-project-filter="sales-funnels" aria-pressed="false">
-                <svg class="project-filter-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M6.5 11.5h11M9 17h6" /><circle cx="19" cy="17" r="1.5" /></svg>
+                <svg class="project-filter-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16l-6.2 7.1v5.5l-3.6 1.9v-7.4L4 5Z" /></svg>
                 <span class="project-filter-label">Sales Funnels</span><span class="project-filter-count">{salesFunnelCount.toString().padStart(2, "0")}</span>
               </button>
               <button type="button" class="project-filter" data-project-filter="ads" aria-pressed="false">
@@ -726,51 +727,67 @@ const appsList = [
             </div>
           </div>
 
-          <section class="project-group project-reveal" data-project-group="storefronts" aria-labelledby="storefronts-title">
+          <section class="project-group" data-project-group="storefronts" aria-labelledby="storefronts-title">
             <div class="project-group-heading">
               <div><span class="eyebrow">01 / SHOPIFY</span><h3 id="storefronts-title">Shopify storefronts</h3></div>
               <p>Explore Shopify storefronts for electric mobility, golf, cycling, and gardening.</p>
             </div>
-            <div class="showcase-grid">
+            <div class="ed-storefronts-list">
               {storefrontProjects.map((project, index) => (
-                <article class="showcase-card project-reveal">
-                  <a class="showcase-visual" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name} storefront. ${project.myRole ?? project.description}`}>
-                    <img src={project.image} alt={project.alt} loading="lazy" decoding="async" width="900" height="600" />
-                    <span class="showcase-glass"><span>SHOPIFY STOREFRONT</span><b>Visit site <i aria-hidden="true">↗</i></b></span>
+                <article class:list={["ed-zig-row", index % 2 === 1 && "ed-zig-row--flip", "project-reveal"]}>
+                  <a class="ed-zig-plate" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name} storefront. ${project.myRole ?? project.description}`}>
+                    <img src={project.image} alt={project.alt} loading="lazy" decoding="async" width="1200" height="800" />
+                    <span class="ed-plate-pill">
+                      <span>Visit site</span>
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
+                    </span>
                   </a>
-                  <div class="showcase-copy">
-                    <div class="showcase-copy-heading"><span class="showcase-index">0{index + 1}</span><h4>{project.name}</h4></div>
-                    <p>{project.myRole ?? project.description}</p>
-                    {project.cardRoles && <div class="role-tags">{project.cardRoles.map((role) => <span>{role}</span>)}</div>}
+                  <div class="ed-zig-copy">
+                    <h4 class="ed-zig-title">{project.name}</h4>
+                    <p class="ed-zig-desc">{project.myRole ?? project.description}</p>
+                    <p class="ed-inline-meta">
+                      <span class="ed-meta-num">0{index + 1}</span>
+                      <span class="ed-meta-dot" aria-hidden="true"></span>
+                      <span>{project.cardRoles ? project.cardRoles.join(" · ") : "Shopify storefront"}</span>
+                    </p>
+                    <a class="ed-editorial-btn" href={project.url} target="_blank" rel="noopener noreferrer">
+                      <span>Visit storefront</span>
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
+                    </a>
                   </div>
                 </article>
               ))}
             </div>
           </section>
 
-          <section class="project-group project-reveal" data-project-group="websites" aria-labelledby="websites-title">
+          <section class="project-group" data-project-group="websites" aria-labelledby="websites-title">
             <div class="project-group-heading">
               <div><span class="eyebrow">02 / BUSINESS WEBSITES</span><h3 id="websites-title">Business websites</h3></div>
               <p>Explore business websites for travel technology, professional services, and flooring.</p>
             </div>
-            <div class="showcase-grid showcase-grid--websites">
+            <div class="ed-websites-ledger">
               {websiteProjects.map((project, index) => (
-                <article class="showcase-card project-reveal">
-                  <a class="showcase-visual" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name} website. ${project.description}`}>
-                    <img src={project.image} alt={project.alt} loading="lazy" decoding="async" width="900" height="600" />
-                    <span class="showcase-glass"><span>WEBSITE</span><b>Visit site <i aria-hidden="true">↗</i></b></span>
-                  </a>
-                  <div class="showcase-copy">
-                    <div class="showcase-copy-heading"><span class="showcase-index">0{index + 1}</span><h4>{project.name}</h4></div>
-                    <p>{project.myRole ?? project.description}</p>
-                    {project.cardRoles && <div class="role-tags">{project.cardRoles.map((role) => <span>{role}</span>)}</div>}
+                <a class="ed-ledger-row project-reveal" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name} website. ${project.description}`}>
+                  <span class="ed-ledger-num">0{index + 1}</span>
+                  <div class="ed-ledger-main">
+                    <h4 class="ed-ledger-title">{project.name}</h4>
+                    <p class="ed-ledger-desc">{project.myRole ?? project.description}</p>
+                    <span class="ed-ledger-foot">
+                      <span class="ed-ledger-domain">{new URL(project.url).hostname.replace(/^www\./, "")}</span>
+                      <span class="ed-meta-dot" aria-hidden="true"></span>
+                      <span>Visit site</span>
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
+                    </span>
                   </div>
-                </article>
+                  <div class="ed-ledger-thumb">
+                    <img src={project.image} alt={project.alt} loading="lazy" decoding="async" width="1200" height="800" />
+                  </div>
+                </a>
               ))}
             </div>
           </section>
 
-          <section class="project-group project-reveal" data-project-group="funnels" aria-labelledby="funnels-title">
+          <section class="project-group ed-proof-section" data-project-group="funnels" aria-labelledby="funnels-title">
             <div class="project-group-heading">
               <div><span class="eyebrow">03 / PRODUCT EXPERIENCE</span><h3 id="funnels-title">Sample product pages</h3></div>
               <p>Product pages I planned, wrote, designed and built for Shopify stores. Each one is made around what the customer needs to know before buying.</p>
@@ -791,10 +808,6 @@ const appsList = [
                           <span class="rail-toggle-label">View all {funnelGroup.projects.length} pages</span><span aria-hidden="true">↗</span>
                         </button>
                       )}
-                      <div class="rail-controls" aria-label={`${funnelGroup.name} product pages`}>
-                        <button type="button" data-rail-scroll={funnelGroup.id} data-direction="previous" aria-label={`Scroll ${funnelGroup.name} pages left`}>←</button>
-                        <button type="button" data-rail-scroll={funnelGroup.id} data-direction="next" aria-label={`Scroll ${funnelGroup.name} pages right`}>→</button>
-                      </div>
                     </div>
                   </div>
                   <div class="funnel-rail" id={funnelGroup.id}>
@@ -806,10 +819,12 @@ const appsList = [
                             <span class="funnel-card-open" aria-hidden="true">↗</span>
                           </a>
                           <div class="funnel-card-copy">
-                            <span class="funnel-card-brand">{funnelGroup.name} <i aria-hidden="true">·</i> PRODUCT PAGE</span>
-                            <h5>{project.name}</h5>
+                            <div class="ed-proof-head">
+                              <h5>{project.name}</h5>
+                              <span class="ed-proof-num">0{index + 1}</span>
+                            </div>
                             <p>{project.description}</p>
-                            <div class="role-tags"><span>Page layout</span><span>Page copy</span><span>Images &amp; graphics</span><span>Shopify theme setup</span></div>
+                            <p class="ed-proof-credits">Layout · Copy · Visuals · Shopify</p>
                           </div>
                         </article>
                       ))}
@@ -835,7 +850,7 @@ const appsList = [
             </div>
           </section>
 
-          <section class="project-group project-reveal funnel-editorial-section" data-project-group="sales-funnels" aria-labelledby="sales-funnels-title">
+          <section class="project-group funnel-editorial-section" data-project-group="sales-funnels" aria-labelledby="sales-funnels-title">
             <div class="project-group-heading">
               <div><span class="eyebrow">04 / SALES FUNNELS</span><h3 id="sales-funnels-title">Multi-step sales funnels</h3></div>
               <p>Complete 9-step direct-response funnels built for Funnelish—from cold-traffic presale advertorials through checkout, five 1-click upsells, and order confirmation.</p>
@@ -904,7 +919,7 @@ const appsList = [
             </div>
           </section>
 
-          <section class="project-group project-reveal" data-project-group="ads" aria-labelledby="ads-title">
+          <section class="project-group ed-ads-section" data-project-group="ads" aria-labelledby="ads-title">
             <div class="project-group-heading">
               <div><span class="eyebrow">05 / AD CREATIVES · {adCount} TOTAL</span><h3 id="ads-title">Static image ads by brand</h3></div>
               <p>Organized into product ad packs so the page stays fast—click any pack below to browse all creatives on demand.</p>
@@ -933,7 +948,8 @@ const appsList = [
                           <h5>{pack.title}</h5>
                           <p>{pack.subtitle}</p>
                           <button type="button" class="ad-pack-btn" data-ad-pack-open={pack.id}>
-                            Browse all {pack.count} ads <span aria-hidden="true">→</span>
+                            <span>Browse all {pack.count} ads</span>
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
                           </button>
                         </div>
                       </article>
@@ -948,7 +964,7 @@ const appsList = [
             <div class="voltes-featured-left">
               <img src="/images/voltes-iiv-icon.png" alt="Voltes IIV app icon" width="64" height="64" loading="lazy" decoding="async" />
               <div>
-                <span class="eyebrow">05 / FEATURED SOFTWARE &amp; SECURITY</span>
+                <span class="eyebrow">ALSO BUILT · DESKTOP SOFTWARE</span>
                 <h3 id="voltes-projects-title">Voltes IIV — Zero-Cloud Password Manager</h3>
                 <p>macOS desktop vault (Python + PyWebView, Argon2id + AES-256-GCM, Touch ID) paired with a Manifest V3 Chrome extension over Unix domain sockets.</p>
                 <div class="role-tags">
@@ -1911,7 +1927,7 @@ const appsList = [
               observer.unobserve(entry.target);
             });
           },
-          { threshold: 0.12, rootMargin: "0px 0px -35px 0px" },
+          { threshold: 0.01, rootMargin: "0px 0px 80px 0px" },
         );
         projectReveals.forEach((element) => revealObserver.observe(element));
       }
@@ -1954,28 +1970,6 @@ const appsList = [
       });
       requestAnimationFrame(updateMobileNavDock);
 
-      if (projectFilterDock && !prefersReducedMotion && matchMedia("(pointer: fine)").matches) {
-        const resetDock = () => {
-          projectFilters.forEach((button) => {
-            button.style.removeProperty("--dock-scale");
-            button.style.removeProperty("--dock-lift");
-          });
-        };
-
-        projectFilterDock.addEventListener("pointermove", (event) => {
-          if (event.pointerType !== "mouse") return;
-          projectFilters.forEach((button) => {
-            const bounds = button.getBoundingClientRect();
-            const distance = Math.abs(event.clientX - (bounds.left + bounds.width / 2));
-            const proximity = Math.max(0, 1 - distance / 145);
-            const eased = proximity * proximity * (3 - 2 * proximity);
-            button.style.setProperty("--dock-scale", (1 + eased * 0.22).toFixed(3));
-            button.style.setProperty("--dock-lift", `${(eased * 9).toFixed(1)}px`);
-          });
-        });
-        projectFilterDock.addEventListener("pointerleave", resetDock);
-      }
-
       projectFilters.forEach((button) => {
         button.addEventListener("click", () => {
           const filter = button.dataset.projectFilter;
@@ -1992,6 +1986,7 @@ const appsList = [
               group.classList.remove("is-filtered-in");
               void group.offsetWidth;
               group.classList.add("is-filtered-in");
+              group.querySelectorAll(".project-reveal").forEach((el) => el.classList.add("is-visible"));
             }
           });
         });
@@ -2136,10 +2131,16 @@ const appsList = [
           else trigger.removeAttribute("aria-current");
         });
 
-        if (tabName === "projects" && !prefersReducedMotion) {
-          selectedPanel.classList.remove("is-entering");
-          requestAnimationFrame(() => selectedPanel.classList.add("is-entering"));
-          window.setTimeout(() => selectedPanel.classList.remove("is-entering"), 1100);
+        if (tabName === "projects") {
+          projectReveals.forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight + 120) el.classList.add("is-visible");
+          });
+          if (!prefersReducedMotion) {
+            selectedPanel.classList.remove("is-entering");
+            requestAnimationFrame(() => selectedPanel.classList.add("is-entering"));
+            window.setTimeout(() => selectedPanel.classList.remove("is-entering"), 1100);
+          }
         }
 
         window.scrollTo(0, 0);
@@ -2573,7 +2574,7 @@ const appsList = [
           const total = activeFunnel.steps.length;
           activeStepIndex = Math.max(0, Math.min(total - 1, index));
           const step = activeFunnel.steps[activeStepIndex];
-          if (stepTitleEl) stepTitleEl.textContent = step.title;
+          if (stepTitleEl) stepTitleEl.textContent = `Step ${step.stepNumber} · ${step.shortLabel}`;
           if (proofTitleEl) proofTitleEl.textContent = step.title;
           if (stepNoteEl) stepNoteEl.textContent = step.roleNote;
           if (previewImg instanceof HTMLImageElement) {
