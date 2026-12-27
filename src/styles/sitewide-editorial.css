@@ -1045,8 +1045,9 @@ html:root.techno-home .techno-cta--primary:hover {
 
 /* Row 2: What I build chips */
 .ed-chips {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
   gap: 8px;
   margin-bottom: auto;
 }
@@ -2014,8 +2015,7 @@ html:root body.framework-page .framework-primary-action {
 
 @media (max-width: 760px) {
   .bento-r2,
-  .work-pair,
-  .ed-chips {
+  .work-pair {
     grid-template-columns: 1fr;
   }
   html:root.techno-home .step-list.process-steps {
