@@ -45,7 +45,7 @@ export const frameworkWorkflows: FrameworkWorkflow[] = [
     number: "01",
     title: "Shopify Builder",
     cardCopy: "Plan and build Shopify sections, product pages, and theme improvements.",
-    intro: "From a scoped theme change to a preview-ready handoff, with merchant settings and storefront states checked along the way.",
+    intro: "Scope a theme change, build it cleanly, and ship a preview with merchant settings and storefront states already tested.",
     exampleTaskId: "shopify-section",
     exampleDescription: "A reusable product size-guide dialog, with theme-editor and mobile checks.",
     stages: [
@@ -176,8 +176,8 @@ export const frameworkWorkflows: FrameworkWorkflow[] = [
     id: "website",
     number: "02",
     title: "Website Builder",
-    cardCopy: "Take a business website from brief and page structure to build and review.",
-    intro: "A clear path from business goals and content to an accessible, responsive website with its key visitor actions tested.",
+    cardCopy: "Go from brief and page outline to a responsive website with tested links and forms.",
+    intro: "A direct path from business goals and content to an accessible, responsive site with key visitor actions checked.",
     exampleTaskId: "website-plan",
     exampleDescription: "A services landing page for a local flooring company, with a clear quote path.",
     stages: [
@@ -305,14 +305,14 @@ export const frameworkWorkflows: FrameworkWorkflow[] = [
     number: "03",
     title: "Product Research Strategy",
     cardCopy: "Research the customer, shape the offer, and turn the findings into direct-response copy.",
-    intro: "Use one product as the thread from source-based customer research to an approved offer, proof map, and channel-specific copy.",
+    intro: "Keep one product at the center—from sourced customer research to an approved offer, proof table, and channel-specific copy.",
     exampleTaskId: "research-copy",
     exampleDescription: "Facebook ads for a gardening product, grounded in an approved offer and source log.",
     stages: [
       {
         title: "AI Customer Deep Dive Research",
         anchorId: "stage-ai-customer-deep-dive",
-        do: "Gather approved customer material and relevant public sources. Organize language, motivations, objections, alternatives, and recurring questions.",
+        do: "Gather approved customer sources and reviews. Group exact language, motivations, objections, alternatives, and repeat questions.",
         ai: "Analyze supplied sources, capture exact customer language, and produce a source log and research summary.",
         check: "Each important observation has a source. Assumptions are labeled.",
         taskId: "research-deep-dive",
@@ -344,7 +344,7 @@ export const frameworkWorkflows: FrameworkWorkflow[] = [
       {
         title: "Conversion Strategy and Belief Sequence",
         anchorId: "stage-conversion-strategy",
-        do: "Decide which message comes first, when to introduce proof, and where to ask for action. Adapt the sequence to the selected channel.",
+        do: "Pick what to say first, where proof fits, and when to ask for the click. Write for one channel at a time.",
         ai: "Plan or draft channel-specific messaging that follows the approved offer and proof.",
         check: "Every major message has a job, and the draft reflects the approved offer and evidence.",
         taskId: "research-copy",

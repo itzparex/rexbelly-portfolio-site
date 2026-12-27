@@ -10,20 +10,24 @@ const FINE_POINTER = () => window.matchMedia("(hover: hover) and (pointer: fine)
 const EASE_OUT_EXPO = "cubic-bezier(0.16, 1, 0.3, 1)";
 const MAGNETIC_SELECTOR = [
   ".hero .techno-cta--primary",
+  ".ed-hero .techno-cta--primary",
+  ".talk-btn",
   ".funnel-cta",
   ".ed-editorial-btn",
   ".framework-primary-action",
   ".voltes-cta-primary",
+  ".contact-form .button--primary",
 ].join(", ");
 
 const REVEAL_SELECTOR = [
+  ".bento-card",
   ".dashboard-card",
   ".ed-zig-row",
   ".ed-ledger-row",
   ".funnel-spread",
   ".ed-ads-section .ad-pack-card",
   ".service-row",
-  ".voltes-eng-card",
+  ".voltes-case-study",
   ".framework-workflow-card",
 ].join(", ");
 
@@ -302,6 +306,155 @@ function initTabAndFilterMotion(revealApi) {
   });
 }
 
+/* =====================================================================
+ * 4. Hero Flagship Showcase Switcher (5.5s auto-cycle, hover pause, dots)
+ * ===================================================================== */
+
+function initHeroShowcase() {
+  const showcase = document.querySelector("[data-hero-showcase]");
+  if (!showcase) return;
+  const slides = [...showcase.querySelectorAll("[data-showcase-slide]")];
+  const dots = [...showcase.querySelectorAll("[data-showcase-dot]")];
+  if (slides.length < 2) return;
+
+  let index = 0;
+  let paused = false;
+  let timerId = 0;
+
+  const show = (nextIdx) => {
+    index = ((nextIdx % slides.length) + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === index;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+      slide.querySelectorAll("a, button").forEach((el) => {
+        el.tabIndex = active ? 0 : -1;
+      });
+    });
+    dots.forEach((dot, i) => {
+      const active = i === index;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-pressed", String(active));
+      if (active) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  };
+
+  const stopTimer = () => {
+    if (timerId) {
+      window.clearInterval(timerId);
+      timerId = 0;
+    }
+  };
+
+  const startTimer = () => {
+    stopTimer();
+    if (REDUCED_MOTION() || paused) return;
+    timerId = window.setInterval(() => {
+      if (!document.hidden && showcase.offsetParent !== null) show(index + 1);
+    }, 5500);
+  };
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      show(i);
+      startTimer();
+    });
+  });
+
+  showcase.addEventListener("mouseenter", () => {
+    paused = true;
+    stopTimer();
+  });
+  showcase.addEventListener("mouseleave", () => {
+    paused = false;
+    startTimer();
+  });
+  showcase.addEventListener("focusin", () => {
+    paused = true;
+    stopTimer();
+  });
+  showcase.addEventListener("focusout", (e) => {
+    if (showcase.contains(e.relatedTarget)) return;
+    paused = false;
+    startTimer();
+  });
+
+  show(0);
+  startTimer();
+}
+
+/* =====================================================================
+ * 5. Client Feedback 1/4 Switcher (prev/next arrows, clean fade)
+ * ===================================================================== */
+
+function initFeedbackSwitcher() {
+  const card = document.querySelector("[data-fb-switcher]");
+  if (!card) return;
+  const slides = [...card.querySelectorAll("[data-fb-slide]")];
+  const prevBtn = card.querySelector("[data-fb-prev]");
+  const nextBtn = card.querySelector("[data-fb-next]");
+  const countEl = card.querySelector("[data-fb-count]");
+  if (slides.length < 2) return;
+
+  let index = 0;
+  const render = (nextIdx) => {
+    index = ((nextIdx % slides.length) + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === index;
+      slide.hidden = !active;
+      slide.classList.toggle("is-active", active);
+      if (active && !REDUCED_MOTION() && typeof slide.animate === "function") {
+        slide.animate(
+          [
+            { opacity: 0, transform: "translateY(6px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: 300, easing: EASE_OUT_EXPO },
+        );
+      }
+    });
+    if (countEl) countEl.textContent = `${index + 1} / ${slides.length}`;
+  };
+
+  prevBtn?.addEventListener("click", () => render(index - 1));
+  nextBtn?.addEventListener("click", () => render(index + 1));
+  render(0);
+}
+
+/* =====================================================================
+ * 6. Sidebar Collapse Toggle (persisted in localStorage)
+ * ===================================================================== */
+
+function initSidebarCollapse() {
+  const btn = document.querySelector(".rail-collapse");
+  if (!btn) return;
+  const root = document.documentElement;
+
+  const apply = (collapsed) => {
+    root.classList.toggle("sidebar-collapsed", collapsed);
+    btn.setAttribute("aria-expanded", String(!collapsed));
+    btn.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+    btn.textContent = collapsed ? "»" : "«";
+  };
+
+  try {
+    if (localStorage.getItem("rexbelly-sidebar") === "collapsed") apply(true);
+  } catch {
+    // ignore storage errors
+  }
+
+  btn.addEventListener("click", () => {
+    const next = !root.classList.contains("sidebar-collapsed");
+    apply(next);
+    try {
+      localStorage.setItem("rexbelly-sidebar", next ? "collapsed" : "expanded");
+    } catch {
+      // ignore storage errors
+    }
+  });
+}
+
 function initMotionFx() {
   if (typeof window === "undefined") return;
   if (document.documentElement.dataset.motionFxReady === "1") return;
@@ -310,6 +463,9 @@ function initMotionFx() {
   initMagneticButtons();
   const revealApi = initScrollReveals();
   initTabAndFilterMotion(revealApi);
+  initHeroShowcase();
+  initFeedbackSwitcher();
+  initSidebarCollapse();
 }
 
 if (document.readyState === "loading") {

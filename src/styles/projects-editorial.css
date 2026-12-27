@@ -121,157 +121,143 @@
 }
 
 /* =====================================================================
- * 1. STATIC SEGMENTED GLASS FILTER DOCK (zero floating collisions)
+ * 1. SLEEK 4-PILL HORIZONTAL SEGMENTED GLASS FILTER BAR
+ *    High specificity + !important strips legacy double borders/clipping.
  * ===================================================================== */
 
-.work-section .project-filters-slot {
+html:root.techno-home .work-section .project-filters-slot {
   position: static !important;
   top: auto !important;
   min-height: 0 !important;
   padding-top: 0 !important;
-  margin-top: 0;
-  margin-bottom: clamp(32px, 4vw, 48px);
+  margin: 0 0 clamp(28px, 3.6vw, 44px) !important;
   pointer-events: auto;
 }
 
-:root .project-filters,
-:root.techno-home .project-filters {
+html:root.techno-home .project-filters {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 780px !important;
+  gap: 6px !important;
+  padding: 6px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--glass-border) !important;
+  background: var(--glass-grad), var(--glass-bg) !important;
+  backdrop-filter: blur(16px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(135%) !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular), var(--glass-shadow) !important;
+  position: static !important;
+  overflow: visible !important;
+}
+
+html:root.techno-home .project-filters > .project-filter {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 44px !important;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--ink-soft) !important;
+  font-family: inherit !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  transform: none !important;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html:root.techno-home .project-filters > .project-filter .project-filter-icon {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+  stroke: currentColor !important;
+  stroke-width: 1.75 !important;
+  color: inherit !important;
+  opacity: 0.85;
+}
+
+html:root.techno-home .project-filters > .project-filter .project-filter-label {
+  white-space: nowrap !important;
+  line-height: 1 !important;
+}
+
+html:root.techno-home .project-filters > .project-filter .project-filter-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  opacity: 0.78 !important;
+  color: inherit !important;
+}
+
+html:root.techno-home .project-filters > .project-filter:hover {
+  background: var(--surface-soft) !important;
+  color: var(--ink) !important;
+}
+
+html:root.techno-home .project-filters > .project-filter.is-active {
+  background: var(--techno-button) !important;
+  color: var(--techno-button-ink) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--brand-orange), transparent 35%) !important;
+}
+
+html:root.techno-home .project-filters > .project-filter.is-active :is(.project-filter-icon, .project-filter-count) {
+  color: inherit !important;
+  opacity: 0.95 !important;
+}
+
+html:root.techno-home .project-filters > .project-filter:focus-visible {
+  outline: 2px solid var(--brand-orange) !important;
+  outline-offset: 2px !important;
+}
+
+/* Compact inline breakdown callout & Ad Archive teaser */
+.ed-inline-callout,
+.ed-ads-teaser {
+  margin-top: 28px;
+  padding: 20px 22px;
   display: flex;
-  width: 100%;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: nowrap;
-  gap: 4px;
-  padding: 6px;
+  gap: 14px 24px;
+}
+
+.ed-inline-callout {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 0;
+}
+
+.ed-inline-callout p,
+.ed-ads-teaser p {
   margin: 0;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  box-shadow: 0 12px 32px -18px rgba(10, 18, 28, 0.24);
-  max-width: 100%;
-  position: static;
-}
-
-:root.techno-home .project-filters {
-  background: rgba(255, 255, 255, 0.82);
-  border-color: var(--techno-border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-:root[data-theme="dark"].techno-home .project-filters {
-  background: rgba(8, 18, 32, 0.86);
-  border-color: rgba(124, 184, 207, 0.22);
-  box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.65);
-}
-
-:root .project-filters > .project-filter,
-:root.techno-home .project-filters > .project-filter {
-  flex: 1 1 0;
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 0;
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 0;
-  background: transparent;
+  font-size: 14.5px;
   color: var(--ink-soft);
-  font-family: inherit;
-  font-size: 0.86rem;
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-  box-shadow: none;
-  transform: none !important;
-  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Strip any inherited border/fill from inactive tabs inside the outer capsule */
-:root .project-filters > .project-filter:not(.is-active):not(:hover):not(:focus-visible),
-:root.techno-home .project-filters > .project-filter:not(.is-active):not(:hover):not(:focus-visible),
-:root[data-theme="dark"].techno-home .project-filters > .project-filter:not(.is-active):not(:hover):not(:focus-visible) {
-  border: 0;
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-}
-
-:root .project-filter .project-filter-icon,
-:root.techno-home .project-filter .project-filter-icon {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  color: inherit;
-  opacity: 0.82;
-}
-
-:root .project-filter .project-filter-label,
-:root.techno-home .project-filter .project-filter-label {
-  white-space: nowrap;
-  line-height: 1;
-}
-
-:root .project-filter .project-filter-count,
-:root.techno-home .project-filter .project-filter-count {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.72rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  opacity: 0.68;
-  color: inherit;
-}
-
-:root .project-filters > .project-filter:hover,
-:root.techno-home .project-filters > .project-filter:hover {
-  background: var(--surface-soft);
-  border: 0;
+.ed-ads-teaser h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--ink);
 }
 
-:root .project-filters > .project-filter:hover .project-filter-icon,
-:root .project-filters > .project-filter:hover .project-filter-count,
-:root.techno-home .project-filters > .project-filter:hover .project-filter-icon,
-:root.techno-home .project-filters > .project-filter:hover .project-filter-count {
-  opacity: 1;
-}
-
-/* Unmistakable high-contrast active capsule */
-:root .project-filters > .project-filter.is-active,
-:root.techno-home .project-filters > .project-filter.is-active {
-  background: var(--techno-button);
-  border: 0;
-  color: var(--techno-button-ink);
-  font-weight: 700;
-  box-shadow: 0 4px 14px -6px rgba(200, 75, 20, 0.38);
-}
-
-:root[data-theme="dark"].techno-home .project-filters > .project-filter.is-active {
-  background: var(--techno-button);
-  border: 0;
-  color: var(--techno-button-ink);
-  box-shadow: 0 4px 18px -6px rgba(240, 109, 53, 0.44);
-}
-
-:root .project-filter.is-active .project-filter-icon,
-:root .project-filter.is-active .project-filter-count,
-:root.techno-home .project-filter.is-active .project-filter-icon,
-:root.techno-home .project-filter.is-active .project-filter-count {
-  color: inherit;
-  opacity: 0.92;
-}
-
-:root .project-filters > .project-filter:focus-visible,
-:root.techno-home .project-filters > .project-filter:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  transform: none !important;
+.ed-inline-callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 /* =====================================================================
@@ -1034,34 +1020,30 @@
     margin-bottom: 24px;
   }
 
-  /* Clean 2-row wrapped pill tray — zero "Wel" horizontal truncation */
-  :root .project-filters,
-  :root.techno-home .project-filters {
-    display: flex;
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    overflow: visible;
-    padding: 6px;
-    gap: 6px;
-    border-radius: 18px;
+  /* Crisp 2×2 mobile segmented bar — zero clipped corners, >= 44px targets */
+  html:root.techno-home .project-filters {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 6px !important;
+    gap: 6px !important;
+    border-radius: 18px !important;
   }
 
-  :root .project-filters > .project-filter,
-  :root.techno-home .project-filters > .project-filter {
-    flex: 0 0 auto;
-    min-width: auto;
-    min-height: 36px;
-    padding: 7px 11px;
-    gap: 6px;
-    font-size: 0.78rem;
+  html:root.techno-home .project-filters > .project-filter {
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 0 10px !important;
+    gap: 6px !important;
+    font-size: 13px !important;
+    border-radius: 12px !important;
   }
 
-  :root .project-filter .project-filter-icon,
-  :root.techno-home .project-filter .project-filter-icon {
-    width: 14px;
-    height: 14px;
-    flex: 0 0 14px;
+  html:root.techno-home .project-filters > .project-filter .project-filter-icon {
+    width: 14px !important;
+    height: 14px !important;
+    flex: 0 0 14px !important;
   }
 
   .ed-ledger-row {

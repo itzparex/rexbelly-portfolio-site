@@ -291,11 +291,11 @@ function initTopoCanvas() {
   const uBgLight = gl.getUniformLocation(program, "uBgLight");
   const uLineLight = gl.getUniformLocation(program, "uLineLight");
 
-  // Unified previous cool blue/cyan topographic palette across / and /framework
+  // Deep Navy (Dark Mode) & Warm Paper (Light Mode) topographic contours
   gl.uniform3f(uBgDark, 0.020, 0.043, 0.078);   // #050b14 deep navy
-  gl.uniform3f(uLineDark, 0.56, 0.86, 0.96);    // crisp slate-cyan contour
-  gl.uniform3f(uBgLight, 0.929, 0.961, 0.980);  // #edf5fa cool mist
-  gl.uniform3f(uLineLight, 0.08, 0.34, 0.44);   // muted deep teal contour
+  gl.uniform3f(uLineDark, 0.486, 0.722, 0.812);  // #7cb8cf slate-blue contour
+  gl.uniform3f(uBgLight, 0.965, 0.953, 0.925);   // #f6f3ec warm paper
+  gl.uniform3f(uLineLight, 0.50, 0.45, 0.39);    // warm architectural stone contour
 
   let aspect = 1;
   const resize = () => {
@@ -311,7 +311,7 @@ function initTopoCanvas() {
   };
   resize();
 
-  const isDarkNow = () => document.documentElement.dataset.theme === "dark";
+  const isDarkNow = () => document.documentElement.dataset.theme !== "light";
   let darkMix = isDarkNow() ? 1 : 0;
   let targetDarkMix = darkMix;
 

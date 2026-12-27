@@ -6,7 +6,7 @@
     "badge": "9-STEP FUNNEL",
     "cover": "/projects/funnel-ozzi-mozzie.webp",
     "alt": "Ozzi Mozzie 9-step direct-response funnel sales page preview",
-    "description": "Complete 9-step Funnelish flow for a portable mosquito zapper—moving cold traffic from presale advertorial through checkout, five 1-click upsells, and a post-purchase setup hub.",
+    "description": "A 9-step Funnelish flow for a portable mosquito zapper. It takes cold traffic from an editorial presale story through checkout, five 1-click upsells, and a quick-start setup hub.",
     "roles": [
       "9-Step Flow",
       "Funnelish",
@@ -35,7 +35,7 @@
         "stepNumber": "03",
         "shortLabel": "Checkout",
         "title": "Step 03 — Checkout & Order Form",
-        "roleNote": "Conversion-focused order form with quantity tiers, order bump, and trust cues.",
+        "roleNote": "Single-page order form with bundle tiers, an order bump, and trust cues.",
         "image": "/funnels/ozzi-mozzie/step-03.webp",
         "width": 1200,
         "height": 1995
@@ -44,7 +44,7 @@
         "stepNumber": "04",
         "shortLabel": "OTO 1",
         "title": "Step 04 — OTO 1: Extra Ozzi Mozzie",
-        "roleNote": "Post-purchase 1-click upsell offering an additional unit for extra coverage.",
+        "roleNote": "One-click add-on giving buyers a spare unit for another room or patio.",
         "image": "/funnels/ozzi-mozzie/step-04.webp",
         "width": 1200,
         "height": 1078
@@ -53,7 +53,7 @@
         "stepNumber": "05",
         "shortLabel": "OTO 2",
         "title": "Step 05 — OTO 2: Mozz Patches",
-        "roleNote": "Complementary add-on upsell for portable outdoor protection.",
+        "roleNote": "Easy add-on for wear-anywhere outdoor protection.",
         "image": "/funnels/ozzi-mozzie/step-05.webp",
         "width": 1200,
         "height": 1041
@@ -62,7 +62,7 @@
         "stepNumber": "06",
         "shortLabel": "OTO 3",
         "title": "Step 06 — OTO 3: Natural Repellent Spray",
-        "roleNote": "Consumable cross-sell designed to pair with the core device.",
+        "roleNote": "Repeat-use spray paired alongside the main zapper.",
         "image": "/funnels/ozzi-mozzie/step-06.webp",
         "width": 1200,
         "height": 1040
@@ -71,7 +71,7 @@
         "stepNumber": "07",
         "shortLabel": "OTO 4",
         "title": "Step 07 — OTO 4: Solar Lantern",
-        "roleNote": "Outdoor lighting companion upsell for patio and camping setups.",
+        "roleNote": "Outdoor lighting companion for backyard evenings and camping.",
         "image": "/funnels/ozzi-mozzie/step-07.webp",
         "width": 1200,
         "height": 1083
@@ -80,7 +80,7 @@
         "stepNumber": "08",
         "shortLabel": "OTO 5",
         "title": "Step 08 — OTO 5: No Fly Zone",
-        "roleNote": "Final 1-click add-on rounding out indoor and yard protection.",
+        "roleNote": "Final 1-click add-on covering indoor kitchens and entryways.",
         "image": "/funnels/ozzi-mozzie/step-08.webp",
         "width": 1200,
         "height": 1078
@@ -103,7 +103,7 @@
     "badge": "9-STEP FUNNEL",
     "cover": "/projects/funnel-neurosocks.webp",
     "alt": "NeuroSocks 9-step direct-response funnel sales page preview",
-    "description": "End-to-end 9-step Funnelish funnel for neuro-compression socks, built around story-led presale education, structured offer tiers, five complementary upsells, and a care hub.",
+    "description": "A 9-step Funnelish flow for neuro-compression socks, built with a story-led advertorial, clear bundle pricing, five follow-up offers, and a customer care hub.",
     "roles": [
       "9-Step Flow",
       "Funnelish",
@@ -132,7 +132,7 @@
         "stepNumber": "03",
         "shortLabel": "Checkout",
         "title": "Step 03 — Checkout & Order Form",
-        "roleNote": "Streamlined order form with tiered bundle options, trust badges, and clear summary.",
+        "roleNote": "Simple order form showing quantity savings, trust badges, and the full total.",
         "image": "/funnels/neurosocks/step-03.webp",
         "width": 1200,
         "height": 1225
@@ -141,7 +141,7 @@
         "stepNumber": "04",
         "shortLabel": "OTO 1",
         "title": "Step 04 — OTO 1: Extra NeuroSocks",
-        "roleNote": "Post-purchase 1-click upsell to add spare pairs at a discounted rate.",
+        "roleNote": "Discounted extra pairs offered right after the initial order.",
         "image": "/funnels/neurosocks/step-04.webp",
         "width": 1200,
         "height": 1175
@@ -150,7 +150,7 @@
         "stepNumber": "05",
         "shortLabel": "OTO 2",
         "title": "Step 05 — OTO 2: Pain Relief Patches",
-        "roleNote": "Complementary add-on offer targeting localized daily discomfort.",
+        "roleNote": "Add-on patch pack aimed at sore spots during long days on foot.",
         "image": "/funnels/neurosocks/step-05.webp",
         "width": 1200,
         "height": 1168
@@ -159,7 +159,7 @@
         "stepNumber": "06",
         "shortLabel": "OTO 3",
         "title": "Step 06 — OTO 3: Knee Relieve™",
-        "roleNote": "Targeted support sleeve cross-sell extending comfort beyond the foot.",
+        "roleNote": "Support sleeve cross-sell extending daily comfort up to the knee.",
         "image": "/funnels/neurosocks/step-06.webp",
         "width": 1200,
         "height": 1145
@@ -168,7 +168,7 @@
         "stepNumber": "07",
         "shortLabel": "OTO 4",
         "title": "Step 07 — OTO 4: Hemp Pain Relief Cream",
-        "roleNote": "Topical companion upsell designed to pair with daily wear.",
+        "roleNote": "Topical cream paired alongside everyday sock wear.",
         "image": "/funnels/neurosocks/step-07.webp",
         "width": 1200,
         "height": 1045
@@ -177,7 +177,7 @@
         "stepNumber": "08",
         "shortLabel": "OTO 5",
         "title": "Step 08 — OTO 5: Back & Neck Cloud™",
-        "roleNote": "Final post-purchase recovery add-on for rest and posture relief.",
+        "roleNote": "Closing recovery add-on for rest and back comfort at home.",
         "image": "/funnels/neurosocks/step-08.webp",
         "width": 1200,
         "height": 1209
@@ -200,7 +200,7 @@
     "badge": "9-STEP FUNNEL",
     "cover": "/projects/funnel-kenko-back.webp",
     "alt": "Kenko Back Patches 9-step direct-response funnel sales page preview",
-    "description": "Full 9-step Funnelish funnel for herbal back-relief patches—combining a long-form advertorial, clear product sales page, high-trust checkout, five upsells, and a care hub.",
+    "description": "A 9-step Funnelish flow for herbal back-relief patches. Pairs a long-form advertorial with a product sales page, clear bundle checkout, five add-on offers, and a usage hub.",
     "roles": [
       "9-Step Flow",
       "Funnelish",
@@ -229,7 +229,7 @@
         "stepNumber": "03",
         "shortLabel": "Checkout",
         "title": "Step 03 — Checkout & Order Form",
-        "roleNote": "Conversion-focused order form with bundle pricing, order bump, and customer proof.",
+        "roleNote": "Clean order form with bundle options, an order bump, and buyer reviews.",
         "image": "/funnels/kenko-back/step-03.webp",
         "width": 1200,
         "height": 3207
@@ -238,7 +238,7 @@
         "stepNumber": "04",
         "shortLabel": "OTO 1",
         "title": "Step 04 — OTO 1: Extra Patches",
-        "roleNote": "Post-purchase 1-click upsell offering extra patch packs for ongoing supply.",
+        "roleNote": "One-click restock offer for buyers who want extra patch packs on hand.",
         "image": "/funnels/kenko-back/step-04.webp",
         "width": 1200,
         "height": 1030
@@ -247,7 +247,7 @@
         "stepNumber": "05",
         "shortLabel": "OTO 2",
         "title": "Step 05 — OTO 2: Knee Sleeve With Wrap",
-        "roleNote": "Joint-support cross-sell complementing lower-back relief.",
+        "roleNote": "Joint-support sleeve offered as a follow-up to lower-back relief.",
         "image": "/funnels/kenko-back/step-05.webp",
         "width": 1200,
         "height": 1042
@@ -256,7 +256,7 @@
         "stepNumber": "06",
         "shortLabel": "OTO 3",
         "title": "Step 06 — OTO 3: Hemp Relief Cream",
-        "roleNote": "Fast-absorbing topical add-on designed to pair with the patches.",
+        "roleNote": "Fast-absorbing cream meant to be used between patch applications.",
         "image": "/funnels/kenko-back/step-06.webp",
         "width": 1200,
         "height": 994
@@ -265,7 +265,7 @@
         "stepNumber": "07",
         "shortLabel": "OTO 4",
         "title": "Step 07 — OTO 4: Back & Neck Cloud™",
-        "roleNote": "Ergonomic stretch companion upsell for daily tension relief.",
+        "roleNote": "Daily stretching tool paired for lower-back and neck relief.",
         "image": "/funnels/kenko-back/step-07.webp",
         "width": 1200,
         "height": 1030
@@ -274,7 +274,7 @@
         "stepNumber": "08",
         "shortLabel": "OTO 5",
         "title": "Step 08 — OTO 5: Ankle Sleeve With Wrap",
-        "roleNote": "Final post-purchase recovery offer rounding out full-body support.",
+        "roleNote": "Closing recovery add-on supporting ankles and lower legs.",
         "image": "/funnels/kenko-back/step-08.webp",
         "width": 1200,
         "height": 1045
