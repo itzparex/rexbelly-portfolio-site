@@ -80,8 +80,8 @@ const KNOWLEDGE = [
       { p: "Rex also builds local-first software with zero cloud uploads:" },
       {
         ul: [
-          "**Voltes IIV** — offline macOS password vault (Touch ID + AES-256-GCM) with a Chrome MV3 companion.",
           "**SnapFlow** — Chrome & Edge extension for full-page capture, multi-device preview, and local screen recording.",
+          "**Voltes IIV** — offline macOS password vault (Touch ID + AES-256-GCM) with a Chrome MV3 companion.",
         ],
       },
     ],

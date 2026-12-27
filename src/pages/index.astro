@@ -258,6 +258,17 @@ const services = [
 
 const appsList = [
   {
+    name: "SnapFlow",
+    platform: "Chrome & Edge Extension (MV3)",
+    language: "TypeScript · IndexedDB",
+    tagline: "Local-First Full-Page Screenshot, Multi-Device Simulator & Screen Recorder",
+    description:
+      "A zero-backend Manifest V3 browser studio combining sticky-header-free full-page capture, Titanium hardware framing, Chrome Debugger multi-device viewport emulation, and offscreen MediaRecorder tab/screen video recording stored 100% locally in IndexedDB.",
+    icon: "/images/snapflow-icon.png",
+    status: "In Review · Chrome Web Store & Edge Add-ons",
+    tags: ["Chrome MV3", "TypeScript", "IndexedDB", "Debugger API", "Offscreen MediaRecorder", "Polar.sh"],
+  },
+  {
     name: "Voltes IIV",
     platform: "macOS Desktop App",
     language: "Python",
@@ -278,17 +289,6 @@ const appsList = [
     icon: "/images/voltes-iiv-icon.png",
     status: "Companion to Voltes IIV.app",
     tags: ["Chrome MV3", "tabId Session Isolation", "Unix Socket IPC", "Zero-Cloud Security"],
-  },
-  {
-    name: "SnapFlow",
-    platform: "Chrome & Edge Extension (MV3)",
-    language: "TypeScript · IndexedDB",
-    tagline: "Local-First Full-Page Screenshot, Multi-Device Simulator & Screen Recorder",
-    description:
-      "A zero-backend Manifest V3 browser studio combining sticky-header-free full-page capture, Titanium hardware framing, Chrome Debugger multi-device viewport emulation, and offscreen MediaRecorder tab/screen video recording stored 100% locally in IndexedDB.",
-    icon: "/images/snapflow-icon.png",
-    status: "In Review · Chrome Web Store & Edge Add-ons",
-    tags: ["Chrome MV3", "TypeScript", "IndexedDB", "Debugger API", "Offscreen MediaRecorder", "Polar.sh"],
   },
 ];
 ---
@@ -918,26 +918,26 @@ const appsList = [
             </div>
           </section>
 
-          <section class="voltes-featured-banner project-reveal" aria-labelledby="voltes-projects-title">
+          <section class="voltes-featured-banner project-reveal" aria-labelledby="snapflow-projects-title">
             <div class="voltes-featured-left">
-              <img src="/images/voltes-iiv-icon.png" alt="Voltes IIV app icon" width="64" height="64" loading="lazy" decoding="async" />
+              <img class="ed-app-icon" src="/images/snapflow-icon.png" alt="SnapFlow extension icon" width="64" height="64" loading="lazy" decoding="async" />
               <div>
-                <span class="eyebrow">ALSO BUILT · DESKTOP SOFTWARE</span>
-                <h3 id="voltes-projects-title">Voltes IIV — Zero-Cloud Password Manager</h3>
-                <p>macOS desktop vault (Python + PyWebView, Argon2id + AES-256-GCM, Touch ID) paired with a Manifest V3 Chrome extension over Unix domain sockets.</p>
+                <span class="eyebrow">ALSO BUILT · BROWSER STUDIO</span>
+                <h3 id="snapflow-projects-title">SnapFlow — Full-Page Capture, Device Simulator &amp; Recorder</h3>
+                <p>Local-first Chrome &amp; Edge extension (Manifest V3, TypeScript, IndexedDB) for clean full-page screenshots, side-by-side device previews, and screen recording with zero cloud uploads.</p>
                 <div class="role-tags">
-                  <span>Python</span>
-                  <span>AES-256-GCM</span>
-                  <span>Argon2id</span>
                   <span>Chrome MV3</span>
-                  <span>macOS Native Messaging</span>
-                  <span>Zero-Cloud Security</span>
+                  <span>Edge Add-ons</span>
+                  <span>TypeScript</span>
+                  <span>IndexedDB</span>
+                  <span>Debugger API</span>
+                  <span>Local-First</span>
                 </div>
               </div>
             </div>
             <div class="voltes-featured-actions">
-              <button class="button button--primary" type="button" data-voltes-demo-jump>Try Interactive Demo <span aria-hidden="true">→</span></button>
-              <button class="button" type="button" data-voltes-arch-open>Architecture Breakdown</button>
+              <button class="button button--primary" type="button" data-snapflow-jump>Explore SnapFlow <span aria-hidden="true">→</span></button>
+              <button class="button" type="button" data-voltes-demo-jump>Try Voltes IIV Demo</button>
             </div>
           </section>
 
@@ -951,8 +951,82 @@ const appsList = [
             <p>Local-first macOS utilities and browser extensions engineered to keep your data off the cloud.</p>
           </header>
 
+          <!-- Featured Case Study: SnapFlow -->
+          <article class="voltes-case-study ed-glass" id="snapflow-case-study" aria-labelledby="snapflow-case-title">
+            <div class="voltes-case-header">
+              <div class="voltes-case-identity">
+                <img class="ed-app-icon" src="/images/snapflow-icon.png" alt="SnapFlow extension icon" width="76" height="76" loading="lazy" decoding="async" />
+                <div>
+                  <h3 id="snapflow-case-title">SnapFlow — Capture, Device Simulator &amp; Recorder</h3>
+                  <p>A Chrome and Edge extension for clean full-page screenshots, side-by-side phone/tablet previews, device mockups, and local screen recording with zero cloud uploads.</p>
+                </div>
+              </div>
+              <div class="voltes-case-cta">
+                <span class="app-status-pill">In Review · Chrome &amp; Edge Stores</span>
+              </div>
+            </div>
+
+            <details class="ed-tech-drawer">
+              <summary>Under the hood: architecture &amp; tech stack</summary>
+              <div class="ed-tech-drawer-body">
+            <div class="voltes-engineering-grid voltes-engineering-grid--5">
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">01</span>
+                <h4>Local-Only Storage</h4>
+                <p>Saves PNG captures, annotated projects, and WebM/MP4/GIF recordings locally in <strong>IndexedDB</strong> with <code>unlimitedStorage</code> and zero server hosting costs.</p>
+              </div>
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">02</span>
+                <h4>Sticky-Header Cleanup</h4>
+                <p>Neutralizes <code>fixed</code> and <code>sticky</code> elements after the first scroll frame using <code>scripting</code> and <code>activeTab</code> so long captures never repeat navigation bars.</p>
+              </div>
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">03</span>
+                <h4>Multi-Device Debugger Emulation</h4>
+                <p>Uses Chrome’s <code>debugger</code> protocol and scoped <code>declarativeNetRequest</code> rules to preview iPhone, iPad, and MacBook viewports side by side.</p>
+              </div>
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">04</span>
+                <h4>MV3 Offscreen Media Pipeline</h4>
+                <p>Uses dedicated <code>offscreen</code> documents with <code>tabCapture</code> and <code>MediaRecorder</code> for smooth tab/screen recording, trimming, and local downloads.</p>
+              </div>
+              <div class="voltes-eng-card">
+                <span class="voltes-eng-num">05</span>
+                <h4>Serverless Polar.sh Licensing</h4>
+                <p>Includes 3 free exports with no sign-up; Pro upgrades validate client-side against Polar’s license-key endpoint.</p>
+              </div>
+            </div>
+
+            <div class="voltes-tech-stack" aria-label="SnapFlow tech stack">
+              <div class="voltes-stack-item">
+                <strong>Extension Core</strong>
+                <span>Chrome &amp; Edge Manifest V3, TypeScript, Service Workers, Offscreen Documents</span>
+              </div>
+              <div class="voltes-stack-item">
+                <strong>Browser &amp; Media APIs</strong>
+                <span>Debugger, TabCapture, Scripting, DeclarativeNetRequest, IndexedDB, MediaRecorder</span>
+              </div>
+              <div class="voltes-stack-item">
+                <strong>Studio &amp; Monetization</strong>
+                <span>Device Mockups, Annotation Canvas, Polar.sh Client-Side License Validation</span>
+              </div>
+            </div>
+              </div>
+            </details>
+
+            <div class="role-tags">
+              <span>Chrome MV3</span>
+              <span>Edge Add-ons</span>
+              <span>TypeScript</span>
+              <span>IndexedDB</span>
+              <span>Debugger API</span>
+              <span>Zero-Cloud Architecture</span>
+              <span>Polar.sh</span>
+            </div>
+          </article>
+
           <!-- Featured Case Study: Voltes IIV -->
-          <article class="voltes-case-study ed-glass" aria-labelledby="voltes-case-title">
+          <article class="voltes-case-study ed-glass" id="voltes-case-study" aria-labelledby="voltes-case-title" style="margin-top: 2.5rem;">
             <div class="voltes-case-header">
               <div class="voltes-case-identity">
                 <img class="ed-app-icon" src="/images/voltes-iiv-icon.png" alt="Voltes IIV app icon" width="76" height="76" loading="lazy" decoding="async" />
@@ -1026,80 +1100,6 @@ const appsList = [
           </article>
 
           <VoltesIIVDemo />
-
-          <!-- Featured Case Study: SnapFlow -->
-          <article class="voltes-case-study ed-glass" id="snapflow-case-study" aria-labelledby="snapflow-case-title" style="margin-top: 2.5rem;">
-            <div class="voltes-case-header">
-              <div class="voltes-case-identity">
-                <img class="ed-app-icon" src="/images/snapflow-icon.png" alt="SnapFlow extension icon" width="76" height="76" loading="lazy" decoding="async" />
-                <div>
-                  <h3 id="snapflow-case-title">SnapFlow — Capture, Device Simulator &amp; Recorder</h3>
-                  <p>A Chrome and Edge extension for clean full-page screenshots, side-by-side phone/tablet previews, device mockups, and local screen recording with zero cloud uploads.</p>
-                </div>
-              </div>
-              <div class="voltes-case-cta">
-                <span class="app-status-pill">In Review · Chrome &amp; Edge Stores</span>
-              </div>
-            </div>
-
-            <details class="ed-tech-drawer">
-              <summary>Under the hood: architecture &amp; tech stack</summary>
-              <div class="ed-tech-drawer-body">
-            <div class="voltes-engineering-grid voltes-engineering-grid--5">
-              <div class="voltes-eng-card">
-                <span class="voltes-eng-num">01</span>
-                <h4>Local-Only Storage</h4>
-                <p>Saves PNG captures, annotated projects, and WebM/MP4/GIF recordings locally in <strong>IndexedDB</strong> with <code>unlimitedStorage</code> and zero server hosting costs.</p>
-              </div>
-              <div class="voltes-eng-card">
-                <span class="voltes-eng-num">02</span>
-                <h4>Sticky-Header Cleanup</h4>
-                <p>Neutralizes <code>fixed</code> and <code>sticky</code> elements after the first scroll frame using <code>scripting</code> and <code>activeTab</code> so long captures never repeat navigation bars.</p>
-              </div>
-              <div class="voltes-eng-card">
-                <span class="voltes-eng-num">03</span>
-                <h4>Multi-Device Debugger Emulation</h4>
-                <p>Uses Chrome’s <code>debugger</code> protocol and scoped <code>declarativeNetRequest</code> rules to preview iPhone, iPad, and MacBook viewports side by side.</p>
-              </div>
-              <div class="voltes-eng-card">
-                <span class="voltes-eng-num">04</span>
-                <h4>MV3 Offscreen Media Pipeline</h4>
-                <p>Uses dedicated <code>offscreen</code> documents with <code>tabCapture</code> and <code>MediaRecorder</code> for smooth tab/screen recording, trimming, and local downloads.</p>
-              </div>
-              <div class="voltes-eng-card">
-                <span class="voltes-eng-num">05</span>
-                <h4>Serverless Polar.sh Licensing</h4>
-                <p>Includes 3 free exports with no sign-up; Pro upgrades validate client-side against Polar’s license-key endpoint.</p>
-              </div>
-            </div>
-
-            <div class="voltes-tech-stack" aria-label="SnapFlow tech stack">
-              <div class="voltes-stack-item">
-                <strong>Extension Core</strong>
-                <span>Chrome &amp; Edge Manifest V3, TypeScript, Service Workers, Offscreen Documents</span>
-              </div>
-              <div class="voltes-stack-item">
-                <strong>Browser &amp; Media APIs</strong>
-                <span>Debugger, TabCapture, Scripting, DeclarativeNetRequest, IndexedDB, MediaRecorder</span>
-              </div>
-              <div class="voltes-stack-item">
-                <strong>Studio &amp; Monetization</strong>
-                <span>Device Mockups, Annotation Canvas, Polar.sh Client-Side License Validation</span>
-              </div>
-            </div>
-              </div>
-            </details>
-
-            <div class="role-tags">
-              <span>Chrome MV3</span>
-              <span>Edge Add-ons</span>
-              <span>TypeScript</span>
-              <span>IndexedDB</span>
-              <span>Debugger API</span>
-              <span>Zero-Cloud Architecture</span>
-              <span>Polar.sh</span>
-            </div>
-          </article>
 
           <div class="apps-grid">
             {appsList.map((app) => (
@@ -2335,6 +2335,14 @@ const appsList = [
       setupStepper("#breakdown-dialog", "[data-breakdown-open]", "#breakdown");
       setupStepper("#gallery-dialog", "[data-gallery-open]", "#gallery");
       setupStepper("#voltes-arch-dialog", "[data-voltes-arch-open]", "#voltes-architecture");
+      document.querySelectorAll("[data-snapflow-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activateTab("apps");
+          requestAnimationFrame(() => {
+            document.querySelector("#snapflow-case-study")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+          });
+        });
+      });
       document.querySelectorAll("[data-voltes-demo-jump]").forEach((btn) => {
         btn.addEventListener("click", () => {
           activateTab("apps");
