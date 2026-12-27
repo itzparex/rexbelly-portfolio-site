@@ -291,11 +291,11 @@ function initTopoCanvas() {
   const uBgLight = gl.getUniformLocation(program, "uBgLight");
   const uLineLight = gl.getUniformLocation(program, "uLineLight");
 
-  // Unified Canyon Clay + Warm Sandstone topographic palette across / and /framework
-  gl.uniform3f(uBgDark, 0.078, 0.067, 0.059);   // #14110f warm obsidian
-  gl.uniform3f(uLineDark, 0.85, 0.65, 0.52);    // warm sandstone-clay contour
-  gl.uniform3f(uBgLight, 0.957, 0.933, 0.902);  // #f4eee6 warm sandstone
-  gl.uniform3f(uLineLight, 0.50, 0.36, 0.27);   // muted terracotta-sandstone contour
+  // Unified previous cool blue/cyan topographic palette across / and /framework
+  gl.uniform3f(uBgDark, 0.020, 0.043, 0.078);   // #050b14 deep navy
+  gl.uniform3f(uLineDark, 0.56, 0.86, 0.96);    // crisp slate-cyan contour
+  gl.uniform3f(uBgLight, 0.929, 0.961, 0.980);  // #edf5fa cool mist
+  gl.uniform3f(uLineLight, 0.08, 0.34, 0.44);   // muted deep teal contour
 
   let aspect = 1;
   const resize = () => {

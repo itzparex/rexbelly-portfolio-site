@@ -1,37 +1,40 @@
 /* Sitewide Topographic Ground + Editorial Polish (Home, Services, Apps, Contact, /framework)
  * Pairs jepoy.dev-inspired sparse WebGL contour canvas with Rex's bold native-sans magazine aesthetic.
- * Canyon Clay Orange + Warm Sandstone brand palette layered cleanly without editing global.css / refinements.css / techno-section.css.
+ * Previous cool blue/cyan palette paired with bold orange focal accents — layered cleanly without editing global.css / refinements.css / techno-section.css.
  */
 
 /* =====================================================================
- * 0. CANYON CLAY ORANGE + WARM SANDSTONE BRAND TOKENS
+ * 0. PREVIOUS BLUE / CYAN PALETTE + ORANGE FOCAL ACCENTS
  * ===================================================================== */
 
 /* Higher specificity (html:root...) beats page-specific chunks regardless of Astro CSS bundle order */
 html:root.techno-home {
-  --techno-bg: #f4eee6;
-  --techno-card: rgba(252, 248, 242, 0.78);
-  --techno-card-solid: #fcf8f2;
-  --techno-ink: #1f1a17;
-  --techno-muted: #5b5047;
-  --techno-accent: #a8421e;
-  --techno-grid: rgba(122, 82, 56, 0.06);
-  --techno-glow: rgba(196, 114, 62, 0.12);
-  --techno-border: rgba(122, 82, 56, 0.22);
-  --techno-border-hover: rgba(122, 82, 56, 0.44);
-  --techno-pill: rgba(184, 74, 36, 0.08);
-  --techno-heading: linear-gradient(135deg, #8e3416 0%, #b84a24 50%, #d47a46 100%);
+  --techno-bg: #edf5fa;
+  --techno-card: rgba(255, 255, 255, 0.74);
+  --techno-card-solid: #f7fbfe;
+  --techno-ink: #122d43;
+  --techno-muted: #456175;
+  --techno-accent: #00738a;
+  --techno-grid: rgba(25, 98, 128, 0.07);
+  --techno-glow: rgba(0, 155, 190, 0.12);
+  --techno-border: rgba(0, 111, 140, 0.24);
+  --techno-border-hover: rgba(0, 111, 140, 0.5);
+  --techno-pill: rgba(0, 115, 138, 0.07);
+  --techno-heading: linear-gradient(135deg, #006a78 0%, #2455bf 35%, #c84b14 78%, #ff7a33 100%);
   --techno-heading-shadow: none;
   --techno-heading-shadow-soft: none;
   --techno-heading-shadow-solid: none;
-  --techno-heading-solid: #1f1a17;
-  --techno-heading-pink: #b84a24;
-  --techno-button: #b84a24;
-  --techno-button-ink: #fffdf9;
-  --techno-shadow: rgba(92, 52, 28, 0.14);
-  --hero-glow-cyan: rgba(216, 114, 62, 0.16);
-  --hero-glow-blue: rgba(196, 152, 108, 0.14);
-  --hero-glow-navy: rgba(138, 86, 54, 0.07);
+  --techno-heading-solid: #122d43;
+  --techno-heading-pink: #c84b14;
+  --brand-orange: #c84b14;
+  --brand-orange-hover: #a83d0f;
+  --brand-orange-ink: #ffffff;
+  --techno-button: #c84b14;
+  --techno-button-ink: #ffffff;
+  --techno-shadow: rgba(0, 143, 173, 0.16);
+  --hero-glow-cyan: rgba(0, 155, 185, 0.18);
+  --hero-glow-blue: rgba(45, 105, 245, 0.14);
+  --hero-glow-navy: rgba(30, 60, 120, 0.09);
   --paper: var(--techno-bg);
   --surface: var(--techno-card-solid);
   --surface-soft: var(--techno-pill);
@@ -43,34 +46,37 @@ html:root.techno-home {
   --accent: var(--techno-accent);
   --accent-deep: var(--techno-accent);
   --accent-wash: var(--techno-pill);
-  --accent-strong: #b84a24;
-  --accent-strong-hover: #943819;
+  --accent-strong: #c84b14;
+  --accent-strong-hover: #a83d0f;
 }
 
 html:root[data-theme="dark"].techno-home {
-  --techno-bg: #14110f;
-  --techno-card: rgba(28, 23, 20, 0.72);
-  --techno-card-solid: #1c1714;
-  --techno-ink: #f5efe7;
-  --techno-muted: #b8aba0;
-  --techno-accent: #ee8856;
-  --techno-grid: rgba(232, 165, 122, 0.045);
-  --techno-glow: rgba(232, 122, 72, 0.14);
-  --techno-border: rgba(232, 165, 122, 0.18);
-  --techno-border-hover: rgba(238, 136, 86, 0.44);
-  --techno-pill: rgba(232, 122, 72, 0.09);
-  --techno-heading: linear-gradient(135deg, #ee8856 0%, #e06d3c 55%, #f5cfa8 100%);
+  --techno-bg: #050b14;
+  --techno-card: rgba(10, 22, 38, 0.62);
+  --techno-card-solid: #0a1626;
+  --techno-ink: #e6f6ff;
+  --techno-muted: #a4bbcf;
+  --techno-accent: #67e8f9;
+  --techno-grid: rgba(0, 240, 255, 0.045);
+  --techno-glow: rgba(0, 190, 230, 0.15);
+  --techno-border: rgba(0, 240, 255, 0.2);
+  --techno-border-hover: rgba(0, 240, 255, 0.48);
+  --techno-pill: rgba(0, 240, 255, 0.06);
+  --techno-heading: linear-gradient(135deg, #00f0ff 0%, #3b82f6 42%, #ff7a33 100%);
   --techno-heading-shadow: none;
   --techno-heading-shadow-soft: none;
   --techno-heading-shadow-solid: none;
-  --techno-heading-solid: #f5efe7;
-  --techno-heading-pink: #ee8856;
-  --techno-button: #e87a48;
-  --techno-button-ink: #16110e;
-  --techno-shadow: rgba(0, 0, 0, 0.48);
-  --hero-glow-cyan: rgba(232, 122, 72, 0.30);
-  --hero-glow-blue: rgba(196, 148, 108, 0.20);
-  --hero-glow-navy: rgba(64, 34, 20, 0.55);
+  --techno-heading-solid: #e6f6ff;
+  --techno-heading-pink: #ff7a33;
+  --brand-orange: #ff7a33;
+  --brand-orange-hover: #ff8e52;
+  --brand-orange-ink: #07111c;
+  --techno-button: #ff7a33;
+  --techno-button-ink: #07111c;
+  --techno-shadow: rgba(0, 240, 255, 0.16);
+  --hero-glow-cyan: rgba(0, 185, 215, 0.45);
+  --hero-glow-blue: rgba(35, 95, 255, 0.36);
+  --hero-glow-navy: rgba(12, 30, 85, 0.72);
   --paper: var(--techno-bg);
   --surface: var(--techno-card-solid);
   --surface-soft: var(--techno-pill);
@@ -82,34 +88,36 @@ html:root[data-theme="dark"].techno-home {
   --accent: var(--techno-accent);
   --accent-deep: var(--techno-accent);
   --accent-wash: var(--techno-pill);
-  --accent-strong: #e87a48;
-  --accent-strong-hover: #f29162;
+  --accent-strong: #ff7a33;
+  --accent-strong-hover: #ff8e52;
 }
 
 html:root body.framework-page {
-  --paper: #f4eee6;
-  --surface: #fcf8f2;
-  --surface-soft: rgba(184, 74, 36, 0.08);
-  --ink: #1f1a17;
-  --ink-soft: #5b5047;
-  --line: rgba(122, 82, 56, 0.22);
-  --line-strong: rgba(122, 82, 56, 0.44);
-  --accent: #a8421e;
-  --techno-button: #b84a24;
-  --techno-button-ink: #fffdf9;
+  --paper: #edf5fa;
+  --surface: #f7fbfe;
+  --surface-soft: rgba(0, 115, 138, 0.07);
+  --ink: #122d43;
+  --ink-soft: #456175;
+  --line: rgba(0, 111, 140, 0.24);
+  --line-strong: rgba(0, 111, 140, 0.5);
+  --accent: #00738a;
+  --brand-orange: #c84b14;
+  --techno-button: #c84b14;
+  --techno-button-ink: #ffffff;
 }
 
 html:root[data-theme="dark"] body.framework-page {
-  --paper: #14110f;
-  --surface: #1c1714;
-  --surface-soft: rgba(232, 122, 72, 0.09);
-  --ink: #f5efe7;
-  --ink-soft: #b8aba0;
-  --line: rgba(232, 165, 122, 0.18);
-  --line-strong: rgba(238, 136, 86, 0.44);
-  --accent: #ee8856;
-  --techno-button: #e87a48;
-  --techno-button-ink: #16110e;
+  --paper: #050b14;
+  --surface: #0a1626;
+  --surface-soft: rgba(0, 240, 255, 0.06);
+  --ink: #e6f6ff;
+  --ink-soft: #a4bbcf;
+  --line: rgba(0, 240, 255, 0.2);
+  --line-strong: rgba(0, 240, 255, 0.48);
+  --accent: #67e8f9;
+  --brand-orange: #ff7a33;
+  --techno-button: #ff7a33;
+  --techno-button-ink: #07111c;
 }
 
 ::selection {
@@ -119,7 +127,7 @@ html:root[data-theme="dark"] body.framework-page {
 
 input,
 textarea {
-  caret-color: var(--accent);
+  caret-color: var(--brand-orange);
 }
 
 /* =====================================================================
@@ -157,13 +165,13 @@ textarea {
 
 .topo-bg.is-fallback {
   background-image:
-    radial-gradient(ellipse at 72% 28%, rgba(232, 122, 72, 0.11), transparent 56%),
-    radial-gradient(ellipse at 18% 76%, rgba(196, 148, 108, 0.08), transparent 50%);
+    radial-gradient(ellipse at 72% 28%, rgba(103, 232, 249, 0.08), transparent 56%),
+    radial-gradient(ellipse at 18% 76%, rgba(255, 122, 51, 0.05), transparent 50%);
 }
 
 .home-scroll-progress span {
-  background: linear-gradient(90deg, #b84a24, #e87a48 55%, #dfb795) !important;
-  box-shadow: 0 0 12px rgba(232, 122, 72, 0.36) !important;
+  background: linear-gradient(90deg, #00f0ff 0%, #38bdf8 48%, #ff7a33 100%) !important;
+  box-shadow: 0 0 12px rgba(255, 122, 51, 0.34) !important;
 }
 
 /* Strip old flat 36px CSS square grid sitewide so WebGL contour canvas owns the ground */
@@ -187,7 +195,7 @@ main,
   display: none !important;
 }
 
-/* Calm the hazy warm glow behind Home hero so dark mode stays deep warm obsidian #14110f */
+/* Calm the hazy neon glow behind Home hero so dark mode stays deep #050b14 */
 .techno-home .hero::before {
   opacity: 0.24 !important;
 }
@@ -200,7 +208,7 @@ main,
 :root.techno-home .service-row {
   backdrop-filter: blur(14px) saturate(130%);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
-  box-shadow: 0 22px 46px -28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 244, 232, 0.07);
+  box-shadow: 0 22px 46px -28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 :root:not([data-theme="dark"]).techno-home .hero-header.techno-card,
@@ -208,9 +216,9 @@ main,
 :root:not([data-theme="dark"]).techno-home .contact-intro-card,
 :root:not([data-theme="dark"]).techno-home .project-hero,
 :root:not([data-theme="dark"]).techno-home .service-row {
-  background: rgba(252, 248, 242, 0.78) !important;
-  border-color: rgba(122, 82, 56, 0.18) !important;
-  box-shadow: 0 20px 44px -28px rgba(42, 24, 14, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.74) !important;
+  border-color: rgba(0, 111, 140, 0.18) !important;
+  box-shadow: 0 20px 44px -28px rgba(18, 45, 67, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 :root[data-theme="dark"].techno-home .hero-header.techno-card,
@@ -218,9 +226,9 @@ main,
 :root[data-theme="dark"].techno-home .contact-intro-card,
 :root[data-theme="dark"].techno-home .project-hero,
 :root[data-theme="dark"].techno-home .service-row {
-  background: rgba(28, 23, 20, 0.68) !important;
-  border-color: rgba(232, 165, 122, 0.16) !important;
-  box-shadow: 0 22px 46px -28px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 244, 232, 0.06);
+  background: rgba(9, 19, 34, 0.64) !important;
+  border-color: rgba(103, 232, 249, 0.16) !important;
+  box-shadow: 0 22px 46px -28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 /* =====================================================================
@@ -267,18 +275,18 @@ main,
   height: 8px;
   flex: 0 0 8px;
   border-radius: 999px;
-  background: var(--techno-accent);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--techno-accent), transparent 35%);
+  background: var(--brand-orange);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-orange), transparent 35%);
   animation: ed-dot-pulse 2.8s ease-in-out infinite;
 }
 
 @keyframes ed-dot-pulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--techno-accent), transparent 30%);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-orange), transparent 30%);
     opacity: 0.92;
   }
   50% {
-    box-shadow: 0 0 0 7px color-mix(in srgb, var(--techno-accent), transparent 100%);
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--brand-orange), transparent 100%);
     opacity: 1;
   }
 }
@@ -418,27 +426,27 @@ main,
 }
 
 :root {
-  --ed-beam-tail: rgba(184, 74, 36, 0.16);
-  --ed-beam-head: rgba(184, 74, 36, 0.90);
-  --ed-beam-core: #f6a276;
+  --ed-beam-tail: rgba(0, 115, 138, 0.24);
+  --ed-beam-head: #c84b14;
+  --ed-beam-core: #ffb380;
 }
 
 :root[data-theme="dark"] {
-  --ed-beam-tail: rgba(238, 136, 86, 0.22);
-  --ed-beam-head: rgba(242, 152, 104, 0.94);
-  --ed-beam-core: #fff0e4;
+  --ed-beam-tail: rgba(103, 232, 249, 0.34);
+  --ed-beam-head: #ff7a33;
+  --ed-beam-core: #fff1e6;
 }
 
 body.framework-page {
-  --ed-beam-tail: rgba(184, 74, 36, 0.16);
-  --ed-beam-head: rgba(184, 74, 36, 0.90);
-  --ed-beam-core: #f6a276;
+  --ed-beam-tail: rgba(0, 115, 138, 0.24);
+  --ed-beam-head: #c84b14;
+  --ed-beam-core: #ffb380;
 }
 
 :root[data-theme="dark"] body.framework-page {
-  --ed-beam-tail: rgba(238, 136, 86, 0.22);
-  --ed-beam-head: rgba(242, 152, 104, 0.94);
-  --ed-beam-core: #fff0e4;
+  --ed-beam-tail: rgba(103, 232, 249, 0.34);
+  --ed-beam-head: #ff7a33;
+  --ed-beam-core: #fff1e6;
 }
 
 :is(
@@ -512,9 +520,9 @@ body.framework-page {
     box-shadow: none;
   }
   8%, 16% {
-    border-color: var(--techno-accent);
-    background-color: color-mix(in srgb, var(--techno-accent), transparent 86%);
-    box-shadow: 0 0 18px color-mix(in srgb, var(--techno-accent), transparent 72%);
+    border-color: var(--brand-orange);
+    background-color: color-mix(in srgb, var(--brand-orange), transparent 84%);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--brand-orange), transparent 70%);
   }
   26% {
     border-color: var(--line);
@@ -700,7 +708,7 @@ body.framework-page {
 }
 
 :root[data-theme="dark"] #panel-apps .voltes-case-study {
-  background: rgba(26, 21, 18, 0.76) !important;
+  background: rgba(9, 19, 34, 0.72) !important;
   border-color: var(--line-strong) !important;
   color: var(--ink) !important;
   backdrop-filter: blur(14px);
@@ -716,8 +724,8 @@ body.framework-page {
 }
 
 :root[data-theme="dark"] #panel-apps .voltes-case-study :is(.voltes-meta-card, .voltes-feature-card, .voltes-security-card, .voltes-eng-card, .voltes-stack-item, .voltes-pill, .voltes-chip, article) {
-  background: rgba(34, 28, 24, 0.90) !important;
-  border-color: rgba(238, 136, 86, 0.16) !important;
+  background: rgba(14, 26, 42, 0.88) !important;
+  border-color: rgba(103, 232, 249, 0.16) !important;
   color: var(--ink) !important;
 }
 
@@ -730,9 +738,9 @@ body.framework-page {
 }
 
 :root[data-theme="dark"] #panel-apps .voltes-case-study :is(.voltes-eng-num, code) {
-  background: rgba(238, 136, 86, 0.14) !important;
+  background: rgba(103, 232, 249, 0.12) !important;
   color: var(--techno-accent) !important;
-  border-color: rgba(238, 136, 86, 0.26) !important;
+  border-color: rgba(103, 232, 249, 0.24) !important;
 }
 
 :root[data-theme="dark"] #panel-apps .voltes-case-study .voltes-cta-primary {
@@ -803,14 +811,14 @@ body.framework-page {
  * ===================================================================== */
 
 body.framework-page .framework-hero {
-  background: rgba(252, 248, 242, 0.78);
+  background: rgba(255, 255, 255, 0.74);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-color: var(--line);
 }
 
 :root[data-theme="dark"] body.framework-page .framework-hero {
-  background: rgba(28, 23, 20, 0.74);
+  background: rgba(9, 19, 34, 0.68);
   border-color: var(--line-strong);
 }
 

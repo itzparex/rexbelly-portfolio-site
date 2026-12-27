@@ -153,15 +153,15 @@
 }
 
 :root.techno-home .project-filters {
-  background: rgba(252, 248, 242, 0.86);
+  background: rgba(255, 255, 255, 0.82);
   border-color: var(--techno-border);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 
 :root[data-theme="dark"].techno-home .project-filters {
-  background: rgba(26, 21, 18, 0.88);
-  border-color: rgba(238, 136, 86, 0.22);
+  background: rgba(8, 18, 32, 0.86);
+  border-color: rgba(0, 240, 255, 0.22);
   box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.65);
 }
 
@@ -249,14 +249,14 @@
   border: 0;
   color: var(--techno-button-ink);
   font-weight: 700;
-  box-shadow: 0 4px 14px -6px rgba(142, 52, 22, 0.42);
+  box-shadow: 0 4px 14px -6px rgba(200, 75, 20, 0.38);
 }
 
 :root[data-theme="dark"].techno-home .project-filters > .project-filter.is-active {
   background: var(--techno-button);
   border: 0;
   color: var(--techno-button-ink);
-  box-shadow: 0 4px 18px -6px rgba(232, 122, 72, 0.45);
+  box-shadow: 0 4px 18px -6px rgba(255, 122, 51, 0.48);
 }
 
 :root .project-filter.is-active .project-filter-icon,
