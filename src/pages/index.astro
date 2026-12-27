@@ -693,6 +693,9 @@ const appsList = [
                 <span><b>{adCount.toString().padStart(2, "0")}</b> image ads</span>
               </div>
             </div>
+            <div class="project-hero-grid3d" aria-hidden="true">
+              <div class="project-hero-grid3d-plane"></div>
+            </div>
             <div class="project-matrix" aria-hidden="true">
               {['01 10 11 00 01 10', '10 01 00 11 10 01', '11 00 10 01 11 00', '00 11 01 10 00 11', '10 10 01 00 11 01', '01 00 11 10 01 10', '11 10 00 01 10 00', '00 01 10 11 00 01'].map((column, index) => <span style={`--matrix-delay: ${index * -1.7}s; --matrix-duration: ${12 + index % 3}s`}>{column}</span>)}
             </div>
@@ -2109,6 +2112,7 @@ const appsList = [
       const activateTab = (tabName, { updateHistory = true, focus = false } = {}) => {
         const selectedPanel = tabPanels.get(tabName);
         if (!selectedPanel) return;
+        root.classList.toggle("is-projects-tab", tabName === "projects");
         setMobileNavDocked(false);
         updateThemeColor();
 
