@@ -262,7 +262,7 @@ html:root.techno-home .sidebar {
   width: 248px !important;
   height: 100vh !important;
   height: 100dvh !important;
-  padding: 32px 18px 20px !important;
+  padding: 26px 18px 18px !important;
   background: var(--rail-bg) !important;
   border-right: 1px solid var(--rail-line) !important;
   box-shadow: 12px 0 40px -32px rgba(0, 0, 0, 0.45) !important;
@@ -320,13 +320,13 @@ html:root.techno-home .sidebar-identity {
 }
 
 html:root.techno-home .sidebar-avatar-wrap {
-  width: 84px !important;
-  height: 84px !important;
-  border-radius: 18px !important;
+  width: 120px !important;
+  height: 120px !important;
+  border-radius: 22px !important;
   overflow: hidden !important;
   border: 1px solid var(--line) !important;
   background: var(--surface) !important;
-  margin: 0 0 14px !important;
+  margin: 0 0 12px !important;
   box-shadow: none !important;
   padding: 0 !important;
   transition: width 240ms ease, height 240ms ease;
@@ -2650,5 +2650,172 @@ html:root[data-theme="light"].techno-home {
   .aris__typing span {
     animation: none !important;
     opacity: 0.7;
+  }
+  .dd-track {
+    animation: none !important;
+  }
+  .dd-viewport {
+    overflow-x: auto !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+  }
+}
+
+/* =====================================================================
+ * 11. DAILY DRIVERS / TOOLS I WORK WITH (BrewedOps-Style Single Bar)
+ * ===================================================================== */
+
+.ed-daily-drivers {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 11px 14px 11px 20px;
+}
+
+.dd-head {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dd-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--brand-orange);
+}
+
+.dd-title {
+  font-size: clamp(15px, 1.15vw, 17px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.dd-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 50px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: rgba(5, 11, 20, 0.56);
+  border: 1px solid var(--line);
+  mask-image: linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%);
+}
+
+html:root[data-theme="light"].techno-home .dd-viewport {
+  background: #ffffff;
+  border-color: rgba(26, 34, 43, 0.12);
+}
+
+.dd-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: ed-dd-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.dd-viewport:hover .dd-track {
+  animation-play-state: paused;
+}
+
+.dd-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+@keyframes ed-dd-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.dd-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 22px;
+  white-space: nowrap;
+}
+
+.dd-item::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 20px;
+  background: var(--line);
+}
+
+.dd-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: grid;
+  place-items: center;
+}
+
+.dd-icon img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+.dd-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--tool-color, currentColor);
+  display: block;
+}
+
+.dd-monogram {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--tool-color, var(--ink));
+  line-height: 1;
+}
+
+.dd-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .ed-daily-drivers {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 13px 14px;
+  }
+  .dd-viewport {
+    height: 46px;
   }
 }

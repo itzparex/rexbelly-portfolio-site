@@ -512,6 +512,40 @@ const appsList = [
             </div>
           </section>
 
+          <section class="ed-glass ed-daily-drivers" aria-label="Daily drivers — Tools I work with">
+            <div class="dd-head">
+              <span class="dd-eyebrow">DAILY DRIVERS</span>
+              <span class="dd-title">Tools I work with</span>
+            </div>
+            <ul class="sr-only">
+              {tools.map((tool) => <li>{tool.name}</li>)}
+            </ul>
+            <div class="dd-viewport" aria-hidden="true">
+              <div class="dd-track">
+                {[0, 1].map(() => (
+                  <div class="dd-group">
+                    {tools.map((tool) => (
+                      <span class="dd-item" style={`--tool-color: ${toolColor(tool)}`}>
+                        <span class="dd-icon">
+                          {tool.logo ? (
+                            <img src={tool.logo} alt="" width="20" height="20" loading="lazy" decoding="async" />
+                          ) : tool.icon ? (
+                            <svg viewBox="0 0 24 24" role="presentation" focusable="false">
+                              <path d={tool.icon.path} />
+                            </svg>
+                          ) : (
+                            <span class="dd-monogram">{tool.mark}</span>
+                          )}
+                        </span>
+                        <span class="dd-name">{tool.name}</span>
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
           <div class="bento-r1">
             <section class="ed-glass bento-card" aria-labelledby="home-selected-work">
               <div class="bento-card-head">
