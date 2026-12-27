@@ -161,7 +161,7 @@
 
 :root[data-theme="dark"].techno-home .project-filters {
   background: rgba(8, 18, 32, 0.86);
-  border-color: rgba(0, 240, 255, 0.22);
+  border-color: rgba(124, 184, 207, 0.22);
   box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.65);
 }
 
@@ -256,7 +256,7 @@
   background: var(--techno-button);
   border: 0;
   color: var(--techno-button-ink);
-  box-shadow: 0 4px 18px -6px rgba(255, 122, 51, 0.48);
+  box-shadow: 0 4px 18px -6px rgba(240, 109, 53, 0.44);
 }
 
 :root .project-filter.is-active .project-filter-icon,
