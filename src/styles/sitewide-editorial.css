@@ -1367,10 +1367,10 @@ html:root.techno-home .ed-contact-head p {
   border-top: 1px solid var(--line);
 }
 
-/* Services 3-column visible deliverables grid */
+/* Services 2×2 visible deliverables + ranked tools grid */
 .ed-services-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -1430,6 +1430,26 @@ html:root.techno-home .ed-contact-head p {
   font-weight: 800;
 }
 
+.ed-service-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ed-service-tools-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+
+.ed-service-tools-list {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
 .ed-service-proof {
   display: flex;
   flex-direction: column;
@@ -1462,10 +1482,10 @@ html:root.techno-home .ed-contact-head p {
 .ed-service-actions {
   margin-top: auto;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  padding-top: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding-top: 8px;
 }
 
 .ed-service-actions .button {
@@ -1830,12 +1850,18 @@ html:root body.framework-page .framework-primary-action {
   .bento-r2 {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+@media (max-width: 900px) {
   .ed-services-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 1099px) {
+  html:root.techno-home :is(#home, #projects, #apps, #services, #about, #contact) {
+    scroll-margin-top: 84px !important;
+  }
   html:root.techno-home .sidebar {
     display: none !important;
   }

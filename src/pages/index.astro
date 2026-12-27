@@ -233,26 +233,49 @@ const services = [
   {
     number: "01",
     id: "website-shopify",
-    eyebrow: "BUSINESS WEBSITES · SHOPIFY",
     title: "Website & Shopify Development",
-    description: "Responsive business websites and Shopify stores, from build to launch.",
+    outcome: "A clean, fast website or Shopify store built to turn visitors into buyers.",
     skills: ["Business websites", "Shopify", "Liquid", "Theme development"],
+    tools: "Shopify · Liquid · GemPages · PageFly · WordPress · Elementor · Divi · Webflow · Squarespace · Figma",
+    proof: [
+      { name: "PunkRIDE", url: "https://www.punkride.com/en-uk" },
+      { name: "TripNinja", url: "https://tripninja.io/" },
+      { name: "Evolve Flooring", url: "https://evolveflooring.ca/" },
+    ],
   },
   {
     number: "02",
     id: "research-copy",
-    eyebrow: "CUSTOMER RESEARCH · COPY",
     title: "Product Research & Direct-Response Copy",
-    description: "Customer research and direct-response copy for pages, email, and ads.",
+    outcome: "Customer research and clear direct-response copy grounded in how buyers actually talk.",
     skills: ["Customer research", "Offer strategy", "Product pages", "Email & Facebook ads"],
+    tools: "Funnelish · ClickFunnels · GoHighLevel · Systeme.io · DR Research Studio",
+    proof: [
+      { name: "Garden Monkeys", url: "https://www.gardenmonkeys.com/" },
+      { name: "Tour Flex", url: "https://19thtourflex.com/" },
+    ],
   },
   {
     number: "03",
     id: "email-design",
-    eyebrow: "EMAIL MARKETING · AD CREATIVES · VISUALS",
     title: "Email Marketing & Graphic Design",
-    description: "Klaviyo campaigns, email automation, static image ads, and campaign visuals.",
-    skills: ["Klaviyo", "Email automation", "Static image ads", "Campaign & graphic design"],
+    outcome: "Cohesive Klaviyo emails, static image ads, and campaign visuals ready to ship and test.",
+    skills: ["Klaviyo", "Email automation", "Static & video ads", "Campaign & graphic design"],
+    tools: "Klaviyo · Mailchimp · Systeme.io · Photoshop · Affinity · Illustrator · Canva · Premiere Pro",
+    proof: [
+      { name: "Winx Wheels", url: "https://winxwheels.com/" },
+      { name: "Tour Flex", url: "https://19thtourflex.com/" },
+      { name: "Garden Monkeys", url: "https://www.gardenmonkeys.com/" },
+    ],
+  },
+  {
+    number: "04",
+    id: "automations",
+    title: "Marketing & Workflow Automations",
+    outcome: "Connected CRM pipelines, follow-up sequences, and cross-app workflows that cut repetitive manual tasks.",
+    skills: ["Lead & CRM pipelines", "Email & SMS follow-ups", "Webhook & app integrations", "Form & booking sync"],
+    tools: "GoHighLevel · n8n · Zapier",
+    proof: [],
   },
 ];
 
@@ -1152,16 +1175,22 @@ const appsList = [
                     <span class="ed-service-num">{service.number}</span>
                     <h3>{service.title}</h3>
                   </div>
-                  <p class="ed-service-outcome">{service.id === "website-shopify" ? "A clean, fast website or Shopify store built to turn visitors into buyers." : service.id === "research-copy" ? "Customer research and clear direct-response copy grounded in how buyers actually talk." : "Cohesive Klaviyo emails and static image ads ready to ship and test."}</p>
+                  <p class="ed-service-outcome">{service.outcome}</p>
                   <ul class="ed-service-deliverables">
                     {service.skills.map((skill) => <li>{skill}</li>)}
                   </ul>
-                  <div class="ed-service-proof">
-                    <span class="ed-service-proof-label">Live proof</span>
-                    <div class="ed-service-links">
-                      {(service.id === "website-shopify" ? [{ name: "PunkRIDE", url: "https://www.punkride.com/en-uk" }, { name: "TripNinja", url: "https://tripninja.io/" }, { name: "Evolve Flooring", url: "https://evolveflooring.ca/" }] : service.id === "research-copy" ? [{ name: "Garden Monkeys", url: "https://www.gardenmonkeys.com/" }, { name: "Tour Flex", url: "https://19thtourflex.com/" }] : [{ name: "Winx Wheels", url: "https://winxwheels.com/" }, { name: "Tour Flex", url: "https://19thtourflex.com/" }, { name: "Garden Monkeys", url: "https://www.gardenmonkeys.com/" }]).map((example) => <a href={example.url} target="_blank" rel="noopener noreferrer">{example.name} <span aria-hidden="true">↗</span></a>)}
-                    </div>
+                  <div class="ed-service-tools">
+                    <span class="ed-service-tools-label">Platforms &amp; tools</span>
+                    <p class="ed-service-tools-list">{service.tools}</p>
                   </div>
+                  {service.proof.length > 0 && (
+                    <div class="ed-service-proof">
+                      <span class="ed-service-proof-label">Live proof</span>
+                      <div class="ed-service-links">
+                        {service.proof.map((example) => <a href={example.url} target="_blank" rel="noopener noreferrer">{example.name} <span aria-hidden="true">↗</span></a>)}
+                      </div>
+                    </div>
+                  )}
                   <div class="ed-service-actions">
                     {service.id === "website-shopify" && (
                       <>
@@ -1278,6 +1307,7 @@ const appsList = [
                   <label><input type="checkbox" name="services" value="Website &amp; Shopify Development" /> <span>Website &amp; Shopify Development</span></label>
                   <label><input type="checkbox" name="services" value="Product Research &amp; Direct-Response Copy" /> <span>Product Research &amp; Direct-Response Copy</span></label>
                   <label><input type="checkbox" name="services" value="Email Marketing &amp; Graphic Design" /> <span>Email Marketing &amp; Graphic Design</span></label>
+                  <label><input type="checkbox" name="services" value="Marketing &amp; Workflow Automations" /> <span>Marketing &amp; Workflow Automations</span></label>
                   <label><input type="checkbox" name="services" value="Something else / I’m not sure yet" /> <span>Something else / I’m not sure yet</span></label>
                 </div>
               </fieldset>

@@ -121,14 +121,15 @@ const KNOWLEDGE = [
   },
   {
     id: "services",
-    keywords: ["build", "service", "offer", "do", "help", "shopify", "website", "klaviyo", "email", "ad", "ads", "copy", "copywriting", "research", "design"],
+    keywords: ["build", "service", "offer", "do", "help", "shopify", "website", "klaviyo", "email", "ad", "ads", "copy", "copywriting", "research", "design", "automation", "automations", "n8n", "zapier", "gohighlevel", "gempages", "pagefly", "elementor", "divi", "affinity", "premiere"],
     body: [
-      { p: "Rex focuses on three connected areas:" },
+      { p: "Rex covers four connected areas:" },
       {
         ul: [
-          "**Website & Shopify Development** — business websites, custom Liquid sections, and full storefronts.",
-          "**Product Research & Copy** — customer research, offer strategy, product pages, email, and ad copy.",
-          "**Email Marketing & Graphic Design** — Klaviyo campaigns, automated flows, and static image ads.",
+          "**Website & Shopify Development** — Shopify, Liquid, GemPages, PageFly, WordPress, Elementor, Divi, Webflow, Squarespace & Figma.",
+          "**Product Research & Direct-Response Copy** — customer research, offers, product pages, email & ads (Funnelish, ClickFunnels, GoHighLevel, Systeme.io, DR Research Studio).",
+          "**Email Marketing & Graphic Design** — Klaviyo, Mailchimp, Systeme.io, Photoshop, Affinity, Illustrator, Canva & Premiere Pro.",
+          "**Marketing & Workflow Automations** — GoHighLevel, n8n & Zapier.",
         ],
       },
     ],
