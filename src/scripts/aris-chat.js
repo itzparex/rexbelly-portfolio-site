@@ -12,10 +12,10 @@ const KNOWLEDGE = [
     keywords: ["figma", "style guide", "brand style", "brand guide", "design system", "layers", "prototype"],
     body: [
       { p: "Yes — Rex builds **per-brand Figma style guides**, Shopify product pages, storefronts, and full direct-response funnels before development." },
-      { p: "Editable client Figma files stay private to protect brand assets, but you can inspect **54 read-only boards grouped across 6 brands** right here — or ask Rex to walk through live layers on a call." },
+      { p: "Editable client Figma files stay private to protect brand assets, but you can inspect **49 read-only boards grouped across 6 brands** right here — or ask Rex to walk through live layers on a call." },
     ],
     links: [
-      { label: "Open Figma tab (54 boards)", action: "figma-proof" },
+      { label: "Open Figma tab (49 boards)", action: "figma-proof" },
       { label: "Book a 30-min call ↗", href: "https://cal.com/rexbelly-zipagan-q0ekry/30min", external: true },
     ],
   },

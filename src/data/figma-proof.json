@@ -3,7 +3,7 @@
     "id": "punk-ride",
     "brand": "Punk Ride",
     "category": "E-Mobility Storefront",
-    "summary": "UK electric scooter and e-bike store built from a shared dark/light Figma design system through homepage, collection, product pages, and email capture modal.",
+    "summary": "UK electric scooter and e-bike store built from a shared dark/light Figma design system through the storefront homepage and e-bike product page.",
     "boards": [
       {
         "stepNumber": "01",
@@ -27,26 +27,6 @@
       },
       {
         "stepNumber": "03",
-        "shortLabel": "Electric Scooters",
-        "title": "Punk Ride · Collection (Electric Scooters)",
-        "tag": "Collection",
-        "roleNote": "Filterable collection layout highlighting range, motor output, pricing, and quick-compare badges across electric scooter models.",
-        "image": "/figma-proof/punkride-collection.webp",
-        "width": 1200,
-        "height": 2659
-      },
-      {
-        "stepNumber": "04",
-        "shortLabel": "AOVOPRO ESBS",
-        "title": "Punk Ride · Product Page (AOVOPRO ESBS)",
-        "tag": "Product Page",
-        "roleNote": "Product page combining specs, range breakdown, safety cues, rider FAQs, and clear checkout actions for urban commuters.",
-        "image": "/figma-proof/punkride-aovopro.webp",
-        "width": 1200,
-        "height": 3135
-      },
-      {
-        "stepNumber": "05",
         "shortLabel": "ENGWE P275 SE",
         "title": "Punk Ride · Product Page (ENGWE P275 SE)",
         "tag": "Product Page",
@@ -54,16 +34,6 @@
         "image": "/figma-proof/punkride-engwe.webp",
         "width": 1200,
         "height": 9395
-      },
-      {
-        "stepNumber": "06",
-        "shortLabel": "Spin-to-Win Modal",
-        "title": "Punk Ride · Spin-to-Win Modal",
-        "tag": "Modal",
-        "roleNote": "First-visit email capture modal designed to feel consistent with the dark mobility storefront instead of a generic popup.",
-        "image": "/figma-proof/punkride-spin-modal.webp",
-        "width": 1200,
-        "height": 750
       }
     ]
   },
@@ -71,7 +41,7 @@
     "id": "tour-flex",
     "brand": "19th Tour Flex",
     "category": "Golf Apparel & Gear",
-    "summary": "Complete 12-board Figma system covering a shared brand guide, storefront homepage, nine direct-response product pages, and the slide-out shopping cart drawer.",
+    "summary": "Complete 11-board Figma system covering a shared brand guide, storefront homepage, and nine direct-response product pages.",
     "boards": [
       {
         "stepNumber": "01",
@@ -182,16 +152,6 @@
         "image": "/figma-proof/tf-club-wash.webp",
         "width": 1200,
         "height": 7667
-      },
-      {
-        "stepNumber": "12",
-        "shortLabel": "Cart Drawer",
-        "title": "19th Tour Flex · Shopping Cart Drawer",
-        "tag": "Drawer",
-        "roleNote": "Slide-out cart drawer structured with clear progress bar, bundle add-on prompts, quantity controls, and checkout CTA.",
-        "image": "/figma-proof/tf-cart-drawer.webp",
-        "width": 364,
-        "height": 900
       }
     ]
   },
@@ -199,7 +159,7 @@
     "id": "garden-monkeys",
     "brand": "Garden Monkeys",
     "category": "Outdoor & Gardening Store",
-    "summary": "Brand system, storefront homepage, three research-backed product pages, and email discount popup designed for everyday comfort in the garden.",
+    "summary": "Brand system, storefront homepage, and three research-backed product pages designed for everyday comfort in the garden.",
     "boards": [
       {
         "stepNumber": "01",
@@ -250,16 +210,6 @@
         "image": "/figma-proof/gm-harvesting-apron.webp",
         "width": 1200,
         "height": 10274
-      },
-      {
-        "stepNumber": "06",
-        "shortLabel": "Discount Popup",
-        "title": "Garden Monkeys · Discount Popup",
-        "tag": "Modal",
-        "roleNote": "On-brand welcome offer modal built to grow the email list cleanly without overwhelming mobile shoppers.",
-        "image": "/figma-proof/gm-discount-popup.webp",
-        "width": 1200,
-        "height": 750
       }
     ]
   },
