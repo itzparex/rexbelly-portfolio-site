@@ -291,18 +291,11 @@ function initTopoCanvas() {
   const uBgLight = gl.getUniformLocation(program, "uBgLight");
   const uLineLight = gl.getUniformLocation(program, "uLineLight");
 
-  // Match exact portfolio backgrounds seamlessly across / and /framework
-  if (isFramework) {
-    gl.uniform3f(uBgDark, 0.082, 0.082, 0.071);   // #151512
-    gl.uniform3f(uLineDark, 0.894, 0.835, 0.765); // warm cream hairline
-    gl.uniform3f(uBgLight, 0.965, 0.961, 0.945);  // #f6f5f1
-    gl.uniform3f(uLineLight, 0.42, 0.39, 0.33);   // warm stone hairline
-  } else {
-    gl.uniform3f(uBgDark, 0.020, 0.043, 0.078);   // #050b14
-    gl.uniform3f(uLineDark, 0.56, 0.86, 0.96);    // crisp slate-cyan contour
-    gl.uniform3f(uBgLight, 0.929, 0.961, 0.980);  // #edf5fa
-    gl.uniform3f(uLineLight, 0.08, 0.34, 0.44);   // muted deep teal contour
-  }
+  // Unified Canyon Clay + Warm Sandstone topographic palette across / and /framework
+  gl.uniform3f(uBgDark, 0.078, 0.067, 0.059);   // #14110f warm obsidian
+  gl.uniform3f(uLineDark, 0.85, 0.65, 0.52);    // warm sandstone-clay contour
+  gl.uniform3f(uBgLight, 0.957, 0.933, 0.902);  // #f4eee6 warm sandstone
+  gl.uniform3f(uLineLight, 0.50, 0.36, 0.27);   // muted terracotta-sandstone contour
 
   let aspect = 1;
   const resize = () => {
