@@ -228,6 +228,8 @@ const sitesCount = storefrontProjects.length + websiteProjects.length;
 const pagesCount = funnelCount + salesFunnelCount;
 const coreProjectCount = sitesCount + pagesCount;
 const adCount = adsCatalog.reduce((total, pack) => total + pack.count, 0);
+const figmaBrandCount = figmaProof.length;
+const figmaBoardCount = figmaProof.reduce((total, brand) => total + brand.boards.length, 0);
 const projectCount = coreProjectCount + adCount;
 
 const services = [
@@ -699,6 +701,10 @@ const appsList = [
                 <svg class="project-filter-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16l-6.2 7.1v5.5l-3.6 1.9v-7.4L4 5Z" /></svg>
                 <span class="project-filter-label">Pages &amp; Funnels</span><span class="project-filter-count">{pagesCount.toString().padStart(2, "0")}</span>
               </button>
+              <button type="button" class="project-filter" data-project-filter="figma" aria-pressed="false">
+                <svg class="project-filter-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3h3v6H9a3 3 0 0 1 0-6Zm3 0h3a3 3 0 0 1 0 6h-3V3ZM9 9h3v6H9a3 3 0 0 1 0-6Zm3 3a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM9 15h3v3a3 3 0 1 1-3-3Z" /></svg>
+                <span class="project-filter-label">Figma</span><span class="project-filter-count">{figmaBoardCount}</span>
+              </button>
               <button type="button" class="project-filter" data-project-filter="ads" aria-pressed="false">
                 <svg class="project-filter-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><circle cx="9" cy="10" r="1.5" /><path d="m20.5 16-4.8-4.8-4.5 4.5-2.7-2.7L3.5 18" /></svg>
                 <span class="project-filter-label">Ad Archive</span><span class="project-filter-count">{adCount}</span>
@@ -817,7 +823,7 @@ const appsList = [
               <div class="ed-inline-callout-actions">
                 <button class="button" type="button" data-breakdown-open>Section-by-section breakdown <span aria-hidden="true">→</span></button>
                 <button class="button" type="button" data-gallery-open>Product image gallery <span aria-hidden="true">→</span></button>
-                <button class="button" type="button" data-figma-proof-open>Figma styles &amp; copy <span aria-hidden="true">→</span></button>
+                <button class="button" type="button" data-figma-jump>Figma styles &amp; copy <span aria-hidden="true">→</span></button>
               </div>
             </div>
           </section>
@@ -900,9 +906,9 @@ const appsList = [
               <button
                 type="button"
                 class="ed-figma-plate ed-glass"
-                data-figma-proof-open
+                data-figma-proof-open="punk-ride"
                 data-figma-proof-index="0"
-                aria-label="Inspect Board 01: PunkRIDE Brand Style Guide in Figma proof viewer"
+                aria-label="Inspect Punk Ride Board 01: Brand Style Guide"
               >
                 <div class="ed-figma-plate-media">
                   <img src="/figma-proof/01-punkride-styles.webp" alt="PunkRIDE Figma Brand Style Guide — color tokens, typography scale, and UI components" loading="lazy" decoding="async" width="1200" height="1475" />
@@ -910,7 +916,7 @@ const appsList = [
                 </div>
                 <div class="ed-figma-plate-copy">
                   <div class="ed-figma-plate-head">
-                    <h4>PunkRIDE · Brand Style Guide</h4>
+                    <h4>Punk Ride · Brand Style Guide</h4>
                     <span class="ed-meta-num">01</span>
                   </div>
                   <p>Color tokens, bold display typography scale, navigation states, and reusable CTA buttons built in Figma before storefront layout.</p>
@@ -919,12 +925,12 @@ const appsList = [
               <button
                 type="button"
                 class="ed-figma-plate ed-glass"
-                data-figma-proof-open
-                data-figma-proof-index="1"
-                aria-label="Inspect Board 02: 19th Tour Flex Brand Style Guide in Figma proof viewer"
+                data-figma-proof-open="tour-flex"
+                data-figma-proof-index="0"
+                aria-label="Inspect 19th Tour Flex Board 01: Brand Style Guide"
               >
                 <div class="ed-figma-plate-media">
-                  <img src="/figma-proof/02-tourflex-styles.webp" alt="19th Tour Flex Figma Brand Style Guide — brand palette, sans hierarchy, and product page modules" loading="lazy" decoding="async" width="1200" height="2128" />
+                  <img src="/figma-proof/02-tourflex-styles.webp" alt="19th Tour Flex Figma Brand Style Guide — brand palette, sans hierarchy, and product page modules" loading="lazy" decoding="async" width="1200" height="2129" />
                   <span class="ed-plate-pill">Inspect board <span aria-hidden="true">→</span></span>
                 </div>
                 <div class="ed-figma-plate-copy">
@@ -932,16 +938,16 @@ const appsList = [
                     <h4>19th Tour Flex · Brand Style Guide</h4>
                     <span class="ed-meta-num">02</span>
                   </div>
-                  <p>Brand palette, bold sans hierarchy, comparison icons, and reusable direct-response modules shared across seven product pages.</p>
+                  <p>Brand palette, bold sans hierarchy, comparison icons, and reusable direct-response modules shared across nine product pages.</p>
                 </div>
               </button>
             </div>
             <div class="ed-figma-showcase-foot">
-              <button type="button" class="ed-editorial-btn" data-figma-proof-open data-figma-proof-index="0">
-                <span>Inspect all 6 Figma boards</span>
+              <button type="button" class="ed-editorial-btn" data-figma-jump>
+                <span>Browse all {figmaBoardCount} Figma boards by brand</span>
                 <span aria-hidden="true">→</span>
               </button>
-              <p class="ed-figma-showcase-note">Also includes Gardening Overalls, Tour Flex Golf Glove, PunkRIDE Home &amp; NeuroSocks™ Foot Relief Folio.</p>
+              <p class="ed-figma-showcase-note">{figmaBrandCount} brands · Punk Ride, 19th Tour Flex, Garden Monkeys, Ozzi Mozzie, NeuroSocks™ &amp; Kenko Back Patches.</p>
             </div>
           </section>
 
@@ -954,6 +960,73 @@ const appsList = [
               <span>Browse {adCount} ads</span>
               <span aria-hidden="true">→</span>
             </button>
+          </section>
+
+          <section class="project-group ed-figma-archive" data-project-group="figma-archive" aria-labelledby="figma-archive-title" hidden>
+            <div class="project-group-heading">
+              <div><h3 id="figma-archive-title">Figma brand styles &amp; design files</h3></div>
+              <p>{figmaBoardCount} read-only boards organized across {figmaBrandCount} brands — style guides, Shopify storefronts, direct-response product pages, and 9-step sales funnels. Editable files stay private to protect client work.</p>
+            </div>
+            <nav class="ed-figma-brand-nav" aria-label="Jump to Figma brand">
+              {figmaProof.map((brand) => (
+                <a class="ed-figma-brand-pill" href={`#figma-brand-${brand.id}`}>
+                  <span>{brand.brand}</span>
+                  <span class="ed-figma-brand-pill-count">{String(brand.boards.length).padStart(2, "0")}</span>
+                </a>
+              ))}
+            </nav>
+            <div class="ed-figma-brands-stack">
+              {figmaProof.map((brand) => (
+                <section class="ed-figma-brand-section" id={`figma-brand-${brand.id}`} aria-labelledby={`figma-brand-title-${brand.id}`}>
+                  <div class="ed-figma-brand-head">
+                    <div>
+                      <h4 id={`figma-brand-title-${brand.id}`}>{brand.brand}</h4>
+                      <span class="ed-figma-brand-meta">{String(brand.boards.length).padStart(2, "0")} boards · {brand.category}</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="ed-figma-brand-open"
+                      data-figma-proof-open={brand.id}
+                      data-figma-proof-index="0"
+                    >
+                      <span>Inspect {brand.brand} ({brand.boards.length})</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                  <p class="ed-figma-brand-desc">{brand.summary}</p>
+                  <div class="ed-figma-board-grid">
+                    {brand.boards.map((board, idx) => (
+                      <button
+                        type="button"
+                        class="ed-figma-board-card ed-glass"
+                        data-figma-proof-open={brand.id}
+                        data-figma-proof-index={idx}
+                        aria-label={`Inspect ${brand.brand} board ${board.stepNumber}: ${board.shortLabel}`}
+                      >
+                        <div class="ed-figma-board-media">
+                          <img
+                            src={board.image}
+                            alt={`${brand.brand} — ${board.title}`}
+                            loading="lazy"
+                            decoding="async"
+                            width={board.width}
+                            height={board.height}
+                          />
+                          <span class="ed-plate-pill">Inspect <span aria-hidden="true">→</span></span>
+                        </div>
+                        <div class="ed-figma-board-copy">
+                          <div class="ed-figma-board-top">
+                            <span class="ed-meta-num">{board.stepNumber}</span>
+                            <span class="ed-figma-board-tag">{board.tag}</span>
+                          </div>
+                          <h5>{board.shortLabel}</h5>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
           </section>
 
           <section class="project-group ed-ads-section" data-project-group="ads" aria-labelledby="ads-title" hidden>
@@ -1255,7 +1328,7 @@ const appsList = [
                       </>
                     )}
                     {service.id === "research-copy" && (
-                      <button class="button" type="button" data-figma-proof-open>See Figma styles &amp; copy <span aria-hidden="true">→</span></button>
+                      <button class="button" type="button" data-figma-jump>See Figma styles &amp; copy <span aria-hidden="true">→</span></button>
                     )}
                     {service.id === "email-design" && (
                       <button class="button" type="button" data-ads-jump>Browse ad archive <span aria-hidden="true">→</span></button>
@@ -1725,8 +1798,8 @@ const appsList = [
         <aside class="funnel-folio-rail" aria-label="Figma proof boards">
           <header class="funnel-folio-rail-head">
             <div>
-              <h2 class="funnel-folio-brand" id="figma-proof-dialog-title">Figma Styles &amp; Copy</h2>
-              <p class="funnel-folio-sub">{figmaProof.length} boards · Read-only proof</p>
+              <h2 class="funnel-folio-brand" id="figma-proof-dialog-title" data-figma-proof-brand>Figma Styles &amp; Copy</h2>
+              <p class="funnel-folio-sub" data-figma-proof-sub>{figmaBoardCount} boards · Read-only proof</p>
             </div>
             <button class="funnel-folio-close funnel-folio-close--mobile" type="button" data-figma-proof-close aria-label="Close Figma proof reader">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
@@ -2026,7 +2099,8 @@ const appsList = [
         const filterMap = {
           all: ["storefronts", "websites", "funnels", "sales-funnels", "figma-proof"],
           sites: ["storefronts", "websites"],
-          pages: ["funnels", "sales-funnels", "figma-proof"],
+          pages: ["funnels", "sales-funnels"],
+          figma: ["figma-archive"],
           ads: ["ads"],
         };
         const visibleGroups = filterMap[filter] || filterMap.all;
@@ -2042,7 +2116,7 @@ const appsList = [
           }
         });
         if (adsTeaser) adsTeaser.hidden = filter !== "all";
-        if (voltesBanner) voltesBanner.hidden = filter === "ads";
+        if (voltesBanner) voltesBanner.hidden = filter === "ads" || filter === "figma";
       };
 
       projectFilters.forEach((button) => {
@@ -2495,6 +2569,16 @@ const appsList = [
           });
         });
       });
+      document.querySelectorAll("[data-figma-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activateTab("projects");
+          const figmaFilter = document.querySelector('[data-project-filter="figma"]');
+          if (figmaFilter instanceof HTMLElement) figmaFilter.click();
+          requestAnimationFrame(() => {
+            document.querySelector("#figma-archive-title")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+          });
+        });
+      });
       document.querySelectorAll("[data-ads-jump]").forEach((btn) => {
         btn.addEventListener("click", () => {
           activateTab("projects");
@@ -2748,8 +2832,11 @@ const appsList = [
       const figmaProofDialog = document.querySelector("#figma-proof-dialog");
       const figmaProofDataNode = document.querySelector("#figma-proof-data");
       if (figmaProofDialog && figmaProofDataNode?.textContent) {
-        const boards = JSON.parse(figmaProofDataNode.textContent);
+        const brandList = JSON.parse(figmaProofDataNode.textContent);
+        const brandMap = new Map(brandList.map((b) => [b.id, b]));
         const closeBtns = [...figmaProofDialog.querySelectorAll("[data-figma-proof-close]")];
+        const brandTitleEl = figmaProofDialog.querySelector("[data-figma-proof-brand]");
+        const brandSubEl = figmaProofDialog.querySelector("[data-figma-proof-sub]");
         const tabsEl = figmaProofDialog.querySelector("[data-figma-proof-tabs]");
         const stepTitleEl = figmaProofDialog.querySelector("[data-figma-proof-step-title]");
         const boardTitleEl = figmaProofDialog.querySelector("[data-figma-proof-board-title]");
@@ -2760,6 +2847,7 @@ const appsList = [
         const prevBtn = figmaProofDialog.querySelector("[data-figma-proof-prev]");
         const nextBtn = figmaProofDialog.querySelector("[data-figma-proof-next]");
         const contactBtn = figmaProofDialog.querySelector("[data-figma-proof-contact]");
+        let activeBrand = brandList[0];
         let activeIdx = 0;
         let opener = null;
         let goingToContact = false;
@@ -2775,6 +2863,8 @@ const appsList = [
         }
 
         const selectBoard = (index) => {
+          const boards = activeBrand?.boards || [];
+          if (!boards.length) return;
           const total = boards.length;
           activeIdx = Math.max(0, Math.min(total - 1, index));
           const board = boards[activeIdx];
@@ -2806,8 +2896,13 @@ const appsList = [
 
         const openFigmaProof = (trigger) => {
           opener = trigger || null;
-          if (tabsEl && !tabsEl.children.length) {
-            boards.forEach((board, idx) => {
+          const brandId = trigger?.getAttribute("data-figma-proof-open") || "";
+          activeBrand = brandMap.get(brandId) || brandList[0];
+          if (brandTitleEl) brandTitleEl.textContent = activeBrand.brand;
+          if (brandSubEl) brandSubEl.textContent = `${activeBrand.boards.length} boards · Read-only Figma proof`;
+          if (tabsEl) {
+            tabsEl.innerHTML = "";
+            activeBrand.boards.forEach((board, idx) => {
               const tab = document.createElement("button");
               tab.type = "button";
               tab.role = "tab";

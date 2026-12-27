@@ -1,56 +1,590 @@
 [
   {
-    "stepNumber": "01",
-    "shortLabel": "PunkRIDE Styles",
-    "title": "Brand Style Guide · PunkRIDE",
-    "roleNote": "Brand system built in Figma before layout work: dark/light color tokens, bold display typography scale, navigation states, spec-table styles, and reusable CTA buttons.",
-    "image": "/figma-proof/01-punkride-styles.webp",
-    "width": 1200,
-    "height": 1475
+    "id": "punk-ride",
+    "brand": "Punk Ride",
+    "category": "E-Mobility Storefront",
+    "summary": "UK electric scooter and e-bike store built from a shared dark/light Figma design system through homepage, collection, product pages, and email capture modal.",
+    "boards": [
+      {
+        "stepNumber": "01",
+        "shortLabel": "Brand Styles",
+        "title": "Brand Style Guide · Punk Ride",
+        "tag": "Brand System",
+        "roleNote": "Dark/light color tokens, bold display typography scale, navigation states, spec-table styles, and reusable CTA buttons built before layout work.",
+        "image": "/figma-proof/01-punkride-styles.webp",
+        "width": 1200,
+        "height": 1475
+      },
+      {
+        "stepNumber": "02",
+        "shortLabel": "Homepage (UK)",
+        "title": "Punk Ride · Storefront Homepage (UK)",
+        "tag": "Storefront",
+        "roleNote": "Full e-commerce homepage structured so shoppers can compare electric scooters and e-bikes quickly by category, specs, and featured models.",
+        "image": "/figma-proof/05-punkride-homepage.webp",
+        "width": 1200,
+        "height": 4089
+      },
+      {
+        "stepNumber": "03",
+        "shortLabel": "Electric Scooters",
+        "title": "Punk Ride · Collection (Electric Scooters)",
+        "tag": "Collection",
+        "roleNote": "Filterable collection layout highlighting range, motor output, pricing, and quick-compare badges across electric scooter models.",
+        "image": "/figma-proof/punkride-collection.webp",
+        "width": 1200,
+        "height": 2659
+      },
+      {
+        "stepNumber": "04",
+        "shortLabel": "AOVOPRO ESBS",
+        "title": "Punk Ride · Product Page (AOVOPRO ESBS)",
+        "tag": "Product Page",
+        "roleNote": "Product page combining specs, range breakdown, safety cues, rider FAQs, and clear checkout actions for urban commuters.",
+        "image": "/figma-proof/punkride-aovopro.webp",
+        "width": 1200,
+        "height": 3135
+      },
+      {
+        "stepNumber": "05",
+        "shortLabel": "ENGWE P275 SE",
+        "title": "Punk Ride · Product Page (ENGWE P275 SE)",
+        "tag": "Product Page",
+        "roleNote": "E-bike product page pairing torque-sensor benefits, battery range clarity, frame geometry specs, and UK delivery reassurance.",
+        "image": "/figma-proof/punkride-engwe.webp",
+        "width": 1200,
+        "height": 9395
+      },
+      {
+        "stepNumber": "06",
+        "shortLabel": "Spin-to-Win Modal",
+        "title": "Punk Ride · Spin-to-Win Modal",
+        "tag": "Modal",
+        "roleNote": "First-visit email capture modal designed to feel consistent with the dark mobility storefront instead of a generic popup.",
+        "image": "/figma-proof/punkride-spin-modal.webp",
+        "width": 1200,
+        "height": 750
+      }
+    ]
   },
   {
-    "stepNumber": "02",
-    "shortLabel": "Tour Flex Styles",
-    "title": "Brand Style Guide · 19th Tour Flex",
-    "roleNote": "Per-brand Figma style guide organizing Tour Flex's palette, bold sans hierarchy, comparison icons, and reusable direct-response modules across seven product pages.",
-    "image": "/figma-proof/02-tourflex-styles.webp",
-    "width": 1200,
-    "height": 2128
+    "id": "tour-flex",
+    "brand": "19th Tour Flex",
+    "category": "Golf Apparel & Gear",
+    "summary": "Complete 12-board Figma system covering a shared brand guide, storefront homepage, nine direct-response product pages, and the slide-out shopping cart drawer.",
+    "boards": [
+      {
+        "stepNumber": "01",
+        "shortLabel": "Brand Styles",
+        "title": "Brand Style Guide · 19th Tour Flex",
+        "tag": "Brand System",
+        "roleNote": "Per-brand palette, bold sans hierarchy, comparison icons, and reusable direct-response modules shared across all product pages.",
+        "image": "/figma-proof/02-tourflex-styles.webp",
+        "width": 1200,
+        "height": 2129
+      },
+      {
+        "stepNumber": "02",
+        "shortLabel": "Homepage",
+        "title": "19th Tour Flex · Homepage",
+        "tag": "Storefront",
+        "roleNote": "Storefront homepage guiding golfers quickly into apparel, accessories, bestsellers, and bundle-ready gear.",
+        "image": "/figma-proof/tf-homepage.webp",
+        "width": 1200,
+        "height": 3456
+      },
+      {
+        "stepNumber": "03",
+        "shortLabel": "Performance Glove",
+        "title": "19th Tour Flex · Performance Golf Glove",
+        "tag": "Product Page",
+        "roleNote": "Direct-response product page pairing the above-the-fold grip promise with joint-support copy, comparison table, reviews, and guarantee.",
+        "image": "/figma-proof/04-tourflex-glove.webp",
+        "width": 1200,
+        "height": 10894
+      },
+      {
+        "stepNumber": "04",
+        "shortLabel": "Tour Flex Shorts",
+        "title": "19th Tour Flex · Tour Flex Shorts",
+        "tag": "Product Page",
+        "roleNote": "Apparel product page focused on four-way stretch, breathability on hot rounds, pocket layout, and fit confidence.",
+        "image": "/figma-proof/tf-shorts.webp",
+        "width": 1200,
+        "height": 8331
+      },
+      {
+        "stepNumber": "05",
+        "shortLabel": "Tour Flex Pants",
+        "title": "19th Tour Flex · Tour Flex Pants",
+        "tag": "Product Page",
+        "roleNote": "All-round golf pant page built around course-to-clubhouse comfort, wrinkle resistance, sizing clarity, and bundle offers.",
+        "image": "/figma-proof/tf-pants.webp",
+        "width": 1200,
+        "height": 8761
+      },
+      {
+        "stepNumber": "06",
+        "shortLabel": "Women's Golf Pants",
+        "title": "19th Tour Flex · Women's Golf Pants",
+        "tag": "Product Page",
+        "roleNote": "Tailored fit product page highlighting movement through the swing, flattering waist support, and practical on-course pockets.",
+        "image": "/figma-proof/tf-womens-pants.webp",
+        "width": 1200,
+        "height": 8615
+      },
+      {
+        "stepNumber": "07",
+        "shortLabel": "Driving Range Bag",
+        "title": "19th Tour Flex · Driving Range Bag",
+        "tag": "Product Page",
+        "roleNote": "Accessory page structured around quick practice sessions, lightweight club carry, and organized ball and tee storage.",
+        "image": "/figma-proof/tf-range-bag.webp",
+        "width": 1200,
+        "height": 7830
+      },
+      {
+        "stepNumber": "08",
+        "shortLabel": "Cart Phone Mount",
+        "title": "19th Tour Flex · Golf Cart Phone Mount",
+        "tag": "Product Page",
+        "roleNote": "Problem-solution page showing one-handed magnetic hold, rough-cart stability, and GPS app visibility every hole.",
+        "image": "/figma-proof/tf-phone-mount.webp",
+        "width": 1200,
+        "height": 9436
+      },
+      {
+        "stepNumber": "09",
+        "shortLabel": "Ball Angel Retriever",
+        "title": "19th Tour Flex · Golf Ball Angel Retriever",
+        "tag": "Product Page",
+        "roleNote": "Direct-response accessory page emphasizing reach, quick scoop mechanism, and saving balls from water and thick rough.",
+        "image": "/figma-proof/tf-ball-retriever.webp",
+        "width": 1200,
+        "height": 7901
+      },
+      {
+        "stepNumber": "10",
+        "shortLabel": "Locker Organizer",
+        "title": "19th Tour Flex · Golf Locker Organizer",
+        "tag": "Product Page",
+        "roleNote": "Storage product page built around keeping gloves, shoes, balls, and tees neat between rounds in the locker or trunk.",
+        "image": "/figma-proof/tf-locker-organizer.webp",
+        "width": 1200,
+        "height": 9003
+      },
+      {
+        "stepNumber": "11",
+        "shortLabel": "Club Wash Pro",
+        "title": "19th Tour Flex · Club Wash Pro",
+        "tag": "Product Page",
+        "roleNote": "Gear-care page showing quick groove cleaning for cleaner contact, better spin control, and less mess on the bag.",
+        "image": "/figma-proof/tf-club-wash.webp",
+        "width": 1200,
+        "height": 7667
+      },
+      {
+        "stepNumber": "12",
+        "shortLabel": "Cart Drawer",
+        "title": "19th Tour Flex · Shopping Cart Drawer",
+        "tag": "Drawer",
+        "roleNote": "Slide-out cart drawer structured with clear progress bar, bundle add-on prompts, quantity controls, and checkout CTA.",
+        "image": "/figma-proof/tf-cart-drawer.webp",
+        "width": 364,
+        "height": 900
+      }
+    ]
   },
   {
-    "stepNumber": "03",
-    "shortLabel": "Overalls Copy",
-    "title": "Garden Monkeys · Gardening Overalls",
-    "roleNote": "Product page designed and written from buyer research: leads with built-in removable knee pads, breathable movement, pocket utility, sizing clarity, and trust cues.",
-    "image": "/figma-proof/03-gardening-overalls.webp",
-    "width": 1200,
-    "height": 8711
+    "id": "garden-monkeys",
+    "brand": "Garden Monkeys",
+    "category": "Outdoor & Gardening Store",
+    "summary": "Brand system, storefront homepage, three research-backed product pages, and email discount popup designed for everyday comfort in the garden.",
+    "boards": [
+      {
+        "stepNumber": "01",
+        "shortLabel": "Brand Styles",
+        "title": "Brand Style Guide · Garden Monkeys",
+        "tag": "Brand System",
+        "roleNote": "Earthy brand palette, friendly sans type hierarchy, trust badges, and modular product-section tokens used across the store.",
+        "image": "/figma-proof/gm-brand-styles.webp",
+        "width": 1200,
+        "height": 1992
+      },
+      {
+        "stepNumber": "02",
+        "shortLabel": "Homepage",
+        "title": "Garden Monkeys · Homepage",
+        "tag": "Storefront",
+        "roleNote": "Warm editorial storefront introducing Garden Monkeys gear, seasonal bestsellers, customer photos, and easy category browsing.",
+        "image": "/figma-proof/gm-homepage.webp",
+        "width": 1200,
+        "height": 3187
+      },
+      {
+        "stepNumber": "03",
+        "shortLabel": "Gardening Overalls",
+        "title": "Garden Monkeys · Gardening Overalls",
+        "tag": "Product Page",
+        "roleNote": "Product page written from buyer research: leads with built-in removable knee pads, breathable movement, pocket utility, sizing clarity, and trust cues.",
+        "image": "/figma-proof/03-gardening-overalls.webp",
+        "width": 1200,
+        "height": 8712
+      },
+      {
+        "stepNumber": "04",
+        "shortLabel": "Garden Shoes",
+        "title": "Garden Monkeys · Garden Shoes",
+        "tag": "Product Page",
+        "roleNote": "Comfort-focused footwear page covering waterproof slip-on convenience, hose-off cleanup, arch support, and sizing tips.",
+        "image": "/figma-proof/gm-garden-shoes.webp",
+        "width": 1200,
+        "height": 9313
+      },
+      {
+        "stepNumber": "05",
+        "shortLabel": "Harvesting Apron",
+        "title": "Garden Monkeys · Harvesting Apron",
+        "tag": "Product Page",
+        "roleNote": "Hands-free harvest page detailing quick-release pouch capacity, balanced shoulder straps, and washable durable canvas.",
+        "image": "/figma-proof/gm-harvesting-apron.webp",
+        "width": 1200,
+        "height": 10274
+      },
+      {
+        "stepNumber": "06",
+        "shortLabel": "Discount Popup",
+        "title": "Garden Monkeys · Discount Popup",
+        "tag": "Modal",
+        "roleNote": "On-brand welcome offer modal built to grow the email list cleanly without overwhelming mobile shoppers.",
+        "image": "/figma-proof/gm-discount-popup.webp",
+        "width": 1200,
+        "height": 750
+      }
+    ]
   },
   {
-    "stepNumber": "04",
-    "shortLabel": "Golf Glove Copy",
-    "title": "Tour Flex · Performance Golf Glove",
-    "roleNote": "Direct-response product page laid out in Figma: pairs the above-the-fold grip promise with joint-support mechanism copy, side-by-side comparison, reviews, and risk-free guarantee.",
-    "image": "/figma-proof/04-tourflex-glove.webp",
-    "width": 1200,
-    "height": 10893
+    "id": "ozzi-mozzie",
+    "brand": "Ozzi Mozzie",
+    "category": "9-Step Funnelish Flow",
+    "summary": "Shared Brand Style Guide plus all nine active Funnelish pages: advertorial presale, sales page, checkout, five one-click upsells, and setup hub.",
+    "boards": [
+      {
+        "stepNumber": "01",
+        "shortLabel": "Brand Styles",
+        "title": "Brand Style Guide · Ozzi Mozzie",
+        "tag": "Brand System",
+        "roleNote": "Color tokens, typography hierarchy, callout cards, and upsell module styles guiding the full 9-step Ozzi Mozzie funnel.",
+        "image": "/figma-proof/om-brand-styles.webp",
+        "width": 1200,
+        "height": 1992
+      },
+      {
+        "stepNumber": "02",
+        "shortLabel": "Presale",
+        "title": "Ozzi Mozzie · Step 01 — Advertorial / Presale",
+        "tag": "Funnel Step",
+        "roleNote": "Warms cold traffic with an editorial story angle before introducing the offer.",
+        "image": "/funnels/ozzi-mozzie/step-01.webp",
+        "width": 1200,
+        "height": 3021
+      },
+      {
+        "stepNumber": "03",
+        "shortLabel": "Sales Page",
+        "title": "Ozzi Mozzie · Step 02 — Sitewide Sales Page",
+        "tag": "Funnel Step",
+        "roleNote": "Full direct-response offer breakdown with benefits, proof, bundle pricing, and guarantee.",
+        "image": "/funnels/ozzi-mozzie/step-02.webp",
+        "width": 1200,
+        "height": 4756
+      },
+      {
+        "stepNumber": "04",
+        "shortLabel": "Checkout",
+        "title": "Ozzi Mozzie · Step 03 — Checkout & Order Form",
+        "tag": "Funnel Step",
+        "roleNote": "Single-page order form with bundle tiers, an order bump, and trust cues.",
+        "image": "/funnels/ozzi-mozzie/step-03.webp",
+        "width": 1200,
+        "height": 1995
+      },
+      {
+        "stepNumber": "05",
+        "shortLabel": "OTO 1",
+        "title": "Ozzi Mozzie · Step 04 — OTO 1: Extra Ozzi Mozzie",
+        "tag": "Funnel Step",
+        "roleNote": "One-click add-on giving buyers a spare unit for another room or patio.",
+        "image": "/funnels/ozzi-mozzie/step-04.webp",
+        "width": 1200,
+        "height": 1078
+      },
+      {
+        "stepNumber": "06",
+        "shortLabel": "OTO 2",
+        "title": "Ozzi Mozzie · Step 05 — OTO 2: Mozz Patches",
+        "tag": "Funnel Step",
+        "roleNote": "Easy add-on for wear-anywhere outdoor protection.",
+        "image": "/funnels/ozzi-mozzie/step-05.webp",
+        "width": 1200,
+        "height": 1041
+      },
+      {
+        "stepNumber": "07",
+        "shortLabel": "OTO 3",
+        "title": "Ozzi Mozzie · Step 06 — OTO 3: Natural Repellent Spray",
+        "tag": "Funnel Step",
+        "roleNote": "Repeat-use spray paired alongside the main zapper.",
+        "image": "/funnels/ozzi-mozzie/step-06.webp",
+        "width": 1200,
+        "height": 1040
+      },
+      {
+        "stepNumber": "08",
+        "shortLabel": "OTO 4",
+        "title": "Ozzi Mozzie · Step 07 — OTO 4: Solar Lantern",
+        "tag": "Funnel Step",
+        "roleNote": "Outdoor lighting companion for backyard evenings and camping.",
+        "image": "/funnels/ozzi-mozzie/step-07.webp",
+        "width": 1200,
+        "height": 1083
+      },
+      {
+        "stepNumber": "09",
+        "shortLabel": "OTO 5",
+        "title": "Ozzi Mozzie · Step 08 — OTO 5: No Fly Zone",
+        "tag": "Funnel Step",
+        "roleNote": "Final 1-click add-on covering indoor kitchens and entryways.",
+        "image": "/funnels/ozzi-mozzie/step-08.webp",
+        "width": 1200,
+        "height": 1078
+      },
+      {
+        "stepNumber": "10",
+        "shortLabel": "Thank You",
+        "title": "Ozzi Mozzie · Step 09 — Thank You & Setup Hub",
+        "tag": "Funnel Step",
+        "roleNote": "Order confirmation page paired with a simple quick-start setup guide.",
+        "image": "/funnels/ozzi-mozzie/step-09.webp",
+        "width": 1200,
+        "height": 976
+      }
+    ]
   },
   {
-    "stepNumber": "05",
-    "shortLabel": "PunkRIDE Home",
-    "title": "PunkRIDE · Storefront Homepage",
-    "roleNote": "Full e-commerce storefront homepage structured in Figma so shoppers can compare electric scooters and e-bikes quickly by category, specs, and featured models.",
-    "image": "/figma-proof/05-punkride-homepage.webp",
-    "width": 1200,
-    "height": 4088
+    "id": "neurosocks",
+    "brand": "NeuroSocks™",
+    "category": "9-Step Funnelish Flow",
+    "summary": "Shared Brand Style Guide plus all nine active Funnelish pages: story-led presale, full sales page, checkout, five follow-up offers, and care hub.",
+    "boards": [
+      {
+        "stepNumber": "01",
+        "shortLabel": "Brand Styles",
+        "title": "Brand Style Guide · NeuroSocks™",
+        "tag": "Brand System",
+        "roleNote": "Visual system for NeuroSocks™ covering high-contrast navy/teal tones, readable long-form copy styles, and reusable offer blocks.",
+        "image": "/figma-proof/ns-brand-styles.webp",
+        "width": 1200,
+        "height": 1992
+      },
+      {
+        "stepNumber": "02",
+        "shortLabel": "Presale",
+        "title": "NeuroSocks™ · Step 01 — Advertorial / Presale",
+        "tag": "Funnel Step",
+        "roleNote": "Warms cold traffic with a relatable story-led angle before introducing the offer.",
+        "image": "/funnels/neurosocks/step-01.webp",
+        "width": 1200,
+        "height": 4792
+      },
+      {
+        "stepNumber": "03",
+        "shortLabel": "Sales Page",
+        "title": "NeuroSocks™ · Step 02 — Sitewide Sales Page",
+        "tag": "Funnel Step",
+        "roleNote": "Full direct-response offer breakdown covering comfort zones, social proof, bundles, and guarantee.",
+        "image": "/funnels/neurosocks/step-02.webp",
+        "width": 1200,
+        "height": 5119
+      },
+      {
+        "stepNumber": "04",
+        "shortLabel": "Checkout",
+        "title": "NeuroSocks™ · Step 03 — Checkout & Order Form",
+        "tag": "Funnel Step",
+        "roleNote": "Simple order form showing quantity savings, trust badges, and the full total.",
+        "image": "/funnels/neurosocks/step-03.webp",
+        "width": 1200,
+        "height": 1225
+      },
+      {
+        "stepNumber": "05",
+        "shortLabel": "OTO 1",
+        "title": "NeuroSocks™ · Step 04 — OTO 1: Extra NeuroSocks",
+        "tag": "Funnel Step",
+        "roleNote": "Discounted extra pairs offered right after the initial order.",
+        "image": "/funnels/neurosocks/step-04.webp",
+        "width": 1200,
+        "height": 1175
+      },
+      {
+        "stepNumber": "06",
+        "shortLabel": "OTO 2",
+        "title": "NeuroSocks™ · Step 05 — OTO 2: Pain Relief Patches",
+        "tag": "Funnel Step",
+        "roleNote": "Add-on patch pack aimed at sore spots during long days on foot.",
+        "image": "/funnels/neurosocks/step-05.webp",
+        "width": 1200,
+        "height": 1168
+      },
+      {
+        "stepNumber": "07",
+        "shortLabel": "OTO 3",
+        "title": "NeuroSocks™ · Step 06 — OTO 3: Knee Relieve™",
+        "tag": "Funnel Step",
+        "roleNote": "Support sleeve cross-sell extending daily comfort up to the knee.",
+        "image": "/funnels/neurosocks/step-06.webp",
+        "width": 1200,
+        "height": 1145
+      },
+      {
+        "stepNumber": "08",
+        "shortLabel": "OTO 4",
+        "title": "NeuroSocks™ · Step 07 — OTO 4: Hemp Pain Relief Cream",
+        "tag": "Funnel Step",
+        "roleNote": "Topical cream paired alongside everyday sock wear.",
+        "image": "/funnels/neurosocks/step-07.webp",
+        "width": 1200,
+        "height": 1045
+      },
+      {
+        "stepNumber": "09",
+        "shortLabel": "OTO 5",
+        "title": "NeuroSocks™ · Step 08 — OTO 5: Back & Neck Cloud™",
+        "tag": "Funnel Step",
+        "roleNote": "Closing recovery add-on for rest and back comfort at home.",
+        "image": "/funnels/neurosocks/step-08.webp",
+        "width": 1200,
+        "height": 1209
+      },
+      {
+        "stepNumber": "10",
+        "shortLabel": "Thank You",
+        "title": "NeuroSocks™ · Step 09 — Thank You & Care Hub",
+        "tag": "Funnel Step",
+        "roleNote": "Order confirmation with clear sizing, wear, and care instructions.",
+        "image": "/funnels/neurosocks/step-09.webp",
+        "width": 1200,
+        "height": 976
+      }
+    ]
   },
   {
-    "stepNumber": "06",
-    "shortLabel": "Foot Relief Folio",
-    "title": "NeuroSocks™ · Foot Relief Sales Page",
-    "roleNote": "Long-form direct-response sales page from the 9-step Foot Relief funnel, structured around daily foot comfort, targeted compression zones, bundle tiers, and buyer proof.",
-    "image": "/figma-proof/06-foot-relief-folio.webp",
-    "width": 1200,
-    "height": 5119
+    "id": "kenko-back",
+    "brand": "Kenko Back Patches",
+    "category": "9-Step Funnelish Flow",
+    "summary": "Shared Brand Style Guide plus all nine active Funnelish pages: long-form advertorial, sales page, checkout, five recovery upsells, and usage hub.",
+    "boards": [
+      {
+        "stepNumber": "01",
+        "shortLabel": "Brand Styles",
+        "title": "Brand Style Guide · Kenko Back Patches",
+        "tag": "Brand System",
+        "roleNote": "Brand palette, clean section dividers, benefit icon grid, and button specs powering the 9-step Kenko Back Patches flow.",
+        "image": "/figma-proof/kb-brand-styles.webp",
+        "width": 1200,
+        "height": 2129
+      },
+      {
+        "stepNumber": "02",
+        "shortLabel": "Presale",
+        "title": "Kenko Back Patches · Step 01 — Advertorial / Presale",
+        "tag": "Funnel Step",
+        "roleNote": "Long-form editorial presale educating cold traffic before the core offer.",
+        "image": "/funnels/kenko-back/step-01.webp",
+        "width": 1200,
+        "height": 9693
+      },
+      {
+        "stepNumber": "03",
+        "shortLabel": "Sales Page",
+        "title": "Kenko Back Patches · Step 02 — Sales Page",
+        "tag": "Funnel Step",
+        "roleNote": "Direct-response offer page highlighting patch placement, ingredients, bundles, and guarantee.",
+        "image": "/funnels/kenko-back/step-02.webp",
+        "width": 1200,
+        "height": 4088
+      },
+      {
+        "stepNumber": "04",
+        "shortLabel": "Checkout",
+        "title": "Kenko Back Patches · Step 03 — Checkout & Order Form",
+        "tag": "Funnel Step",
+        "roleNote": "Clean order form with bundle options, an order bump, and buyer reviews.",
+        "image": "/funnels/kenko-back/step-03.webp",
+        "width": 1200,
+        "height": 3207
+      },
+      {
+        "stepNumber": "05",
+        "shortLabel": "OTO 1",
+        "title": "Kenko Back Patches · Step 04 — OTO 1: Extra Patches",
+        "tag": "Funnel Step",
+        "roleNote": "One-click restock offer for buyers who want extra patch packs on hand.",
+        "image": "/funnels/kenko-back/step-04.webp",
+        "width": 1200,
+        "height": 1030
+      },
+      {
+        "stepNumber": "06",
+        "shortLabel": "OTO 2",
+        "title": "Kenko Back Patches · Step 05 — OTO 2: Knee Sleeve With Wrap",
+        "tag": "Funnel Step",
+        "roleNote": "Joint-support sleeve offered as a follow-up to lower-back relief.",
+        "image": "/funnels/kenko-back/step-05.webp",
+        "width": 1200,
+        "height": 1042
+      },
+      {
+        "stepNumber": "07",
+        "shortLabel": "OTO 3",
+        "title": "Kenko Back Patches · Step 06 — OTO 3: Hemp Relief Cream",
+        "tag": "Funnel Step",
+        "roleNote": "Fast-absorbing cream meant to be used between patch applications.",
+        "image": "/funnels/kenko-back/step-06.webp",
+        "width": 1200,
+        "height": 994
+      },
+      {
+        "stepNumber": "08",
+        "shortLabel": "OTO 4",
+        "title": "Kenko Back Patches · Step 07 — OTO 4: Back & Neck Cloud™",
+        "tag": "Funnel Step",
+        "roleNote": "Daily stretching tool paired for lower-back and neck relief.",
+        "image": "/funnels/kenko-back/step-07.webp",
+        "width": 1200,
+        "height": 1030
+      },
+      {
+        "stepNumber": "09",
+        "shortLabel": "OTO 5",
+        "title": "Kenko Back Patches · Step 08 — OTO 5: Ankle Sleeve With Wrap",
+        "tag": "Funnel Step",
+        "roleNote": "Closing recovery add-on supporting ankles and lower legs.",
+        "image": "/funnels/kenko-back/step-08.webp",
+        "width": 1200,
+        "height": 1045
+      },
+      {
+        "stepNumber": "10",
+        "shortLabel": "Thank You",
+        "title": "Kenko Back Patches · Step 09 — Thank You & Care Hub",
+        "tag": "Funnel Step",
+        "roleNote": "Order confirmation page with simple patch-application and care guidance.",
+        "image": "/funnels/kenko-back/step-09.webp",
+        "width": 1200,
+        "height": 1098
+      }
+    ]
   }
 ]

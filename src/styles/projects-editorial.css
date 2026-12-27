@@ -136,10 +136,10 @@ html:root.techno-home .work-section .project-filters-slot {
 
 html:root.techno-home .project-filters {
   display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
   align-items: center !important;
   width: 100% !important;
-  max-width: 780px !important;
+  max-width: 920px !important;
   gap: 6px !important;
   padding: 6px !important;
   margin: 0 !important;
@@ -224,6 +224,11 @@ html:root.techno-home .project-filters > .project-filter:focus-visible {
 }
 
 /* Compact inline breakdown callout & Ad Archive teaser */
+.ed-ads-teaser[hidden],
+.project-group[hidden] {
+  display: none !important;
+}
+
 .ed-inline-callout,
 .ed-ads-teaser {
   margin-top: 28px;
@@ -940,6 +945,250 @@ html:root.techno-home .project-filters > .project-filter:focus-visible {
 }
 
 /* =====================================================================
+ * 4C. DEDICATED FIGMA TAB — 6 BRAND ARCHIVE (54 READ-ONLY BOARDS)
+ * ===================================================================== */
+
+.ed-figma-brand-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 clamp(28px, 3.4vw, 40px);
+}
+
+.ed-figma-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--glass-bg);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-figma-brand-pill:hover {
+  border-color: var(--brand-orange);
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+.ed-figma-brand-pill-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+.ed-figma-brands-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, 5vw, 68px);
+}
+
+.ed-figma-brand-section {
+  scroll-margin-top: 96px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.ed-figma-brand-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ed-figma-brand-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.ed-figma-brand-head h4 {
+  margin: 0 0 4px;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+}
+
+.ed-figma-brand-meta {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.ed-figma-brand-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-figma-brand-open:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.ed-figma-brand-desc {
+  margin: 0 0 20px;
+  max-width: 68ch;
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--ink-soft);
+}
+
+.ed-figma-board-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ed-figma-board-card {
+  appearance: none;
+  font: inherit;
+  text-align: left;
+  width: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 14px;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-figma-board-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+}
+
+.ed-figma-board-card:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 3px;
+}
+
+.ed-figma-board-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.ed-figma-board-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-figma-board-card:hover .ed-figma-board-media img {
+  transform: scale(1.035);
+}
+
+.ed-figma-board-card:hover .ed-plate-pill,
+.ed-figma-board-card:focus-visible .ed-plate-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ed-figma-board-copy {
+  padding: 13px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ed-figma-board-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ed-figma-board-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  background: var(--surface-soft);
+}
+
+.ed-figma-board-copy h5 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+html:root[data-theme="light"] .project-filters > .project-filter:not(.is-active) {
+  color: #2f3842 !important;
+}
+
+html:root[data-theme="light"] .ed-figma-brand-pill {
+  border-color: rgba(26, 34, 43, 0.22);
+  background: #fbf9f4;
+  color: #1a222b;
+}
+
+html:root[data-theme="light"] .ed-figma-brand-pill-count {
+  color: #4e4940;
+  opacity: 1;
+}
+
+html:root[data-theme="light"] .ed-figma-brand-open,
+html:root[data-theme="light"] .ed-editorial-btn {
+  border-color: rgba(26, 34, 43, 0.38);
+  background: transparent;
+  color: #1a222b;
+}
+
+html:root[data-theme="light"] .ed-figma-brand-open:hover,
+html:root[data-theme="light"] .ed-editorial-btn:hover {
+  background: #1a222b;
+  border-color: #1a222b;
+  color: #fbf9f4;
+}
+
+html:root[data-theme="light"] .ed-figma-board-tag {
+  border-color: rgba(26, 34, 43, 0.16);
+  background: rgba(26, 34, 43, 0.06);
+  color: #3f4852;
+}
+
+/* =====================================================================
  * 5. CHAPTER 05 — IMAGE ADS (Square 1:1 Gallery Exhibition Wall)
  * ===================================================================== */
 
@@ -1103,6 +1352,36 @@ html:root.techno-home .project-filters > .project-filter:focus-visible {
   .ed-ads-section .ad-packs-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .ed-figma-board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  /* Balanced 5-pill filter bar: full-width All Projects + crisp 2x2 grid (zero orphan pills) */
+  html:root.techno-home .project-filters {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 6px !important;
+    gap: 6px !important;
+    border-radius: 18px !important;
+  }
+
+  html:root.techno-home .project-filters > .project-filter {
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 0 10px !important;
+    gap: 6px !important;
+    font-size: 13px !important;
+    border-radius: 12px !important;
+  }
+
+  html:root.techno-home .project-filters > .project-filter:first-child {
+    grid-column: 1 / -1 !important;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1192,7 +1471,8 @@ html:root.techno-home .project-filters > .project-filter:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .ed-ads-section .ad-packs-grid {
+  .ed-ads-section .ad-packs-grid,
+  .ed-figma-board-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1210,6 +1490,10 @@ html:root.techno-home .project-filters > .project-filter:focus-visible {
   .ed-proof-section .funnel-card-open,
   .ed-figma-plate,
   .ed-figma-plate-media img,
+  .ed-figma-brand-pill,
+  .ed-figma-brand-open,
+  .ed-figma-board-card,
+  .ed-figma-board-media img,
   .ed-ads-section .ad-pack-cover,
   .ed-ads-section .ad-pack-btn,
   .ed-ads-section .ad-pack-btn svg {
