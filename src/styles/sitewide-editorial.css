@@ -1,0 +1,510 @@
+/* Sitewide Topographic Ground + Editorial Polish (Home, Services, Apps, Contact, /framework)
+ * Pairs jepoy.dev-inspired sparse WebGL contour canvas with Rex's bold native-sans magazine aesthetic.
+ * Inherits incumbent light, dark, and techno-home tokens without editing global.css / refinements.css / techno-section.css.
+ */
+
+/* =====================================================================
+ * 1. SITEWIDE WEBGL TOPOGRAPHIC CANVAS + MICRO-GRAIN + CLEAN LAYERING
+ * ===================================================================== */
+
+.topo-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.topo-bg-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.topo-bg-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.026;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] .topo-bg-grain {
+  opacity: 0.036;
+}
+
+.topo-bg.is-fallback {
+  background-image:
+    radial-gradient(ellipse at 72% 28%, rgba(103, 232, 249, 0.08), transparent 56%),
+    radial-gradient(ellipse at 18% 76%, rgba(103, 232, 249, 0.05), transparent 50%);
+}
+
+/* Strip old flat 36px CSS square grid sitewide so WebGL contour canvas owns the ground */
+:root.techno-home body,
+body.framework-page {
+  background-image: none !important;
+}
+
+.page-shell,
+main,
+.framework-shell,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Remove competing falling binary columns across ALL pages */
+.home-matrix,
+.project-matrix,
+.contact-matrix {
+  display: none !important;
+}
+
+/* Calm the hazy neon glow behind Home hero so dark mode stays deep #050b14 */
+.techno-home .hero::before {
+  opacity: 0.24 !important;
+}
+
+/* Clean frosted glass surfaces floating over slow-moving contours */
+:root.techno-home .hero-header.techno-card,
+:root.techno-home .dashboard-card,
+:root.techno-home .contact-intro-card,
+:root.techno-home .project-hero,
+:root.techno-home .service-row {
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: 0 22px 46px -28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+:root:not([data-theme="dark"]).techno-home .hero-header.techno-card,
+:root:not([data-theme="dark"]).techno-home .dashboard-card,
+:root:not([data-theme="dark"]).techno-home .contact-intro-card,
+:root:not([data-theme="dark"]).techno-home .project-hero,
+:root:not([data-theme="dark"]).techno-home .service-row {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(0, 111, 140, 0.18) !important;
+  box-shadow: 0 20px 44px -28px rgba(18, 45, 67, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+:root[data-theme="dark"].techno-home .hero-header.techno-card,
+:root[data-theme="dark"].techno-home .dashboard-card,
+:root[data-theme="dark"].techno-home .contact-intro-card,
+:root[data-theme="dark"].techno-home .project-hero,
+:root[data-theme="dark"].techno-home .service-row {
+  background: rgba(9, 19, 34, 0.62) !important;
+  border-color: rgba(103, 232, 249, 0.16) !important;
+  box-shadow: 0 22px 46px -28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* =====================================================================
+ * 2. HOMEPAGE HERO — Bold Solid Sans, Unified Buttons & Staggered Motion
+ * ===================================================================== */
+
+.hero .headline-neon {
+  display: none !important;
+}
+
+.hero .techno-title {
+  max-width: 17ch;
+  margin: 20px 0 16px;
+  font-family: inherit;
+  font-size: clamp(2.15rem, 4.4vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.hero .headline-solid {
+  color: var(--ink) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+
+.hero .techno-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 6px 13px;
+}
+
+.techno-home .hero-subtitle {
+  max-width: 60ch;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.hero .hero-proof {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  max-width: 60ch;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+/* Unified pill CTAs — exact same height, sharp contrast in both themes */
+.techno-home .techno-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.techno-home .techno-cta {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px !important;
+  padding: 0 22px !important;
+  border-radius: 999px !important;
+  font-size: 0.9rem !important;
+  font-weight: 650 !important;
+  line-height: 1 !important;
+  border: 1px solid var(--line-strong) !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+  text-decoration: none;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.techno-home .techno-cta--primary {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--surface) !important;
+}
+
+:root[data-theme="dark"].techno-home .techno-cta--primary {
+  background: var(--techno-button) !important;
+  border-color: var(--techno-button) !important;
+  color: var(--techno-button-ink) !important;
+}
+
+.techno-home .techno-cta:hover {
+  transform: translateY(-1.5px);
+}
+
+.techno-home .techno-cta span[aria-hidden="true"] {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.techno-home .techno-cta:hover span[aria-hidden="true"] {
+  transform: translate(2px, -2px);
+}
+
+/* Staggered jepoy.dev-inspired blur-rise entrance on Homepage Hero */
+@keyframes ed-blur-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero .techno-badge {
+  animation: ed-blur-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+.hero .techno-title {
+  animation: ed-blur-rise 760ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both !important;
+}
+
+.hero .hero-subtitle {
+  animation: ed-blur-rise 740ms cubic-bezier(0.16, 1, 0.3, 1) 190ms both !important;
+}
+
+.hero .hero-proof {
+  animation: ed-blur-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+.hero .techno-actions {
+  animation: ed-blur-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) 330ms both;
+}
+
+/* Lift readable copy sizing in Dashboard bento cards */
+.dashboard-card .profile-summary,
+.dashboard-card .dashboard-outcome,
+.dashboard-card p {
+  font-size: 0.88rem;
+  line-height: 1.56;
+}
+
+.dashboard-card .process-steps strong {
+  font-size: 0.88rem;
+}
+
+.dashboard-card .process-steps small {
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+:root.techno-home :is(.dashboard-card-link, .profile-contact) {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 9px 15px;
+  min-height: 38px;
+}
+
+/* =====================================================================
+ * 3. CONTACT TAB — Fix 96px Staircase Indent & Sizing
+ * ===================================================================== */
+
+:root.techno-home .contact-intro-card :is(h2, .section-kicker, .contact-copy, .contact-email, .contact-next, [data-breakdown-open]) {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+:root.techno-home .contact-intro-card > [data-breakdown-open] {
+  margin-right: 18px !important;
+  margin-bottom: 10px;
+  vertical-align: middle;
+}
+
+:root.techno-home .contact-intro-card .contact-email {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+:root.techno-home .contact-intro-card h2 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  color: var(--ink) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+:root.techno-home .contact-form label,
+:root.techno-home .contact-form input,
+:root.techno-home .contact-form textarea,
+:root.techno-home .contact-next {
+  font-size: 0.9rem;
+}
+
+:root.techno-home .contact-form input,
+:root.techno-home .contact-form textarea {
+  min-height: 44px;
+}
+
+:root.techno-home .contact-calendar {
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* =====================================================================
+ * 4. APPS TAB — Dark-Theme Voltes Case Study & Clean Heading Tracking
+ * ===================================================================== */
+
+:root.techno-home #panel-apps .project-hero h2 {
+  font-weight: 800;
+  letter-spacing: -0.038em;
+  line-height: 1.05;
+  color: var(--ink) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+:root.techno-home #panel-apps .project-hero-counts {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+:root.techno-home #panel-apps .project-hero-counts b {
+  font-size: 0.92rem;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+:root[data-theme="dark"] #panel-apps .voltes-case-study {
+  background: rgba(9, 19, 34, 0.72) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+:root[data-theme="dark"] #panel-apps .voltes-case-study :is(h2, h3, h4, strong, dt) {
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] #panel-apps .voltes-case-study :is(p, li, dd, small, .eyebrow) {
+  color: var(--ink-soft) !important;
+}
+
+:root[data-theme="dark"] #panel-apps .voltes-case-study :is(.voltes-meta-card, .voltes-feature-card, .voltes-security-card, .voltes-eng-card, .voltes-stack-item, .voltes-pill, .voltes-chip, article) {
+  background: rgba(14, 26, 42, 0.88) !important;
+  border-color: rgba(103, 232, 249, 0.16) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] #panel-apps .voltes-case-study :is(.voltes-eng-card, .voltes-stack-item) :is(h4, h5, strong, b) {
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] #panel-apps .voltes-case-study :is(.voltes-eng-card, .voltes-stack-item) :is(p, span, li, small) {
+  color: var(--ink-soft) !important;
+}
+
+:root[data-theme="dark"] #panel-apps .voltes-case-study :is(.voltes-eng-num, code) {
+  background: rgba(103, 232, 249, 0.12) !important;
+  color: var(--techno-accent) !important;
+  border-color: rgba(103, 232, 249, 0.24) !important;
+}
+
+:root[data-theme="dark"] #panel-apps .voltes-case-study .voltes-cta-primary {
+  background: var(--techno-button) !important;
+  border-color: var(--techno-button) !important;
+  color: var(--techno-button-ink) !important;
+}
+
+:root[data-theme="dark"] #panel-apps .voltes-case-study .voltes-cta-secondary {
+  background: transparent !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+/* Harmonize Projects "Selected work" heading to crisp solid bold-sans like all other tabs */
+:root.techno-home #panel-projects .project-hero h2 {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.03;
+  color: var(--ink) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+
+/* =====================================================================
+ * 5. SERVICES TAB — Clean Solid Heading & Readable Card Scale
+ * ===================================================================== */
+
+:root.techno-home #panel-services h2,
+:root.techno-home #panel-services .section-heading h2 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  color: var(--ink) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+:root.techno-home .service-row .eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+:root.techno-home .service-row h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+:root.techno-home .service-row p {
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+:root.techno-home .service-skills span {
+  font-size: 0.78rem;
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+/* =====================================================================
+ * 6. /FRAMEWORK PAGE — Fix Crushed Word Tracking & Tiny Copy Scale
+ * ===================================================================== */
+
+body.framework-page .framework-hero {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] body.framework-page .framework-hero {
+  background: rgba(24, 24, 20, 0.72);
+  border-color: var(--line-strong);
+}
+
+body.framework-page .framework-hero h1 {
+  letter-spacing: -0.038em !important;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+body.framework-page .framework-hero-orbit {
+  opacity: 0.25;
+}
+
+body.framework-page .framework-eyebrow {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.1em;
+}
+
+body.framework-page .framework-card-title {
+  font-size: 1.18rem !important;
+  font-weight: 800;
+}
+
+body.framework-page .framework-card-copy,
+body.framework-page .framework-hero-copy > p {
+  font-size: 0.94rem !important;
+  line-height: 1.58;
+}
+
+body.framework-page .framework-principles {
+  font-size: 0.84rem !important;
+}
+
+body.framework-page .framework-primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px !important;
+  font-size: 0.88rem !important;
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .techno-badge,
+  .hero .techno-title,
+  .hero .hero-subtitle,
+  .hero .hero-proof,
+  .hero .techno-actions {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .techno-home .techno-cta,
+  .techno-home .techno-cta span[aria-hidden="true"] {
+    transition: none;
+  }
+}
