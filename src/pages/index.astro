@@ -891,6 +891,60 @@ const appsList = [
             </div>
           </section>
 
+          <section class="project-group ed-figma-showcase" data-project-group="figma-proof" aria-labelledby="figma-proof-section-title">
+            <div class="project-group-heading">
+              <div><h3 id="figma-proof-section-title">Figma brand styles &amp; copy</h3></div>
+              <p>Per-brand Figma style guides, direct-response product pages, and storefront layouts — read-only boards with editable files kept private to protect client work.</p>
+            </div>
+            <div class="ed-figma-plates">
+              <button
+                type="button"
+                class="ed-figma-plate ed-glass"
+                data-figma-proof-open
+                data-figma-proof-index="0"
+                aria-label="Inspect Board 01: PunkRIDE Brand Style Guide in Figma proof viewer"
+              >
+                <div class="ed-figma-plate-media">
+                  <img src="/figma-proof/01-punkride-styles.webp" alt="PunkRIDE Figma Brand Style Guide — color tokens, typography scale, and UI components" loading="lazy" decoding="async" width="1200" height="1475" />
+                  <span class="ed-plate-pill">Inspect board <span aria-hidden="true">→</span></span>
+                </div>
+                <div class="ed-figma-plate-copy">
+                  <div class="ed-figma-plate-head">
+                    <h4>PunkRIDE · Brand Style Guide</h4>
+                    <span class="ed-meta-num">01</span>
+                  </div>
+                  <p>Color tokens, bold display typography scale, navigation states, and reusable CTA buttons built in Figma before storefront layout.</p>
+                </div>
+              </button>
+              <button
+                type="button"
+                class="ed-figma-plate ed-glass"
+                data-figma-proof-open
+                data-figma-proof-index="1"
+                aria-label="Inspect Board 02: 19th Tour Flex Brand Style Guide in Figma proof viewer"
+              >
+                <div class="ed-figma-plate-media">
+                  <img src="/figma-proof/02-tourflex-styles.webp" alt="19th Tour Flex Figma Brand Style Guide — brand palette, sans hierarchy, and product page modules" loading="lazy" decoding="async" width="1200" height="2128" />
+                  <span class="ed-plate-pill">Inspect board <span aria-hidden="true">→</span></span>
+                </div>
+                <div class="ed-figma-plate-copy">
+                  <div class="ed-figma-plate-head">
+                    <h4>19th Tour Flex · Brand Style Guide</h4>
+                    <span class="ed-meta-num">02</span>
+                  </div>
+                  <p>Brand palette, bold sans hierarchy, comparison icons, and reusable direct-response modules shared across seven product pages.</p>
+                </div>
+              </button>
+            </div>
+            <div class="ed-figma-showcase-foot">
+              <button type="button" class="ed-editorial-btn" data-figma-proof-open data-figma-proof-index="0">
+                <span>Inspect all 6 Figma boards</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <p class="ed-figma-showcase-note">Also includes Gardening Overalls, Tour Flex Golf Glove, PunkRIDE Home &amp; NeuroSocks™ Foot Relief Folio.</p>
+            </div>
+          </section>
+
           <section class="ed-glass ed-ads-teaser" data-ads-teaser aria-label="Static image ad archive">
             <div>
               <h3>Static image ad archive</h3>
@@ -1970,9 +2024,9 @@ const appsList = [
         });
 
         const filterMap = {
-          all: ["storefronts", "websites", "funnels", "sales-funnels"],
+          all: ["storefronts", "websites", "funnels", "sales-funnels", "figma-proof"],
           sites: ["storefronts", "websites"],
-          pages: ["funnels", "sales-funnels"],
+          pages: ["funnels", "sales-funnels", "figma-proof"],
           ads: ["ads"],
         };
         const visibleGroups = filterMap[filter] || filterMap.all;
@@ -2764,7 +2818,8 @@ const appsList = [
               tabsEl.appendChild(tab);
             });
           }
-          selectBoard(0);
+          const requestedIdx = Number.parseInt(trigger?.getAttribute("data-figma-proof-index") || "0", 10);
+          selectBoard(Number.isFinite(requestedIdx) ? requestedIdx : 0);
           if (!figmaProofDialog.open) figmaProofDialog.showModal();
           const targetClose = window.matchMedia("(max-width: 860px)").matches
             ? figmaProofDialog.querySelector(".funnel-folio-close--mobile")
