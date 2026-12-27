@@ -1,0 +1,56 @@
+[
+  {
+    "stepNumber": "01",
+    "shortLabel": "PunkRIDE Styles",
+    "title": "Brand Style Guide · PunkRIDE",
+    "roleNote": "Brand system built in Figma before layout work: dark/light color tokens, bold display typography scale, navigation states, spec-table styles, and reusable CTA buttons.",
+    "image": "/figma-proof/01-punkride-styles.webp",
+    "width": 1200,
+    "height": 1475
+  },
+  {
+    "stepNumber": "02",
+    "shortLabel": "Tour Flex Styles",
+    "title": "Brand Style Guide · 19th Tour Flex",
+    "roleNote": "Per-brand Figma style guide organizing Tour Flex's palette, bold sans hierarchy, comparison icons, and reusable direct-response modules across seven product pages.",
+    "image": "/figma-proof/02-tourflex-styles.webp",
+    "width": 1200,
+    "height": 2128
+  },
+  {
+    "stepNumber": "03",
+    "shortLabel": "Overalls Copy",
+    "title": "Garden Monkeys · Gardening Overalls",
+    "roleNote": "Product page designed and written from buyer research: leads with built-in removable knee pads, breathable movement, pocket utility, sizing clarity, and trust cues.",
+    "image": "/figma-proof/03-gardening-overalls.webp",
+    "width": 1200,
+    "height": 8711
+  },
+  {
+    "stepNumber": "04",
+    "shortLabel": "Golf Glove Copy",
+    "title": "Tour Flex · Performance Golf Glove",
+    "roleNote": "Direct-response product page laid out in Figma: pairs the above-the-fold grip promise with joint-support mechanism copy, side-by-side comparison, reviews, and risk-free guarantee.",
+    "image": "/figma-proof/04-tourflex-glove.webp",
+    "width": 1200,
+    "height": 10893
+  },
+  {
+    "stepNumber": "05",
+    "shortLabel": "PunkRIDE Home",
+    "title": "PunkRIDE · Storefront Homepage",
+    "roleNote": "Full e-commerce storefront homepage structured in Figma so shoppers can compare electric scooters and e-bikes quickly by category, specs, and featured models.",
+    "image": "/figma-proof/05-punkride-homepage.webp",
+    "width": 1200,
+    "height": 4088
+  },
+  {
+    "stepNumber": "06",
+    "shortLabel": "Foot Relief Folio",
+    "title": "NeuroSocks™ · Foot Relief Sales Page",
+    "roleNote": "Long-form direct-response sales page from the 9-step Foot Relief funnel, structured around daily foot comfort, targeted compression zones, bundle tiers, and buyer proof.",
+    "image": "/figma-proof/06-foot-relief-folio.webp",
+    "width": 1200,
+    "height": 5119
+  }
+]

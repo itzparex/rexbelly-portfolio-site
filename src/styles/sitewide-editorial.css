@@ -2845,3 +2845,124 @@ html:root[data-theme="light"].techno-home .dd-viewport {
     height: 46px;
   }
 }
+
+/* =====================================================================
+ * 12. FIGMA PROOF READER PRIVACY NOTE, BUTTON PARITY & LIGHT-MODE FIXES
+ * ===================================================================== */
+
+html:root.techno-home .button[data-figma-proof-open] {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent) !important;
+  border-radius: 999px !important;
+  color: var(--accent) !important;
+  background: color-mix(in srgb, var(--accent) 12%, transparent) !important;
+  font-weight: 600;
+  text-align: left;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+html:root.techno-home .button[data-figma-proof-open]:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--accent) 20%, transparent) !important;
+}
+
+html:root.techno-home .button[data-figma-proof-open] span {
+  color: var(--accent) !important;
+}
+
+.figma-privacy-note {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.figma-privacy-note p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* Explicit high-contrast modal tokens across Warm Paper Light & Dark modes */
+html:root[data-theme="light"] .funnel-folio-dialog,
+html:root[data-theme="light"] .funnel-folio-shell,
+html:root[data-theme="light"] .funnel-folio-rail,
+html:root[data-theme="light"] .funnel-folio-note,
+html:root[data-theme="light"] .funnel-proof-bar {
+  background: #fbf9f4 !important;
+  color: #1a222b !important;
+  border-color: rgba(26, 34, 43, 0.14) !important;
+}
+
+html:root[data-theme="light"] .funnel-folio-brand,
+html:root[data-theme="light"] .funnel-folio-note-title,
+html:root[data-theme="light"] .funnel-proof-title {
+  color: #1a222b !important;
+}
+
+html:root[data-theme="light"] .funnel-folio-sub,
+html:root[data-theme="light"] .funnel-folio-note-text,
+html:root[data-theme="light"] .funnel-folio-counter,
+html:root[data-theme="light"] .funnel-proof-hint {
+  color: #4e4940 !important;
+}
+
+html:root[data-theme="light"] .funnel-toc-item {
+  color: #4e4940 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+html:root[data-theme="light"] .funnel-toc-item .funnel-toc-num {
+  color: #5e584f !important;
+}
+
+html:root[data-theme="light"] .funnel-toc-item:hover {
+  color: #1a222b !important;
+  background: #f0ebe0 !important;
+}
+
+html:root[data-theme="light"] .funnel-toc-item.is-active {
+  color: #1a222b !important;
+  background: #ede8dd !important;
+  border-color: rgba(26, 34, 43, 0.22) !important;
+  font-weight: 700 !important;
+}
+
+html:root[data-theme="light"] .funnel-toc-item.is-active .funnel-toc-num,
+html:root[data-theme="light"] .funnel-toc-item.is-active .funnel-toc-label {
+  color: #1a222b !important;
+}
+
+html:root[data-theme="light"] .funnel-folio-nav {
+  background: #f1ede4 !important;
+  border-top-color: rgba(26, 34, 43, 0.14) !important;
+}
+
+html:root[data-theme="light"] .funnel-nav-btn {
+  background: #fbf9f4 !important;
+  border-color: rgba(26, 34, 43, 0.24) !important;
+  color: #1a222b !important;
+}
+
+html:root[data-theme="light"] .funnel-nav-btn--primary {
+  background: #1a222b !important;
+  border-color: #1a222b !important;
+  color: #fbf9f4 !important;
+}
+
+html:root[data-theme="light"] .funnel-folio-close {
+  background: #f1ede4 !important;
+  border-color: rgba(26, 34, 43, 0.18) !important;
+  color: #1a222b !important;
+}
+
+html:root[data-theme="light"] .funnel-proof-viewport {
+  background: #f1ede4 !important;
+}
