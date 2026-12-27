@@ -409,7 +409,6 @@ const appsList = [
         <button class="nav-link" id="tab-apps" type="button" role="tab" aria-selected="false" aria-controls="panel-apps" tabindex="-1" data-tab-target="apps"><span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M3.5 9.5h17" /></svg></span><span class="nav-label">Apps</span></button>
         <button class="nav-link" id="tab-services" type="button" role="tab" aria-selected="false" aria-controls="panel-services" tabindex="-1" data-tab-target="services"><span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19.5h16M6.5 16V9.5h11V16M4.5 9.5l2-5h11l2 5" /></svg></span><span class="nav-label">Services</span></button>
         <button class="nav-link" id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" data-tab-target="about"><span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" /></svg></span><span class="nav-label">About</span></button>
-        <a class="nav-link" href="/framework"><span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7h14M5 12h10M5 17h7" /></svg></span><span class="nav-label">Framework</span></a>
         <button class="nav-link" id="tab-contact" type="button" role="tab" aria-selected="false" aria-controls="panel-contact" tabindex="-1" data-tab-target="contact"><span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="14" rx="2.5" /><path d="m4.5 7 7.5 6 7.5-6" /></svg></span><span class="nav-label">Contact</span></button>
       </nav>
 
@@ -425,7 +424,6 @@ const appsList = [
         <div class="mobile-header-top">
           <a class="mobile-brand" href="#home"><span class="logo-mark" aria-hidden="true"></span>Rexbelly<span>.</span></a>
           <div class="mobile-header-actions">
-            <a class="mobile-framework-link" href="/framework">Framework</a>
             <button class="theme-toggle theme-toggle--mobile" type="button" aria-label="Switch to light theme">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4v16" /></svg>
             </button>
@@ -603,7 +601,7 @@ const appsList = [
                 <li><span class="ps-icon st-num" aria-hidden="true">05</span><span>Launch</span></li>
               </ol>
               <div class="card-foot-link">
-                <a class="text-link" href="/framework">See AI workflow <span aria-hidden="true">→</span></a>
+                <button class="text-link" type="button" data-breakdown-open>See a page breakdown <span aria-hidden="true">→</span></button>
               </div>
             </section>
 
@@ -1646,8 +1644,8 @@ const appsList = [
       <p class="service-dialog-intro">Before I write, I research what customers want, what makes them hesitate, and what evidence would help them decide. I use those findings to shape the offer and write copy for product pages, emails, and Facebook ads.</p>
       <ol class="research-roadmap">
         <li>
-          <button type="button" class="roadmap-step-toggle" id="roadmap-step-1-toggle" aria-expanded="true" aria-controls="roadmap-step-1-content"><span>01</span><strong>AI Customer Deep Dive Research</strong><i aria-hidden="true">+</i></button>
-          <div class="roadmap-step-content" id="roadmap-step-1-content"><p>Use AI to help organize customer feedback, questions, and objections. Look for patterns in what shoppers care about and the words they use.</p></div>
+          <button type="button" class="roadmap-step-toggle" id="roadmap-step-1-toggle" aria-expanded="true" aria-controls="roadmap-step-1-content"><span>01</span><strong>Customer Deep Dive Research</strong><i aria-hidden="true">+</i></button>
+          <div class="roadmap-step-content" id="roadmap-step-1-content"><p>Organize real customer feedback, support questions, and objections to spot patterns in what shoppers care about and the exact words they use.</p></div>
         </li>
         <li>
           <button type="button" class="roadmap-step-toggle" id="roadmap-step-2-toggle" aria-expanded="false" aria-controls="roadmap-step-2-content"><span>02</span><strong>Marketer’s Booklet</strong><i aria-hidden="true">+</i></button>
