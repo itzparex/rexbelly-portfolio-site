@@ -56,26 +56,26 @@ html:root[data-theme="dark"].techno-home {
   --techno-card-solid: #0a1626;
   --techno-ink: #e6f6ff;
   --techno-muted: #a4bbcf;
-  --techno-accent: #67e8f9;
-  --techno-grid: rgba(0, 240, 255, 0.045);
-  --techno-glow: rgba(0, 190, 230, 0.15);
-  --techno-border: rgba(0, 240, 255, 0.2);
-  --techno-border-hover: rgba(0, 240, 255, 0.48);
-  --techno-pill: rgba(0, 240, 255, 0.06);
-  --techno-heading: linear-gradient(135deg, #00f0ff 0%, #3b82f6 42%, #ff7a33 100%);
+  --techno-accent: #7cb8cf;
+  --techno-grid: rgba(124, 184, 207, 0.045);
+  --techno-glow: rgba(56, 130, 165, 0.14);
+  --techno-border: rgba(124, 184, 207, 0.20);
+  --techno-border-hover: rgba(124, 184, 207, 0.44);
+  --techno-pill: rgba(124, 184, 207, 0.07);
+  --techno-heading: linear-gradient(135deg, #7cb8cf 0%, #4f8ec9 45%, #f06d35 100%);
   --techno-heading-shadow: none;
   --techno-heading-shadow-soft: none;
   --techno-heading-shadow-solid: none;
   --techno-heading-solid: #e6f6ff;
-  --techno-heading-pink: #ff7a33;
-  --brand-orange: #ff7a33;
-  --brand-orange-hover: #ff8e52;
+  --techno-heading-pink: #f06d35;
+  --brand-orange: #f06d35;
+  --brand-orange-hover: #f6824e;
   --brand-orange-ink: #07111c;
-  --techno-button: #ff7a33;
+  --techno-button: #f06d35;
   --techno-button-ink: #07111c;
-  --techno-shadow: rgba(0, 240, 255, 0.16);
-  --hero-glow-cyan: rgba(0, 185, 215, 0.45);
-  --hero-glow-blue: rgba(35, 95, 255, 0.36);
+  --techno-shadow: rgba(0, 0, 0, 0.45);
+  --hero-glow-cyan: rgba(56, 130, 165, 0.24);
+  --hero-glow-blue: rgba(35, 85, 185, 0.20);
   --hero-glow-navy: rgba(12, 30, 85, 0.72);
   --paper: var(--techno-bg);
   --surface: var(--techno-card-solid);
@@ -88,8 +88,8 @@ html:root[data-theme="dark"].techno-home {
   --accent: var(--techno-accent);
   --accent-deep: var(--techno-accent);
   --accent-wash: var(--techno-pill);
-  --accent-strong: #ff7a33;
-  --accent-strong-hover: #ff8e52;
+  --accent-strong: #f06d35;
+  --accent-strong-hover: #f6824e;
 }
 
 html:root body.framework-page {
@@ -109,14 +109,14 @@ html:root body.framework-page {
 html:root[data-theme="dark"] body.framework-page {
   --paper: #050b14;
   --surface: #0a1626;
-  --surface-soft: rgba(0, 240, 255, 0.06);
+  --surface-soft: rgba(124, 184, 207, 0.07);
   --ink: #e6f6ff;
   --ink-soft: #a4bbcf;
-  --line: rgba(0, 240, 255, 0.2);
-  --line-strong: rgba(0, 240, 255, 0.48);
-  --accent: #67e8f9;
-  --brand-orange: #ff7a33;
-  --techno-button: #ff7a33;
+  --line: rgba(124, 184, 207, 0.20);
+  --line-strong: rgba(124, 184, 207, 0.44);
+  --accent: #7cb8cf;
+  --brand-orange: #f06d35;
+  --techno-button: #f06d35;
   --techno-button-ink: #07111c;
 }
 
@@ -170,8 +170,8 @@ textarea {
 }
 
 .home-scroll-progress span {
-  background: linear-gradient(90deg, #00f0ff 0%, #38bdf8 48%, #ff7a33 100%) !important;
-  box-shadow: 0 0 12px rgba(255, 122, 51, 0.34) !important;
+  background: linear-gradient(90deg, #5ea8c4 0%, #7cb8cf 48%, #f06d35 100%) !important;
+  box-shadow: 0 0 12px rgba(240, 109, 53, 0.30) !important;
 }
 
 /* Strip old flat 36px CSS square grid sitewide so WebGL contour canvas owns the ground */
@@ -226,9 +226,9 @@ main,
 :root[data-theme="dark"].techno-home .contact-intro-card,
 :root[data-theme="dark"].techno-home .project-hero,
 :root[data-theme="dark"].techno-home .service-row {
-  background: rgba(9, 19, 34, 0.64) !important;
-  border-color: rgba(103, 232, 249, 0.16) !important;
-  box-shadow: 0 22px 46px -28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  background: rgba(9, 19, 34, 0.68) !important;
+  border-color: rgba(124, 184, 207, 0.18) !important;
+  box-shadow: 0 22px 46px -28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 /* =====================================================================
@@ -432,9 +432,9 @@ main,
 }
 
 :root[data-theme="dark"] {
-  --ed-beam-tail: rgba(103, 232, 249, 0.34);
-  --ed-beam-head: #ff7a33;
-  --ed-beam-core: #fff1e6;
+  --ed-beam-tail: rgba(124, 184, 207, 0.30);
+  --ed-beam-head: #f06d35;
+  --ed-beam-core: #ffe9dc;
 }
 
 body.framework-page {
@@ -444,9 +444,9 @@ body.framework-page {
 }
 
 :root[data-theme="dark"] body.framework-page {
-  --ed-beam-tail: rgba(103, 232, 249, 0.34);
-  --ed-beam-head: #ff7a33;
-  --ed-beam-core: #fff1e6;
+  --ed-beam-tail: rgba(124, 184, 207, 0.30);
+  --ed-beam-head: #f06d35;
+  --ed-beam-core: #ffe9dc;
 }
 
 :is(
@@ -456,7 +456,8 @@ body.framework-page {
   .ed-ads-section .ad-pack-btn,
   .ed-proof-section .page-process-cta .button--primary,
   .voltes-cta-primary,
-  .framework-primary-action
+  .framework-primary-action,
+  .contact-form .button--primary
 ) {
   position: relative;
   isolation: isolate;
@@ -478,7 +479,8 @@ body.framework-page {
   .ed-ads-section .ad-pack-btn,
   .ed-proof-section .page-process-cta .button--primary,
   .voltes-cta-primary,
-  .framework-primary-action
+  .framework-primary-action,
+  .contact-form .button--primary
 )::after {
   content: "";
   position: absolute;
@@ -512,21 +514,60 @@ body.framework-page {
   opacity: 1;
 }
 
+/* Sleek tinted outlined step icons so the 5-step column stops competing with the hero CTA */
+.dashboard-process .process-steps .ps-icon {
+  background: rgba(0, 115, 138, 0.08) !important;
+  border: 1px solid rgba(0, 115, 138, 0.24);
+  color: var(--techno-accent) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .dashboard-process .process-steps .ps-icon {
+  background: rgba(124, 184, 207, 0.10) !important;
+  border: 1px solid rgba(124, 184, 207, 0.26);
+  color: #b7d7e6 !important;
+  box-shadow: none !important;
+}
+
 /* Ambient sequential step-highlight loop (10s cycle, 2s stagger across 5 steps) */
 @keyframes ed-step-cycle {
   0%, 100% {
-    border-color: var(--line);
-    background-color: transparent;
+    border-color: rgba(124, 184, 207, 0.26);
+    background-color: rgba(124, 184, 207, 0.09);
+    color: #b7d7e6;
+    box-shadow: none;
+  }
+  8%, 16% {
+    border-color: var(--brand-orange);
+    background-color: color-mix(in srgb, var(--brand-orange), transparent 82%);
+    color: var(--brand-orange);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--brand-orange), transparent 72%);
+  }
+  26% {
+    border-color: rgba(124, 184, 207, 0.26);
+    background-color: rgba(124, 184, 207, 0.09);
+    color: #b7d7e6;
+    box-shadow: none;
+  }
+}
+
+@keyframes ed-step-cycle-light {
+  0%, 100% {
+    border-color: rgba(0, 115, 138, 0.24);
+    background-color: rgba(0, 115, 138, 0.08);
+    color: var(--techno-accent);
     box-shadow: none;
   }
   8%, 16% {
     border-color: var(--brand-orange);
     background-color: color-mix(in srgb, var(--brand-orange), transparent 84%);
-    box-shadow: 0 0 18px color-mix(in srgb, var(--brand-orange), transparent 70%);
+    color: var(--brand-orange);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--brand-orange), transparent 78%);
   }
   26% {
-    border-color: var(--line);
-    background-color: transparent;
+    border-color: rgba(0, 115, 138, 0.24);
+    background-color: rgba(0, 115, 138, 0.08);
+    color: var(--techno-accent);
     box-shadow: none;
   }
 }
@@ -548,8 +589,12 @@ body.framework-page {
 }
 
 .dashboard-process .process-steps li .ps-icon {
-  animation: ed-step-cycle 10s ease-in-out infinite;
-  transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+  animation: ed-step-cycle-light 10s ease-in-out infinite;
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+}
+
+:root[data-theme="dark"] .dashboard-process .process-steps li .ps-icon {
+  animation-name: ed-step-cycle;
 }
 
 .dashboard-process .process-steps li:nth-child(1),
@@ -639,6 +684,38 @@ body.framework-page {
  * 3. CONTACT TAB — Fix 96px Staircase Indent & Sizing
  * ===================================================================== */
 
+:root[data-theme="dark"].techno-home .contact-intro-card {
+  background: rgba(9, 19, 34, 0.68) !important;
+}
+
+:root[data-theme="dark"].techno-home .contact-intro-card::before {
+  opacity: 0.05 !important;
+}
+
+:root.techno-home .contact-intro-card .section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:root.techno-home .contact-intro-card .section-kicker::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 999px;
+  background: var(--brand-orange);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-orange), transparent 35%);
+  animation: ed-dot-pulse 2.8s ease-in-out infinite;
+}
+
+:root.techno-home .contact-form .button--primary {
+  background: var(--techno-button) !important;
+  border-color: var(--techno-button) !important;
+  color: var(--techno-button-ink) !important;
+  border-radius: 999px;
+}
+
 :root.techno-home .contact-intro-card :is(h2, .section-kicker, .contact-copy, .contact-email, .contact-next, [data-breakdown-open]) {
   margin-left: 0 !important;
   margin-right: 0 !important;
@@ -725,7 +802,7 @@ body.framework-page {
 
 :root[data-theme="dark"] #panel-apps .voltes-case-study :is(.voltes-meta-card, .voltes-feature-card, .voltes-security-card, .voltes-eng-card, .voltes-stack-item, .voltes-pill, .voltes-chip, article) {
   background: rgba(14, 26, 42, 0.88) !important;
-  border-color: rgba(103, 232, 249, 0.16) !important;
+  border-color: rgba(124, 184, 207, 0.18) !important;
   color: var(--ink) !important;
 }
 
@@ -738,9 +815,9 @@ body.framework-page {
 }
 
 :root[data-theme="dark"] #panel-apps .voltes-case-study :is(.voltes-eng-num, code) {
-  background: rgba(103, 232, 249, 0.12) !important;
+  background: rgba(124, 184, 207, 0.12) !important;
   color: var(--techno-accent) !important;
-  border-color: rgba(103, 232, 249, 0.24) !important;
+  border-color: rgba(124, 184, 207, 0.26) !important;
 }
 
 :root[data-theme="dark"] #panel-apps .voltes-case-study .voltes-cta-primary {
@@ -870,6 +947,7 @@ html:root body.framework-page .framework-primary-action {
 @media (prefers-reduced-motion: reduce) {
   .hero .techno-badge,
   .hero .techno-badge::before,
+  .contact-intro-card .section-kicker::before,
   .hero .techno-title,
   .hero .hero-subtitle,
   .hero .hero-proof,
@@ -889,7 +967,8 @@ html:root body.framework-page .framework-primary-action {
     .ed-ads-section .ad-pack-btn,
     .ed-proof-section .page-process-cta .button--primary,
     .voltes-cta-primary,
-    .framework-primary-action
+    .framework-primary-action,
+    .contact-form .button--primary
   )::after {
     animation: none !important;
     opacity: 0 !important;
