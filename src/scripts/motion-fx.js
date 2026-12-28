@@ -455,6 +455,22 @@ function initSidebarCollapse() {
   });
 }
 
+function initPauseToggles() {
+  const wire = (rootSel, btnSel, pauseLabel, playLabel) => {
+    const root = document.querySelector(rootSel);
+    const btn = root?.querySelector(btnSel);
+    if (!root || !btn) return;
+    btn.addEventListener("click", () => {
+      const paused = root.classList.toggle("is-paused");
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.setAttribute("aria-label", paused ? playLabel : pauseLabel);
+      btn.setAttribute("title", paused ? playLabel : pauseLabel);
+    });
+  };
+  wire("[data-hero-workflow]", "[data-workflow-toggle]", "Pause workflow animation", "Play workflow animation");
+  wire("[data-daily-drivers]", "[data-dd-toggle]", "Pause tools marquee", "Play tools marquee");
+}
+
 function initMotionFx() {
   if (typeof window === "undefined") return;
   if (document.documentElement.dataset.motionFxReady === "1") return;
@@ -464,6 +480,7 @@ function initMotionFx() {
   const revealApi = initScrollReveals();
   initTabAndFilterMotion(revealApi);
   initHeroShowcase();
+  initPauseToggles();
   initFeedbackSwitcher();
   initSidebarCollapse();
 }
